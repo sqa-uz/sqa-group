@@ -35,7 +35,9 @@
     "labSlab": "S-LAB testing laboratory",
     "labsAll": "All laboratories",
     "structure": "Organisational structure",
-    "structureShort": "Structure"
+    "structureShort": "Structure",
+    "offer": "Offer",
+    "offerTitle": "Public offer (PDF)"
   },
   "home": {
     "heroEyebrow": "Accredited by the Uzbek Accreditation Centre (O'ZAKK)",

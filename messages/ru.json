@@ -35,7 +35,9 @@
     "labSlab": "Испытательная лаборатория S-LAB",
     "labsAll": "Все лаборатории",
     "structure": "Организационная структура",
-    "structureShort": "Структура"
+    "structureShort": "Структура",
+    "offer": "Оферта",
+    "offerTitle": "Публичная оферта (PDF)"
   },
   "home": {
     "heroEyebrow": "Аккредитовано Центром аккредитации (O'ZAKK)",

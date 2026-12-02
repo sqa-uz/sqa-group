@@ -154,8 +154,24 @@ export default function Header({ hiddenHrefs = [], weather = null }: { hiddenHre
           </a>
         </div>
         <div className="ml-auto flex items-center gap-2 sm:gap-3">
-          <ThemeToggle />
+          <span className="contents max-[379px]:hidden">
+            <ThemeToggle />
+          </span>
           <LanguageSwitcher />
+          <a
+            href="/documents/Oferta%20v.1.1.pdf"
+            target="_blank"
+            rel="noopener"
+            title={t("offerTitle")}
+            aria-label={t("offerTitle")}
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-card border border-primary/40 bg-paper px-2.5 py-1.5 text-xs font-semibold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-white sm:px-3"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+              <path d="M14 3v5h5M9 13h6M9 17h4" />
+            </svg>
+            <span className="hidden sm:inline">{t("offer")}</span>
+          </a>
           {!hidden.has("/apply") && (
             <Link
               href="/apply"
