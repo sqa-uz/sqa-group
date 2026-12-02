@@ -157,7 +157,7 @@ export default function Header({ hiddenHrefs = [], weather = null }: { hiddenHre
           <ThemeToggle />
           <LanguageSwitcher />
           <a
-            href="/documents/sqa-oferta.pdf"
+            href="/documents/Oferta%20v.1.1.pdf"
             target="_blank"
             rel="noopener"
             title={t("offerTitle")}
