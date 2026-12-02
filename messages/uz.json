@@ -35,7 +35,9 @@
     "labSlab": "S-LAB sinov laboratoriyasi",
     "labsAll": "Barcha laboratoriyalar",
     "structure": "Tashkiliy tuzilma",
-    "structureShort": "Tuzilma"
+    "structureShort": "Tuzilma",
+    "offer": "Oferta",
+    "offerTitle": "Ommaviy oferta (PDF)"
   },
   "home": {
     "heroEyebrow": "O'ZAKK tomonidan akkreditatsiyalangan",
