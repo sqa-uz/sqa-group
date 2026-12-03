@@ -61,7 +61,7 @@ export type OrgNode =
   | { type: "director"; icon: IconId }
   | { type: "external"; icon: IconId }
   | { type: "unit"; icon: IconId; code?: string; page?: string }
-  | { type: "support"; icon: IconId }
+  | { type: "support"; icon: IconId; staff: number }
   | { type: "role"; members: Member[]; lead?: boolean }
   | { type: "function" };
 
@@ -70,12 +70,12 @@ export const NODES: Record<string, OrgNode> = {
   regulators: { type: "external", icon: "regulator" },
   director: { type: "director", icon: "director" },
   partners: { type: "external", icon: "partner" },
-  accounting: { type: "support", icon: "accounting" },
+  accounting: { type: "support", icon: "accounting", staff: 2 },
   "lab-sqa": { type: "unit", icon: "lab", code: "O'ZAKK.SL.0162", page: "/laboratories/sqa" },
   organ: { type: "unit", icon: "organ", code: "O'ZAKK.MS.0052", page: "/certification-body" },
   quality: { type: "unit", icon: "quality" },
   "s-lab": { type: "unit", icon: "lab", code: "O'ZAKK.SL.0437", page: "/laboratories/s-lab" },
-  hr: { type: "support", icon: "hr" },
+  hr: { type: "support", icon: "hr", staff: 1 },
 
   // certification body (annex A of SQA.MS-N)
   "organ-head": { type: "role", lead: true, members: [{ id: "valiyev" }] },
@@ -214,4 +214,6 @@ export function headcount(view: ViewId): number {
   }, 0);
 }
 
-export const TOTAL_STAFF = (["organ", "lab-sqa", "s-lab", "quality"] as ViewId[]).reduce((n, v) => n + headcount(v), 0);
+const SUPPORT_STAFF = Object.values(NODES).reduce((n, node) => n + (node.type === "support" ? node.staff : 0), 0);
+
+export const TOTAL_STAFF = (["organ", "lab-sqa", "s-lab", "quality"] as ViewId[]).reduce((n, v) => n + headcount(v), 0) + SUPPORT_STAFF;
