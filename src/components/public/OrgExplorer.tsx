@@ -396,6 +396,9 @@ export default function OrgExplorer({ photos = {} }: { photos?: Record<string, s
           </span>
           <span className="mt-3 font-bold leading-snug text-ink">{nt(id, "title")}</span>
           <span className="mt-1 text-xs text-ink-soft">{t("support")}</span>
+          <span className="mt-auto pt-4">
+            <span className="rounded-card bg-band px-2 py-1 text-xs font-bold tabular-nums text-primary">{staff(n.staff)}</span>
+          </span>
         </div>
       );
     }
