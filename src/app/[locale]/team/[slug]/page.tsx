@@ -8,7 +8,7 @@ import { isLocalMediaUrl } from "@/lib/media-url";
 import StaffCard from "@/components/public/StaffCard";
 import Reveal from "@/components/public/Reveal";
 
-export const revalidate = 120;
+export const revalidate = 3600;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;

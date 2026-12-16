@@ -11,7 +11,7 @@ import { ArticleToc, ReadingProgress, ShareButtons } from "@/components/public/A
 import NewsCard from "@/components/public/NewsCard";
 import Reveal from "@/components/public/Reveal";
 
-export const revalidate = 120;
+export const revalidate = 3600;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;

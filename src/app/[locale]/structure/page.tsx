@@ -5,7 +5,7 @@ import OrgExplorer from "@/components/public/OrgExplorer";
 import { prisma } from "@/lib/prisma";
 import { STAFF_SLUG } from "@/lib/orgExplorer";
 
-export const revalidate = 120;
+export const revalidate = 3600;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

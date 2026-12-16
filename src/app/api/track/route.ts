@@ -9,7 +9,7 @@ const NO_CONTENT = () => new NextResponse(null, { status: 204 });
 /** Records one public page view. Always answers 204 so tracking can never break a page. */
 export async function POST(request: Request) {
   // Previews share the production database; only the live site is counted.
-  if (process.env.VERCEL_ENV === "preview") return NO_CONTENT();
+  if (process.env.VERCEL_ENV === "preview" || process.env.APP_ENV === "preview") return NO_CONTENT();
 
   const ua = request.headers.get("user-agent") ?? "";
   if (isBot(ua)) return NO_CONTENT();

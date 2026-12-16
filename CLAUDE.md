@@ -4,12 +4,14 @@
 Next.js 16 App Router + TS, Tailwind v4 (tokens in `src/app/globals.css` `@theme`), Prisma 6 + PostgreSQL, NextAuth v5 (credentials, JWT), next-intl v4 (`uz` default, `ru`, `en`, prefix always).
 
 ## Layout of the code
-- `src/app/[locale]/…` — public pages (server components, `revalidate = 120` where DB-backed)
+- `src/app/[locale]/…` — public pages (server components, `revalidate = 3600` where DB-backed; admin actions call `revalidatePublic()` so edits show at once)
 - `src/app/admin/…` — non-localized admin, every page checks `auth()` and is `force-dynamic`
 - `src/lib/actions.ts` — ALL mutations as server actions; every action calls `requireAdmin()`
 - `src/lib/publish.ts` — translation-completeness rule; enforce on the server, never only in UI
 - `messages/{uz,ru,en}.json` — static page copy. DB translations handle dynamic content (staff/news/partners)
-- Storage: `src/lib/storage.ts` — Cloudinary if env present, else local `/public/uploads`
+- Storage: `src/lib/storage.ts` — local `public/uploads` (on the VDS `/srv/sqa/app/public/uploads`, git-ignored, served by nginx at `/api/media/`); Vercel Blob only if `BLOB_READ_WRITE_TOKEN` is set
+- Hosting: Arsenal VDS 95.46.96.240 (Ubuntu 24.04, PostgreSQL 18, nginx, systemd `sqa`); configs and `deploy.sh` in `deploy/`. Cloudflare in front (real IP via `CF-Connecting-IP`)
+- Legal data: company requisites live in `src/lib/company.ts` (source: offer v1.1, section 9); accreditation numbers too
 
 ## Rules
 - Brand: primary `#2003bd` (from the actual logo), ink `#10153a`, band `#f2f4fb`, radius 8px. No new colors without reason.

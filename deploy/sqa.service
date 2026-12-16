@@ -1,0 +1,18 @@
+[Unit]
+Description=sqa.uz Next.js site
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=sqa
+WorkingDirectory=/srv/sqa/app
+EnvironmentFile=/srv/sqa/.env
+Environment=NODE_ENV=production PORT=3000 HOSTNAME=127.0.0.1
+ExecStart=/usr/bin/npm run start
+Restart=always
+RestartSec=5
+MemoryMax=1800M
+
+[Install]
+WantedBy=multi-user.target

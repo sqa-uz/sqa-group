@@ -80,7 +80,7 @@ const DOC_ROWS = [
   },
 ] as const;
 
-export const revalidate = 120;
+export const revalidate = 3600;
 
 export default async function HomePage({
   params,

@@ -5,7 +5,7 @@ import { readingMinutes } from "@/lib/article";
 import NewsBrowser from "@/components/public/NewsBrowser";
 import Reveal from "@/components/public/Reveal";
 
-export const revalidate = 120;
+export const revalidate = 3600;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
