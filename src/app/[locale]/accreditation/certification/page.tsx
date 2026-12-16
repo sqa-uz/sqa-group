@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { guardPage } from "@/lib/pageSettings";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -6,7 +7,7 @@ import Reveal from "@/components/public/Reveal";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "accreditation" });
-  return { title: t("certTitle") };
+  return pageMetadata(locale, "/accreditation/certification", { title: t("certTitle"), description: t("certIntro") });
 }
 
 export default async function AccredCertPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -18,7 +19,7 @@ export default async function AccredCertPage({ params }: { params: Promise<{ loc
   return (
     <div className="mx-auto max-w-[1200px] px-4 py-14">
       <Reveal>
-        <p className="eyebrow mb-2">O&apos;ZAKK.MS.0052 · O&apos;z DSt ISO/IEC 17065:2015</p>
+        <p className="eyebrow mb-2">O&apos;ZAK.MS.0052 · O&apos;z DSt ISO/IEC 17065:2015</p>
         <h1 className="text-3xl font-black tracking-tight sm:text-4xl">{t("certTitle")}</h1>
         <p className="mt-4 max-w-3xl text-lg leading-relaxed text-ink-soft">{t("certIntro")}</p>
       </Reveal>
@@ -45,7 +46,7 @@ export default async function AccredCertPage({ params }: { params: Promise<{ loc
         <Reveal delay={100}>
           <a href="/documents/sqa-certification-body-certificate.pdf" target="_blank" rel="noopener noreferrer" className="card card-hover block overflow-hidden">
             <figure>
-              <Image src="/images/certificates/certification-body-2025.jpeg" alt="O'ZAKK.MS.0052" width={500} height={690} className="w-full object-contain" />
+              <Image src="/images/certificates/certification-body-2025.jpeg" alt="O'ZAK.MS.0052" width={500} height={690} className="w-full object-contain" />
             </figure>
           </a>
         </Reveal>

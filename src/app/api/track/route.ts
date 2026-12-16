@@ -9,7 +9,7 @@ const NO_CONTENT = () => new NextResponse(null, { status: 204 });
 /** Records one public page view. Always answers 204 so tracking can never break a page. */
 export async function POST(request: Request) {
   // Previews share the production database; only the live site is counted.
-  if (process.env.VERCEL_ENV === "preview") return NO_CONTENT();
+  if (process.env.VERCEL_ENV === "preview" || process.env.APP_ENV === "preview") return NO_CONTENT();
 
   const ua = request.headers.get("user-agent") ?? "";
   if (isBot(ua)) return NO_CONTENT();
@@ -27,7 +27,8 @@ export async function POST(request: Request) {
   if (!page) return NO_CONTENT();
 
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "0";
-  const country = (request.headers.get("x-vercel-ip-country") ?? "").toUpperCase();
+  // Cloudflare sends the visitor country in CF-IPCountry; the Vercel header is kept for old deployments.
+  const country = (request.headers.get("cf-ipcountry") ?? request.headers.get("x-vercel-ip-country") ?? "").toUpperCase();
   const day = new Date().toISOString().slice(0, 10);
 
   try {

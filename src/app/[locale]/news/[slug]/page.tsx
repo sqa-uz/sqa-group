@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { guardPage } from "@/lib/pageSettings";
 import { notFound } from "next/navigation";
@@ -11,7 +12,7 @@ import { ArticleToc, ReadingProgress, ShareButtons } from "@/components/public/A
 import NewsCard from "@/components/public/NewsCard";
 import Reveal from "@/components/public/Reveal";
 
-export const revalidate = 120;
+export const revalidate = 3600;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
@@ -20,18 +21,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     include: { translations: { where: { locale } } },
   });
   const tr = article?.translations[0];
-  return {
-    title: tr?.title ?? "Blog",
+  const meta = pageMetadata(locale, `/news/${slug}`, {
+    title: tr?.title ?? "SQA Group",
     description: tr?.summary ?? undefined,
-    openGraph: tr
-      ? {
-          type: "article",
-          title: tr.title,
-          description: tr.summary ?? undefined,
-          publishedTime: article?.publishedAt?.toISOString(),
-          images: article?.imageUrl ? [article.imageUrl] : undefined,
-        }
-      : undefined,
+    image: article?.imageUrl ?? null,
+    type: "article",
+  });
+  return {
+    ...meta,
+    openGraph: { ...meta.openGraph, type: "article", publishedTime: article?.publishedAt?.toISOString() },
   };
 }
 
@@ -113,7 +111,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ loc
       {article.imageUrl && (
         <Reveal delay={80}>
           <figure className="card mx-auto mt-9 max-w-5xl overflow-hidden">
-            <Image src={article.imageUrl} alt="" width={1600} height={900} sizes="(max-width: 1100px) 100vw, 1024px" unoptimized={isLocalMediaUrl(article.imageUrl)} className="max-h-[560px] w-full object-cover" priority />
+            <Image src={article.imageUrl} alt={tr.title} width={1600} height={900} sizes="(max-width: 1100px) 100vw, 1024px" unoptimized={isLocalMediaUrl(article.imageUrl)} className="max-h-[560px] w-full object-cover" priority />
           </figure>
         </Reveal>
       )}

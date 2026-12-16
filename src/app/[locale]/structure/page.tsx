@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { guardPage } from "@/lib/pageSettings";
 import Reveal from "@/components/public/Reveal";
@@ -5,12 +6,12 @@ import OrgExplorer from "@/components/public/OrgExplorer";
 import { prisma } from "@/lib/prisma";
 import { STAFF_SLUG } from "@/lib/orgExplorer";
 
-export const revalidate = 120;
+export const revalidate = 3600;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "structurePage" });
-  return { title: t("metaTitle"), description: t("lead") };
+  return pageMetadata(locale, "/structure", { title: t("metaTitle"), description: t("lead") });
 }
 
 export default async function StructurePage({ params }: { params: Promise<{ locale: string }> }) {

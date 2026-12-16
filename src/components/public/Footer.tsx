@@ -2,19 +2,28 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { OFFICE } from "@/lib/site";
+import { ACCREDITATION, COMPANY, OFFER_PDF, PHONE_MAIN, PHONE_MAIN_TEL } from "@/lib/company";
 
 const NAV = [
   { href: "/about", key: "about" },
   { href: "/structure", key: "structure" },
   { href: "/certification-body", key: "certificationBody" },
-  { href: "/what-we-certify", key: "products" },
   { href: "/laboratories", key: "laboratories" },
+  { href: "/what-we-certify", key: "products" },
   { href: "/team", key: "team" },
   { href: "/news", key: "news" },
-  { href: "/schemes", key: "schemes" },
-  { href: "/apply", key: "apply" },
-  { href: "/appeals", key: "appeals" },
   { href: "/contacts", key: "contacts" },
+] as const;
+
+/** Legal and client documents. The personal data policy and company details are always shown. */
+const DOCS = [
+  { href: OFFER_PDF, key: "offerTitle", external: true },
+  { href: "/rules", key: "rules" },
+  { href: "/schemes", key: "schemes" },
+  { href: "/verify", key: "verify" },
+  { href: "/appeals", key: "appeals" },
+  { href: "/privacy", key: "privacy" },
+  { href: "/about#requisites", key: "requisites" },
 ] as const;
 
 export default function Footer({ hiddenHrefs = [] }: { hiddenHrefs?: string[] }) {
@@ -33,10 +42,10 @@ export default function Footer({ hiddenHrefs = [] }: { hiddenHrefs?: string[] })
           <p className="text-lg font-bold sm:text-xl">{t("cta")}</p>
           <div className="flex flex-wrap gap-3">
             <a
-              href="tel:+998951958040"
+              href={PHONE_MAIN_TEL}
               className="whitespace-nowrap rounded-card border border-white/30 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
             >
-              +998 95 195 80 40
+              {PHONE_MAIN}
             </a>
             {!hidden.has("/apply") && (
               <Link
@@ -50,7 +59,7 @@ export default function Footer({ hiddenHrefs = [] }: { hiddenHrefs?: string[] })
         </div>
       </div>
 
-      <div className="mx-auto grid max-w-[1200px] gap-10 px-4 py-14 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto grid max-w-[1200px] gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <div className="flex items-center gap-3">
             <Image src="/images/logo/logo-black.jpg" alt="" width={44} height={44} className="rounded-[2px] ring-1 ring-white/20" />
@@ -87,12 +96,31 @@ export default function Footer({ hiddenHrefs = [] }: { hiddenHrefs?: string[] })
         </div>
 
         <div>
+          <h3 className="text-sm font-bold uppercase tracking-wide text-white/50">{t("docsTitle")}</h3>
+          <ul className="mt-4 space-y-2.5">
+            {DOCS.filter((item) => !hidden.has(item.href)).map((item) => (
+              <li key={item.href}>
+                {"external" in item ? (
+                  <a href={item.href} target="_blank" rel="noopener" className="text-sm text-white/75 transition-colors hover:text-white">
+                    {tn(item.key)}
+                  </a>
+                ) : (
+                  <Link href={item.href} className="text-sm text-white/75 transition-colors hover:text-white">
+                    {tn(item.key)}
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
           <h3 className="text-sm font-bold uppercase tracking-wide text-white/50">{t("contactsTitle")}</h3>
           <ul className="mt-4 space-y-3 text-sm text-white/75">
             <li>{tc("address")}</li>
             <li>
-              <a href="tel:+998951958040" className="font-medium text-white transition-colors hover:text-white/75">
-                +998 95 195 80 40
+              <a href={PHONE_MAIN_TEL} className="font-medium text-white transition-colors hover:text-white/75">
+                {PHONE_MAIN}
               </a>
             </li>
             <li>
@@ -100,34 +128,34 @@ export default function Footer({ hiddenHrefs = [] }: { hiddenHrefs?: string[] })
                 info@sqa.uz
               </a>
             </li>
+            <li>
+              {/* A plain link, not an embedded map: no third-party request on every page. */}
+              <a
+                href={OFFICE.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-card border border-white/20 bg-white/5 px-3 py-2 font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/10"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
+                  <circle cx="12" cy="9.5" r="2.5" />
+                </svg>
+                {t("mapLink")} ↗
+              </a>
+            </li>
           </ul>
         </div>
 
-        <div>
-          <h3 className="text-sm font-bold uppercase tracking-wide text-white/50">{t("officeTitle")}</h3>
-          <div className="relative mt-4 h-40 overflow-hidden rounded-card border border-white/15 bg-white">
-            <iframe
-              title={t("officeTitle")}
-              src={OFFICE.embedSrc}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="absolute inset-0 h-full w-full border-0"
-            />
-            <a
-              href={OFFICE.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={t("officeTitle")}
-              className="absolute inset-0"
-            />
-          </div>
-        </div>
       </div>
 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-2 px-4 py-5 text-xs text-white/55">
-          <span>© {year} Standart and Quality Assessment Group. {t("rights")}</span>
-          <span>O&#39;ZAKK.MS.0052 · O&#39;ZAKK.SL.0162 · O&#39;ZAKK.SL.0437</span>
+          <span>
+            © {year} Standart and Quality Assessment Group. {t("rights")} · {t("stir")} {COMPANY.stir}
+          </span>
+          <span>
+            {ACCREDITATION.body} · {ACCREDITATION.labSqa} · {ACCREDITATION.labSlab}
+          </span>
         </div>
       </div>
 

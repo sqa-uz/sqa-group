@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { guardPage } from "@/lib/pageSettings";
 import { prisma } from "@/lib/prisma";
@@ -5,12 +6,12 @@ import { readingMinutes } from "@/lib/article";
 import NewsBrowser from "@/components/public/NewsBrowser";
 import Reveal from "@/components/public/Reveal";
 
-export const revalidate = 120;
+export const revalidate = 3600;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "news" });
-  return { title: t("title") };
+  return pageMetadata(locale, "/news", { title: t("title"), description: t("intro") });
 }
 
 export default async function NewsPage({ params }: { params: Promise<{ locale: string }> }) {

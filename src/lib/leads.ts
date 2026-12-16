@@ -38,10 +38,14 @@ export async function submitApplication(_prev: LeadState | undefined, formData: 
   if (!name || !phone || !message || !SERVICE_TYPES.includes(serviceType)) {
     return { error: "validation" };
   }
+  // Consent to personal data processing is required (Law ZRU-547); never trust the browser alone.
+  if (formData.get("consent") !== "on") {
+    return { error: "consent" };
+  }
 
   try {
     await prisma.lead.create({
-      data: { name, phone, email: email || null, company: company || null, serviceType, message, locale },
+      data: { name, phone, email: email || null, company: company || null, serviceType, message, locale, consentAt: new Date() },
     });
   } catch (error) {
     logError("lead.create_failed", error, { service_type: serviceType });
@@ -60,6 +64,7 @@ export async function submitApplication(_prev: LeadState | undefined, formData: 
       `Email: ${email || "Ko'rsatilmagan"}`,
       `Tashkilot: ${company || "Ko'rsatilmagan"}`,
       `Sayt tili: ${locale}`,
+      "Shaxsga doir ma'lumotlarga ishlov berishga rozilik: berilgan",
       "",
       "Mahsulot va so'rov tafsilotlari:",
       message,

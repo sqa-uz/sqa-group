@@ -16,6 +16,16 @@ import LearnChevron from "@/components/public/LearnChevron";
 import BeyondServices from "@/components/public/BeyondServices";
 import StepsTimeline from "@/components/public/StepsTimeline";
 import { ITEMS } from "@/lib/scopeSearch";
+import { pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "home" });
+  const title = "SQA Group — Standart and Quality Assessment Group";
+  const meta = pageMetadata(locale, "", { title, description: t("heroText") });
+  // The layout template would append "· SQA Group" a second time.
+  return { ...meta, title: { absolute: title } };
+}
 
 const UNIQUE_CODES = new Set(ITEMS.flatMap((i) => i.codes)).size;
 
@@ -52,7 +62,7 @@ const DOC_ROWS = [
     title: "accredCertTitle",
     teaser: "accredCertTeaser",
     icon: "M6 3h9l4 4v14H6zM15 3v4h4M9 13l2 2 4-4",
-    pdfs: [{ href: "/documents/sqa-certification-body-scope.pdf", label: "O'ZAKK.MS.0052" }],
+    pdfs: [{ href: "/documents/sqa-certification-body-scope.pdf", label: "O'ZAK.MS.0052" }],
   },
   {
     href: "/accreditation/laboratories",
@@ -60,8 +70,8 @@ const DOC_ROWS = [
     teaser: "accredLabTeaser",
     icon: "M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7.5 14h9",
     pdfs: [
-      { href: "/documents/sqa-laboratory-scope.pdf", label: "O'ZAKK.SL.0162" },
-      { href: "/documents/sqa-s-lab-scope.pdf", label: "O'ZAKK.SL.0437" },
+      { href: "/documents/sqa-laboratory-scope.pdf", label: "O'ZAK.SL.0162" },
+      { href: "/documents/sqa-s-lab-scope.pdf", label: "O'ZAK.SL.0437" },
     ],
   },
   {
@@ -80,7 +90,7 @@ const DOC_ROWS = [
   },
 ] as const;
 
-export const revalidate = 120;
+export const revalidate = 3600;
 
 export default async function HomePage({
   params,
@@ -196,7 +206,7 @@ export default async function HomePage({
             >
               <Image
                 src={PHOTO.certification}
-                alt=""
+                alt={t("certBodyCardTitle")}
                 fill
                 sizes="(max-width: 1024px) 100vw, 600px"
                 className="object-cover object-[55%_center] transition-transform duration-500 group-hover:scale-105"
@@ -228,7 +238,7 @@ export default async function HomePage({
                 <div className="relative aspect-[16/9] overflow-hidden sm:aspect-auto sm:min-h-[200px]">
                   <Image
                     src={c.img}
-                    alt=""
+                    alt={c.title}
                     fill
                     sizes="(max-width: 640px) 100vw, 240px"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -356,9 +366,9 @@ export default async function HomePage({
         </Reveal>
         <div className="grid grid-cols-3 gap-3 sm:gap-4">
           {[
-            { src: "/images/certificates/certification-body-2025.jpeg", caption: "O'ZAKK.MS.0052", href: "/documents/sqa-certification-body-certificate.pdf" },
-            { src: "/images/certificates/testing-laboratory-2025.jpeg", caption: "O'ZAKK.SL.0162", href: "/documents/sqa-laboratory-certificate.pdf" },
-            { src: "/images/certificates/s-lab-2026.jpeg", caption: "O'ZAKK.SL.0437", href: "/documents/sqa-s-lab-certificate.pdf" },
+            { src: "/images/certificates/certification-body-2025.jpeg", caption: "O'ZAK.MS.0052", href: "/documents/sqa-certification-body-certificate.pdf" },
+            { src: "/images/certificates/testing-laboratory-2025.jpeg", caption: "O'ZAK.SL.0162", href: "/documents/sqa-laboratory-certificate.pdf" },
+            { src: "/images/certificates/s-lab-2026.jpeg", caption: "O'ZAK.SL.0437", href: "/documents/sqa-s-lab-certificate.pdf" },
           ].map((c, i) => (
             <Reveal key={c.caption} delay={i * 80}>
               <a href={c.href} target="_blank" rel="noopener noreferrer" className="card card-hover block overflow-hidden">

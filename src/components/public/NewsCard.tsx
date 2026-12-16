@@ -26,7 +26,7 @@ export default function NewsCard({
         {imageUrl ? (
           <Image
             src={imageUrl}
-            alt=""
+            alt={title}
             fill
             unoptimized={isLocalMediaUrl(imageUrl)}
             sizes="(max-width: 768px) 100vw, 33vw"

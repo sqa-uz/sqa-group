@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import { guardPage } from "@/lib/pageSettings";
@@ -9,7 +10,7 @@ import ApplySection from "@/components/public/ApplySection";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "certificationBody" });
-  return { title: t("title") };
+  return pageMetadata(locale, "/certification-body", { title: t("title"), description: t("intro") });
 }
 
 export default async function CertificationBodyPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -21,7 +22,7 @@ export default async function CertificationBodyPage({ params }: { params: Promis
   return (
     <div className="mx-auto max-w-[1200px] px-4 py-14">
       <Reveal>
-        <p className="eyebrow mb-2">O&#39;ZAKK.MS.0052 · O&#39;z DSt ISO/IEC 17065:2015</p>
+        <p className="eyebrow mb-2">O&#39;ZAK.MS.0052 · O&#39;z DSt ISO/IEC 17065:2015</p>
         <h1 className="text-3xl font-black tracking-tight sm:text-4xl">{t("title")}</h1>
         <p className="mt-4 max-w-3xl text-lg leading-relaxed text-ink-soft">{t("intro")}</p>
         <Link
@@ -83,7 +84,7 @@ export default async function CertificationBodyPage({ params }: { params: Promis
             className="card card-hover sticky top-24 block overflow-hidden"
           >
             <figure>
-              <Image src="/images/certificates/certification-body-2025.jpeg" alt="O'ZAKK.MS.0052" width={500} height={690} className="w-full object-contain" />
+              <Image src="/images/certificates/certification-body-2025.jpeg" alt="O'ZAK.MS.0052" width={500} height={690} className="w-full object-contain" />
             </figure>
           </a>
         </Reveal>

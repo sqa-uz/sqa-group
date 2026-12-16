@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import SuccessCheck from "./SuccessCheck";
+import ConsentCheckbox from "./ConsentCheckbox";
 import { submitApplication, type LeadState } from "@/lib/leads";
 
 const inputCls =
@@ -10,6 +11,7 @@ const inputCls =
 
 export default function ApplicationForm({ defaultService }: { defaultService?: string }) {
   const t = useTranslations("apply");
+  const tConsent = useTranslations("consent");
   const locale = useLocale();
   const [state, action, pending] = useActionState<LeadState | undefined, FormData>(submitApplication, undefined);
 
@@ -62,7 +64,11 @@ export default function ApplicationForm({ defaultService }: { defaultService?: s
         <textarea name="message" required rows={4} maxLength={4000} className={inputCls} />
       </label>
 
-      {state?.error && <p className="text-sm font-medium text-red-600">{t("error")}</p>}
+      <ConsentCheckbox />
+
+      {state?.error && (
+        <p className="text-sm font-medium text-red-600">{state.error === "consent" ? tConsent("error") : t("error")}</p>
+      )}
 
       <button
         type="submit"

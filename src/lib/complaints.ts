@@ -73,6 +73,10 @@ export async function submitComplaint(
   ) {
     return { error: "validation" };
   }
+  // Consent to personal data processing is required (Law ZRU-547).
+  if (formData.get("consent") !== "on") {
+    return { error: "consent" };
+  }
 
   const typeLabel = SUBMISSION_TYPE_UZ[data.submissionType] ?? data.submissionType;
   const documentBuffer = await buildComplaintDocx(data);
@@ -85,6 +89,7 @@ export async function submitComplaint(
       `Sayt orqali yangi ${typeLabel.toLowerCase()} yuborildi.`,
       "",
       `Murojaat turi: ${typeLabel}`,
+      "Shaxsga doir ma'lumotlarga ishlov berishga rozilik: berilgan",
       `Murojaatchi: ${data.applicantName}`,
       `Tashkilot: ${data.organization || "Ko'rsatilmagan"}`,
       `Maqomi: ${data.applicantRole || "Ko'rsatilmagan"}`,

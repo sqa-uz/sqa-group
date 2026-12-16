@@ -19,7 +19,7 @@ export const LABS: Lab[] = [
     photo: "https://images.unsplash.com/photo-1700727448542-50531bc60211?auto=format&fit=crop&w=1200&q=80",
     certificate: {
       img: "/images/certificates/testing-laboratory-2025.jpeg",
-      caption: "O'ZAKK.SL.0162",
+      caption: "O'ZAK.SL.0162",
       href: "/documents/sqa-laboratory-certificate.pdf",
     },
   },
@@ -32,7 +32,7 @@ export const LABS: Lab[] = [
     photo: "https://images.unsplash.com/photo-1758101755915-462eddc23f57?auto=format&fit=crop&w=1200&q=80",
     certificate: {
       img: "/images/certificates/s-lab-2026.jpeg",
-      caption: "O'ZAKK.SL.0437",
+      caption: "O'ZAK.SL.0437",
       href: "/documents/sqa-s-lab-certificate.pdf",
     },
   },

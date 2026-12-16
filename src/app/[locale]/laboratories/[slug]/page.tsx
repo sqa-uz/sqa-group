@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const lab = labBySlug(slug);
   if (!lab) return {};
   const t = await getTranslations({ locale, namespace: "laboratories" });
-  return { title: t(lab.title), description: t(lab.text) };
+  return pageMetadata(locale, `/laboratories/${slug}`, { title: t(lab.title), description: t(lab.text) });
 }
 
 export default async function LaboratoryPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
@@ -93,7 +94,7 @@ export default async function LaboratoryPage({ params }: { params: Promise<{ loc
           <Reveal delay={80}>
             <Link href={`/laboratories/${other.slug}`} className="t-learn card card-hover group grid overflow-hidden sm:grid-cols-[40%_1fr]">
               <div className="relative aspect-[16/9] overflow-hidden sm:aspect-auto sm:min-h-[150px]">
-                <Image src={other.photo} alt="" fill sizes="(max-width: 640px) 100vw, 260px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                <Image src={other.photo} alt={t(other.title)} fill sizes="(max-width: 640px) 100vw, 260px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
               </div>
               <div className="flex flex-col p-5">
                 <p className="text-[11px] font-bold uppercase tracking-wide text-ink-soft">{t("otherLab")}</p>

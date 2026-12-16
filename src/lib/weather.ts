@@ -5,7 +5,7 @@ export async function getTashkentWeather(): Promise<Weather | null> {
   try {
     const res = await fetch(
       "https://api.open-meteo.com/v1/forecast?latitude=41.2995&longitude=69.2401&current=temperature_2m,weather_code,is_day&timezone=Asia%2FTashkent",
-      { next: { revalidate: 900 }, signal: AbortSignal.timeout(3000) },
+      { next: { revalidate: 3600 }, signal: AbortSignal.timeout(3000) },
     );
     if (!res.ok) return null;
     const data = (await res.json()) as { current?: { temperature_2m?: number; weather_code?: number; is_day?: number } };

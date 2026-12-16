@@ -18,14 +18,14 @@
     "home": "Bosh sahifa",
     "about": "Biz haqimizda",
     "certificationBody": "Sertifikatlash organi",
-    "products": "Akkreditatsiya sohamiz",
+    "products": "Nimalarni sertifikatlaymiz",
     "laboratories": "Laboratoriyalar",
     "team": "Jamoa",
-    "news": "Blog",
+    "news": "Yangiliklar va e'lonlar",
     "financing": "Moliyalashtirish",
     "schemes": "Sertifikatlash sxemalari",
     "accreditation": "Akkreditatsiya",
-    "accreditationCertification": "Sertifikatlash sohasi",
+    "accreditationCertification": "Sertifikatlash organi sohasi",
     "accreditationLaboratories": "Laboratoriyalar sohasi",
     "appeals": "Shikoyat va takliflar",
     "contacts": "Aloqa",
@@ -37,10 +37,18 @@
     "structure": "Tashkiliy tuzilma",
     "structureShort": "Tuzilma",
     "offer": "Oferta",
-    "offerTitle": "Ommaviy oferta (PDF)"
+    "offerTitle": "Ommaviy oferta (PDF)",
+    "groupServices": "Xizmatlar",
+    "groupCompany": "Kompaniya",
+    "groupClients": "Mijozlarga",
+    "rules": "Arizachilar uchun qoidalar",
+    "verify": "Sertifikatni tekshirish",
+    "privacy": "Shaxsga doir ma'lumotlar siyosati",
+    "requisites": "Rekvizitlar",
+    "call": "Qo'ng'iroq qilish"
   },
   "home": {
-    "heroEyebrow": "O'ZAKK tomonidan akkreditatsiyalangan",
+    "heroEyebrow": "O'ZAK tomonidan akkreditatsiyalangan",
     "heroTitle": "Mahsulot sertifikatlashtirish va sinov bo'yicha ishonchli hamkoringiz",
     "heroText": "SQA Group — mahsulotlarni sertifikatlashtirish organi va akkreditatsiyalangan sinov laboratoriyalari. Biz O'zbekiston va xalqaro standartlarga muvofiqlikni xolis baholaymiz.",
     "ribbonCertBody": "Sertifikatlash organi",
@@ -55,12 +63,12 @@
     "lab2CardTitle": "S-LAB sinov laboratoriyasi",
     "lab2CardText": "O'z DSt ISO/IEC 17025:2019 bo'yicha akkreditatsiyalangan ikkinchi sinov laboratoriyamiz.",
     "certificatesTitle": "Akkreditatsiya guvohnomalari",
-    "certificatesText": "Uchala bo'linma ham O'zbekiston akkreditatsiya markazi (O'ZAKK) tomonidan akkreditatsiyalangan. Guvohnomani PDF shaklida ochish uchun ustiga bosing, holatini esa rasmiy saytda tekshirish mumkin.",
+    "certificatesText": "Uchala bo'linma ham O'zbekiston akkreditatsiya markazi (O'ZAK) tomonidan akkreditatsiyalangan. Guvohnomani PDF shaklida ochish uchun ustiga bosing, holatini esa rasmiy saytda tekshirish mumkin.",
     "certificatesSubtitle": "Rasmiy hujjatlar",
     "teamTitle": "Bizning jamoa",
     "teamSubtitle": "Mutaxassislarimiz",
-    "newsTitle": "Blogdagi so'nggi maqolalar",
-    "newsSubtitle": "Blog",
+    "newsTitle": "So'nggi yangiliklar va e'lonlar",
+    "newsSubtitle": "Yangiliklar",
     "financingTitle": "Moliyalashtirish manbalari",
     "financingTeaser": "Idoraning moliyalashtirish manbalari va moliyaviy mustaqillik kafolatlari haqida ma'lumot.",
     "schemesTitle": "Sertifikatlash sxemalari",
@@ -109,16 +117,16 @@
   "about": {
     "title": "Biz haqimizda",
     "intro": "\"Standart and Quality Assessment Group\" MChJ (SQA Group) — 2013-yildan beri faoliyat yuritayotgan Toshkentdagi muvofiqlikni baholash kompaniyasi. Uning tarkibida mahsulotlarni sertifikatlashtirish organi va ikkita akkreditatsiyalangan sinov laboratoriyasi bor.",
-    "statAccreditations": "ta O'ZAKK akkreditatsiya guvohnomasi",
+    "statAccreditations": "ta O'ZAK akkreditatsiya guvohnomasi",
     "statProducts": "turdagi mahsulot akkreditatsiya sohasida",
     "statCodes": "ta TIF TN kodi",
     "statTeam": "nafar mutaxassis jamoada",
     "unitsTitle": "Bo'linmalarimiz",
-    "unitsEyebrow": "O'ZAKK akkreditatsiyasi",
+    "unitsEyebrow": "O'ZAK akkreditatsiyasi",
     "units": [
       {
         "title": "Mahsulotlarni sertifikatlashtirish organi",
-        "code": "O'ZAKK.MS.0052",
+        "code": "O'ZAK.MS.0052",
         "standard": "O'z DSt ISO/IEC 17065:2015",
         "text": "Mahalliy ishlab chiqaruvchilar va import qiluvchilar mahsulotlarini majburiy va ixtiyoriy sertifikatlashtirish.",
         "valid": "Guvohnoma 11.01.2027 gacha amal qiladi",
@@ -126,7 +134,7 @@
       },
       {
         "title": "SQA sinov laboratoriyasi",
-        "code": "O'ZAKK.SL.0162",
+        "code": "O'ZAK.SL.0162",
         "standard": "O'z DSt ISO/IEC 17025:2019",
         "text": "Sertifikatlashtirish maqsadida mahsulot namunalarini sinash va o'lchash.",
         "valid": "Guvohnoma 10.01.2027 gacha amal qiladi",
@@ -134,7 +142,7 @@
       },
       {
         "title": "S-LAB sinov laboratoriyasi",
-        "code": "O'ZAKK.SL.0437",
+        "code": "O'ZAK.SL.0437",
         "standard": "O'z DSt ISO/IEC 17025:2019",
         "text": "Guruhning ikkinchi akkreditatsiyalangan sinov laboratoriyasi.",
         "valid": "Guvohnoma 11.05.2031 gacha amal qiladi",
@@ -219,7 +227,7 @@
     "storyTitle": "Bizning tariximiz",
     "story": [
       "SQA Group 2013-yilda Toshkentda tashkil etilgan. Birinchi kundan boshlab O'zbekistonning ishlab chiqaruvchilari va import qiluvchilari bilan ishlaymiz va ularga eng muhim narsani isbotlashda yordam beramiz: mahsuloti xavfsiz va talablarga javob beradi.",
-      "Akkreditatsiyani 2022-yilgacha olganmiz, 2022-yil yanvarida esa O'zbekiston akkreditatsiya markazida (O'ZAKK) qayta akkreditatsiyadan muvaffaqiyatli o'tdik: sertifikatlashtirish organi — ISO/IEC 17065, sinov laboratoriyasi — ISO/IEC 17025 bo'yicha.",
+      "Akkreditatsiyani 2022-yilgacha olganmiz, 2022-yil yanvarida esa O'zbekiston akkreditatsiya markazida (O'ZAK) qayta akkreditatsiyadan muvaffaqiyatli o'tdik: sertifikatlashtirish organi — ISO/IEC 17065, sinov laboratoriyasi — ISO/IEC 17025 bo'yicha.",
       "2026-yil mayida ikkinchi akkreditatsiyalangan laboratoriya — S-LAB qo'shildi. Bugun organning akkreditatsiya sohasi 188 turdagi mahsulotni qamrab oladi: polimer quvurlar va linoleumdan tortib mebel, idish-tovoq va bolalar maydonchalari jihozlarigacha.",
       "Biz allaqachon faqat mahsulotni sertifikatlashtirish bilan cheklanmaymiz. Kompaniyalarga menejment tizimlarini sertifikatlashtirishga tayyorlanishda, yevropalik hamkorlarimiz bilan birga esa Yevropaga eksport uchun sertifikat va ruxsat beruvchi hujjatlarni olishda yordam beramiz. O'zbekiston va butun Markaziy Osiyo eksportchilari bu masalalarni Toshkentda, o'zbek yoki rus tilida hal qiladi.",
       "Biz uchun eng muhimi 2013-yildan beri o'zgarmagan: xolislik, aniqlik va mijoz vaqtini qadrlash."
@@ -231,17 +239,17 @@
       },
       {
         "year": "2022",
-        "text": "O'ZAKK qayta akkreditatsiyasi: sertifikatlashtirish organi (O'ZAKK.MS.0052, ISO/IEC 17065) va sinov laboratoriyasi (O'ZAKK.SL.0162, ISO/IEC 17025)"
+        "text": "O'ZAK qayta akkreditatsiyasi: sertifikatlashtirish organi (O'ZAK.MS.0052, ISO/IEC 17065) va sinov laboratoriyasi (O'ZAK.SL.0162, ISO/IEC 17025)"
       },
       {
         "year": "2026",
-        "text": "Ikkinchi laboratoriya S-LAB (O'ZAKK.SL.0437), 188 turdagi mahsulotni qamragan akkreditatsiya sohasi, yevropalik hamkorlar bilan hamkorlik"
+        "text": "Ikkinchi laboratoriya S-LAB (O'ZAK.SL.0437), 188 turdagi mahsulotni qamragan akkreditatsiya sohasi, yevropalik hamkorlar bilan hamkorlik"
       }
     ]
   },
   "certificationBody": {
     "title": "Sertifikatlash organi",
-    "intro": "Mahsulotlarni sertifikatlashtirish organi O'z DSt ISO/IEC 17065:2015 talablariga muvofiq faoliyat yuritadi va O'ZAKK.MS.0052 raqamli guvohnoma asosida akkreditatsiyalangan.",
+    "intro": "Mahsulotlarni sertifikatlashtirish organi O'z DSt ISO/IEC 17065:2015 talablariga muvofiq faoliyat yuritadi va O'ZAK.MS.0052 raqamli guvohnoma asosida akkreditatsiyalangan.",
     "scopeTitle": "Faoliyat doirasi",
     "scopeText": "Organ akkreditatsiya sohasiga kiritilgan mahsulot guruhlari bo'yicha majburiy va ixtiyoriy sertifikatlashtirishni amalga oshiradi: hujjatlarni ko'rib chiqish, namuna olish, sinovlarni tashkil etish, muvofiqlikni baholash va sertifikat berish.",
     "impartialityTitle": "Xolislik kafolati",
@@ -259,11 +267,11 @@
     "title": "Sinov laboratoriyalari",
     "intro": "Idoramiz tarkibida ikkita sinov bo'linmasi faoliyat yuritadi. Laboratoriyalar zamonaviy uskunalar bilan jihozlangan va malakali mutaxassislar tomonidan boshqariladi.",
     "lab1Title": "SQA sinov laboratoriyasi",
-    "lab1Text": "O'z DSt ISO/IEC 17025:2019 bo'yicha akkreditatsiyalangan (guvohnoma O'ZAKK.SL.0162). Akkreditatsiya sohasiga kiritilgan mahsulotlar bo'yicha sinov va o'lchovlarni amalga oshiradi.",
-    "lab1Badge": "O'ZAKK.SL.0162",
+    "lab1Text": "O'z DSt ISO/IEC 17025:2019 bo'yicha akkreditatsiyalangan (guvohnoma O'ZAK.SL.0162). Akkreditatsiya sohasiga kiritilgan mahsulotlar bo'yicha sinov va o'lchovlarni amalga oshiradi.",
+    "lab1Badge": "O'ZAK.SL.0162",
     "lab2Title": "S-LAB sinov laboratoriyasi",
-    "lab2Text": "O'z DSt ISO/IEC 17025:2019 bo'yicha akkreditatsiyalangan ikkinchi sinov laboratoriyamiz (guvohnoma O'ZAKK.SL.0437). Qo'shimcha mahsulot guruhlari bo'yicha sinov va o'lchovlarni amalga oshiradi.",
-    "lab2Badge": "O'ZAKK.SL.0437",
+    "lab2Text": "O'z DSt ISO/IEC 17025:2019 bo'yicha akkreditatsiyalangan ikkinchi sinov laboratoriyamiz (guvohnoma O'ZAK.SL.0437). Qo'shimcha mahsulot guruhlari bo'yicha sinov va o'lchovlarni amalga oshiradi.",
+    "lab2Badge": "O'ZAK.SL.0437",
     "downloadCert": "Guvohnomani yuklab olish",
     "equipmentTitle": "Nima uchun bizning laboratoriyalar",
     "eq1": "Akkreditatsiyalangan sinov usullari",
@@ -288,9 +296,9 @@
     "emptyState": "Jamoa a'zolari tez orada qo'shiladi."
   },
   "news": {
-    "title": "Blog",
+    "title": "Yangiliklar va e'lonlar",
     "subtitle": "So'nggi xabarlar",
-    "intro": "Kompaniya faoliyati, akkreditatsiya va soha yangiliklari.",
+    "intro": "Kompaniya faoliyati, akkreditatsiya, rasmiy e'lonlar va soha yangiliklari.",
     "latestTitle": "So'nggi maqolalar",
     "emptyState": "Hozircha maqolalar yo'q.",
     "publishedOn": "Chop etilgan sana",
@@ -400,10 +408,10 @@
   },
   "accreditation": {
     "certTitle": "Sertifikatlash organining akkreditatsiya sohasi",
-    "certIntro": "Sertifikatlash organi O'ZAKK.MS.0052 guvohnomasi bilan akkreditatsiyalangan. Akkreditatsiya sohasi guvohnomaning ajralmas qismi hisoblanadi.",
+    "certIntro": "Sertifikatlash organi O'ZAK.MS.0052 guvohnomasi bilan akkreditatsiyalangan. Akkreditatsiya sohasi guvohnomaning ajralmas qismi hisoblanadi.",
     "certText": "Akkreditatsiya sohasiga kiritilgan mahsulot guruhlari bo'yicha to'liq ro'yxat bilan tanishish uchun rasmiy guvohnoma ilovasini yuklab oling yoki akkred.uz saytida tekshiring.",
     "labTitle": "Sinov laboratoriyalarining akkreditatsiya sohasi",
-    "labIntro": "SQA sinov laboratoriyasi O'ZAKK.SL.0162, S-LAB sinov laboratoriyasi esa O'ZAKK.SL.0437 guvohnomasi bilan akkreditatsiyalangan. Har bir laboratoriyaning akkreditatsiya sohasi tegishli sinov turlari va usullarini belgilaydi.",
+    "labIntro": "SQA sinov laboratoriyasi O'ZAK.SL.0162, S-LAB sinov laboratoriyasi esa O'ZAK.SL.0437 guvohnomasi bilan akkreditatsiyalangan. Har bir laboratoriyaning akkreditatsiya sohasi tegishli sinov turlari va usullarini belgilaydi.",
     "labText": "Har ikki laboratoriyaning akkreditatsiya sohasiga kiritilgan sinov usullari rasmiy guvohnoma ilovalarida keltirilgan. Guvohnomalarni quyida ko'rishingiz va yuklab olishingiz yoki akkred.uz orqali tekshirishingiz mumkin.",
     "labOneTitle": "SQA sinov laboratoriyasi",
     "labOneText": "Mahsulot namunalarini akkreditatsiya doirasidagi usullar bo'yicha sinovdan o'tkazadi va natijalar asosida rasmiy sinov bayonnomalarini taqdim etadi.",
@@ -474,7 +482,8 @@
     "hoursTitle": "Ish vaqti",
     "hours": "Dushanba – Juma, 9:00 – 18:00",
     "socialTitle": "Ijtimoiy tarmoqlar",
-    "directorEmailLabel": "Rahbariyat bilan bog'lanish"
+    "directorEmailLabel": "Rahbariyat bilan bog'lanish",
+    "officePhotoAlt": "SQA laboratoriyasida sinov"
   },
   "footer": {
     "tagline": "Mahsulotlarni sertifikatlashtirish organi va akkreditatsiyalangan sinov laboratoriyalari.",
@@ -482,7 +491,10 @@
     "contactsTitle": "Aloqa",
     "officeTitle": "Ofisimiz",
     "rights": "Barcha huquqlar himoyalangan.",
-    "cta": "Sertifikat kerakmi? Qo'ng'iroq qiling yoki so'rov yuboring."
+    "cta": "Sertifikat kerakmi? Qo'ng'iroq qiling yoki so'rov yuboring.",
+    "docsTitle": "Hujjatlar",
+    "mapLink": "Xaritada ochish",
+    "stir": "STIR"
   },
   "admin": {
     "loginTitle": "Administrator kirishi"
@@ -517,7 +529,7 @@
   "products": {
     "title": "Akkreditatsiya sohamiz",
     "intro": "SQA sertifikatlashtirish organi akkreditatsiya doirasida sertifikatlaydigan mahsulotlar ro'yxati. Mahsulotingizni TIF TN kodi yoki nomi bo'yicha toping.",
-    "sourceNote": "Nomlar, kodlar va me'yoriy hujjatlar O'ZAKK.MS.0052 akkreditatsiya sohasi (15.10.2026-yildagi 13-sonli tahriri) bo'yicha keltirilgan.",
+    "sourceNote": "Nomlar, kodlar va me'yoriy hujjatlar O'ZAK.MS.0052 akkreditatsiya sohasi (15.10.2026-yildagi 13-sonli tahriri) bo'yicha keltirilgan.",
     "searchLabel": "TIF TN kodi yoki nomi bo'yicha qidirish",
     "searchPlaceholder": "TIF TN kodi (masalan, 3917) yoki mahsulot nomi",
     "countAll": "Akkreditatsiya sohasida jami: {count} ta pozitsiya",
@@ -583,7 +595,7 @@
     "support": "Yordamchi bo'linma",
     "more": "Bo'linma haqida batafsil",
     "statStaff": "nafar xodim",
-    "statCertificates": "ta O'ZAKK akkreditatsiya guvohnomasi",
+    "statCertificates": "ta O'ZAK akkreditatsiya guvohnomasi",
     "statLabs": "ta sinov laboratoriyasi",
     "statFounded": "tashkil topgan yil",
     "nodes": {
@@ -685,5 +697,127 @@
       "intern": "Stajyor",
       "technical": "Texnik xodim"
     }
+  },
+  "consent": {
+    "label": "Murojaatimni ko'rib chiqish va men bilan bog'lanish uchun «Standart and Quality Assessment Group» MChJ shaxsga doir ma'lumotlarimga <policy>ishlov berish siyosati</policy>ga muvofiq ishlov berishiga roziman. Ma'lumotlar e'lon qilinmaydi va uchinchi shaxslarga ularning o'z maqsadlari uchun berilmaydi.",
+    "error": "Shaxsga doir ma'lumotlarga ishlov berishga rozilikni tasdiqlang."
+  },
+  "privacy": {
+    "title": "Shaxsga doir ma'lumotlarga ishlov berish siyosati",
+    "intro": "Ushbu siyosat sqa.uz sayti orqali olingan shaxsga doir ma'lumotlarga qanday ishlov berilishini O'zbekiston Respublikasining «Shaxsga doir ma'lumotlar to'g'risida»gi O'RQ-547-son Qonuniga muvofiq tushuntiradi.",
+    "edition": "Tahrir: 2026-yil 16-dekabr",
+    "sections": [
+      {
+        "title": "1. Mulkdor va operator",
+        "text": "«Standart and Quality Assessment Group» MChJ (STIR 302714454), Toshkent sh., Chilonzor tumani, Zarkand ko'chasi, 1-berk ko'chasi, 11-uy. Aloqa: info@sqa.uz, +998 95 195 80 40."
+      },
+      {
+        "title": "2. Qaysi ma'lumotlarga ishlov beramiz",
+        "items": [
+          "Ariza shaklidan: F.I.Sh., telefon, elektron pochta, tashkilot nomi, so'rov matni.",
+          "Shikoyat va apellyatsiya shaklidan: yuqoridagilar, shuningdek pochta manzili, maqom, imzo uchun F.I.Sh. va murojaat mazmuni.",
+          "Sayt statistikasi: ochilgan sahifa, havola manbai, mamlakat, qurilma turi va kun ichida o'zgaradigan shifrlangan identifikator. IP-manzil va brauzer ma'lumotlari ochiq holda saqlanmaydi, kuzatuv cookie-fayllari ishlatilmaydi."
+        ]
+      },
+      {
+        "title": "3. Maqsadlar",
+        "items": [
+          "arizani yoki murojaatni ko'rib chiqish va sizga javob berish;",
+          "shartnoma (oferta) tuzish va bajarish;",
+          "sertifikatlash organi talab qiladigan murojaatlar hisobini yuritish;",
+          "saytning ishlashini tahlil qilish."
+        ]
+      },
+      {
+        "title": "4. Huquqiy asos",
+        "text": "Sub'ektning shaklni yuborishda belgilagan roziligi, shuningdek u tomoni bo'lgan shartnomani tuzish va bajarish zarurati."
+      },
+      {
+        "title": "5. Saqlash joyi va muddati",
+        "text": "Ma'lumotlar O'zbekiston Respublikasi hududida joylashgan serverlarda saqlanadi. Ariza haqidagi bildirishnoma kompaniyaning elektron pochtasiga pochta xizmatlari orqali yetkaziladi. Ma'lumotlar ishlov berish maqsadlari va qonunchilik talab qiladigan muddat davomida saqlanadi, so'ng o'chiriladi."
+      },
+      {
+        "title": "6. Uchinchi shaxslarga berish",
+        "text": "Ma'lumotlar e'lon qilinmaydi va uchinchi shaxslarga ularning o'z maqsadlari uchun berilmaydi. Davlat organlariga faqat qonunda nazarda tutilgan hollarda beriladi."
+      },
+      {
+        "title": "7. Sizning huquqlaringiz",
+        "items": [
+          "ma'lumotlaringizga ishlov berilishi haqida ma'lumot olish;",
+          "ularni aniqlashtirish yoki o'chirishni talab qilish;",
+          "rozilikni qaytarib olish — info@sqa.uz manziliga xat yuboring;",
+          "huquqlaringiz buzilgan deb hisoblasangiz, vakolatli davlat organiga murojaat qilish."
+        ]
+      },
+      {
+        "title": "8. Himoya choralari",
+        "text": "Sayt faqat shifrlangan HTTPS ulanishi orqali ishlaydi, ma'lumotlarga kirish vakolatli xodimlar bilan cheklangan, zaxira nusxalar alohida saqlanadi."
+      }
+    ]
+  },
+  "rules": {
+    "title": "Arizachilar va sertifikat egalari uchun qoidalar",
+    "intro": "Ushbu qoidalar SQA sertifikatlash organi (O'ZAK.MS.0052) bergan sertifikatlarning arizachilari va egalariga tegishli: huquq va majburiyatlar, muvofiqlik belgisidan va sertifikatga havolalardan foydalanish.",
+    "edition": "Tahrir: 2026-yil 16-dekabr",
+    "rightsTitle": "Arizachining huquqlari",
+    "rights": [
+      "ariza berishdan oldin sertifikatlash sxemasi, tartibi va xizmatlar narxi haqida ma'lumot olish;",
+      "taqdim etilgan ma'lumotlarning maxfiyligi;",
+      "ishlar borishi va qaror haqida ma'lumot olish;",
+      "sertifikatlash organining qaroridan apellyatsiya berish va shikoyat qilish;",
+      "amaldagi sertifikatdan va muvofiqlik belgisidan sertifikat sohasi doirasida foydalanish."
+    ],
+    "dutiesTitle": "Arizachi va sertifikat egasining majburiyatlari",
+    "duties": [
+      "sertifikatlash talablariga, jumladan organ xabar qilgan o'zgarishlarga rioya qilish;",
+      "baholash uchun sharoit yaratish: hujjatlar, mahsulot, namunalar va tegishli joylarga kirish imkonini berish;",
+      "faqat sertifikat berilgan mahsulotga nisbatan sertifikatlanganligini bildirish;",
+      "sertifikatdan organ obro'siga putur yetkazadigan yoki chalg'ituvchi tarzda foydalanmaslik;",
+      "sertifikat to'xtatilganda, bekor qilinganda yoki muddati tugaganda unga havola qiluvchi barcha reklama va materiallardan foydalanishni to'xtatish;",
+      "sertifikat nusxasini faqat to'liq holda tarqatish;",
+      "mahsulot sifatiga oid shikoyatlarni qayd etish va so'rov bo'yicha organga taqdim etish;",
+      "mahsulotning muvofiqligiga ta'sir qiladigan o'zgarishlar (konstruksiya, ishlab chiqarish, egasi, manzil) haqida darhol xabar berish."
+    ],
+    "markTitle": "Muvofiqlik belgisi",
+    "mark": [
+      "«Texnik jihatdan tartibga solish to'g'risida»gi O'RQ-819-son Qonunga ko'ra, muvofiqlik belgisi muvofiqlikni tasdiqlash tartibidan o'tgan mahsulotni markalashda qo'llaniladi.",
+      "Ichki ishlab chiqaruvchilar va importerlarga belgini qo'llash huquqi sertifikat bergan sertifikatlash organi bilan kelishuv asosida beriladi.",
+      "Belgi faqat amaldagi sertifikatda ko'rsatilgan mahsulotga va sertifikatda belgi qo'yilishi ko'rsatilgan bo'lsa qo'yiladi.",
+      "Belgini boshqa mahsulot, menejment tizimi yoki kompaniyaning o'zi sertifikatlangandek taassurot qoldiradigan tarzda ishlatish mumkin emas.",
+      "Sertifikat to'xtatilgan yoki bekor qilingan kundan boshlab belgidan foydalanish to'xtatiladi."
+    ],
+    "refsTitle": "SQA nomi va akkreditatsiya attestatiga havolalar",
+    "refs": [
+      "SQA sertifikatlash organi nomi va O'ZAK.MS.0052 attestati raqamini faqat sertifikat bizning organ tomonidan berilganini ko'rsatish uchun keltirish mumkin.",
+      "SQA Group logotipini mahsulot, qadoq yoki yorliqqa qo'yish mumkin emas.",
+      "Akkreditatsiya markazining belgisi faqat akkreditatsiyalangan organning o'zi uchun mo'ljallangan."
+    ],
+    "noteText": "To'liq shartlar oferta, sertifikatlash sxemasi va shartnomada belgilangan. Savollar bo'lsa: info@sqa.uz."
+  },
+  "verify": {
+    "title": "Sertifikatni tekshirish",
+    "intro": "O'zbekistonda ro'yxatdan o'tgan muvofiqlik sertifikatining haqiqiyligini rasmiy manbalarda tekshirish yoki bizdan so'rash mumkin.",
+    "registryTitle": "Davlat reestrlari",
+    "registryText": "O'zbekiston texnik jihatdan tartibga solish agentligi muvofiqlik sertifikatlari davlat reestrlarini, shuningdek to'xtatilgan va bekor qilingan sertifikatlar ro'yxatlarini e'lon qiladi.",
+    "registryLink": "Agentlik sahifasini ochish",
+    "askTitle": "SQA Group orqali tekshirish",
+    "askText": "O'zbekistonda ro'yxatdan o'tgan istalgan muvofiqlik sertifikatining raqamini yuboring — uning holatini davlat reestri bo'yicha tekshirib, javob beramiz. Bizning organ bergan sertifikatlar bo'yicha holatini darhol tasdiqlaymiz.",
+    "askEmail": "Raqamni pochtaga yuborish",
+    "askSubject": "Sertifikatni tekshirish",
+    "askPhone": "yoki qo'ng'iroq qiling",
+    "need": "Xatda ko'rsating: sertifikat raqami, berilgan sanasi va mahsulot nomi."
+  },
+  "requisites": {
+    "title": "Rekvizitlar",
+    "address": "Yuridik manzil",
+    "stir": "STIR",
+    "vat": "QQS to'lovchisi kodi",
+    "oked": "IFUT",
+    "account": "Hisob raqami",
+    "bank": "Bank",
+    "mfo": "Bank kodi (MFO)",
+    "director": "Direktor",
+    "phones": "Telefonlar",
+    "addressValue": "Toshkent sh., Chilonzor tumani, Zarkand ko'chasi, 1-berk ko'chasi, 11-uy"
   }
 }

@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { guardPage } from "@/lib/pageSettings";
 import Reveal from "@/components/public/Reveal";
@@ -6,7 +7,7 @@ import { OFFICE } from "@/lib/site";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "contacts" });
-  return { title: t("title") };
+  return pageMetadata(locale, "/contacts", { title: t("title"), description: t("intro") });
 }
 
 export default async function ContactsPage({ params }: { params: Promise<{ locale: string }> }) {

@@ -9,35 +9,59 @@ import ThemeToggle from "./ThemeToggle";
 import TashkentNow from "./TashkentNow";
 import type { Weather } from "@/lib/weather";
 import { cssTimeMs } from "@/lib/motion";
+import { ACCREDITATION, OFFER_PDF, PHONE_MAIN, PHONE_MAIN_TEL } from "@/lib/company";
 
-const NAV = [
-  { href: "/about", key: "about" },
-  { href: "/structure", key: "structureShort" },
-  { href: "/certification-body", key: "certificationBody" },
-  { href: "/what-we-certify", key: "products" },
-  { href: "/laboratories", key: "laboratories" },
-  { href: "/team", key: "team" },
-  { href: "/news", key: "news" },
-  { href: "/contacts", key: "contacts" },
-] as const;
+/**
+ * Main menu: four groups and Contacts. Every item keeps its own href so the admin
+ * page toggles (hiddenHrefs) can remove it. `external` items are plain links (PDF).
+ */
+type NavItem = { href: string; key: string; hint?: string; external?: boolean };
+type NavGroup = { key: string; items: NavItem[]; width?: string };
 
-/** Laboratories open as a menu so a visitor can go straight to one of them. */
-const LABS_MENU = [
-  { href: "/laboratories/sqa", key: "labSqa", code: "O'ZAKK.SL.0162" },
-  { href: "/laboratories/s-lab", key: "labSlab", code: "O'ZAKK.SL.0437" },
-  { href: "/laboratories", key: "labsAll", code: "" },
-] as const;
+const GROUPS: NavGroup[] = [
+  {
+    key: "groupServices",
+    width: "w-80",
+    items: [
+      { href: "/certification-body", key: "certificationBody", hint: ACCREDITATION.body },
+      { href: "/laboratories/sqa", key: "labSqa", hint: ACCREDITATION.labSqa },
+      { href: "/laboratories/s-lab", key: "labSlab", hint: ACCREDITATION.labSlab },
+      { href: "/laboratories", key: "labsAll" },
+      { href: "/schemes", key: "schemes" },
+    ],
+  },
+  {
+    key: "accreditation",
+    items: [
+      { href: "/accreditation/certification", key: "accreditationCertification" },
+      { href: "/accreditation/laboratories", key: "accreditationLaboratories" },
+      { href: "/what-we-certify", key: "products" },
+    ],
+  },
+  {
+    key: "groupCompany",
+    items: [
+      { href: "/about", key: "about" },
+      { href: "/structure", key: "structureShort" },
+      { href: "/team", key: "team" },
+      { href: "/financing", key: "financing" },
+      { href: "/news", key: "news" },
+    ],
+  },
+  {
+    key: "groupClients",
+    items: [
+      { href: "/apply", key: "apply" },
+      { href: "/verify", key: "verify" },
+      { href: "/rules", key: "rules" },
+      { href: OFFER_PDF, key: "offerTitle", external: true },
+      { href: "/privacy", key: "privacy" },
+      { href: "/appeals", key: "appeals" },
+    ],
+  },
+];
 
-const MORE = [
-  { href: "/apply", key: "apply" },
-  { href: "/financing", key: "financing" },
-  { href: "/schemes", key: "schemes" },
-  { href: "/accreditation/certification", key: "accreditationCertification" },
-  { href: "/accreditation/laboratories", key: "accreditationLaboratories" },
-  { href: "/appeals", key: "appeals" },
-] as const;
-
-type MenuItem = { href: string; label: string; hint?: string };
+type MenuItem = { href: string; label: string; hint?: string; external?: boolean };
 
 /** Header drop-down ("Laboratories", "Accreditation"): click to open, closes on blur, Escape or choice. */
 function NavDropdown({
@@ -108,17 +132,24 @@ function NavDropdown({
           open ? " is-open" : closing ? " is-closing" : ""
         }`}
       >
-        {items.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            onClick={hide}
-            className="block rounded-[2px] px-3 py-2 text-sm text-ink hover:bg-band hover:text-primary"
-          >
-            {item.label}
-            {item.hint && <span className="mt-0.5 block text-[11px] font-semibold tracking-wide text-ink-soft">{item.hint}</span>}
-          </Link>
-        ))}
+        {items.map((item) => {
+          const cls = "block rounded-[2px] px-3 py-2 text-sm text-ink hover:bg-band hover:text-primary";
+          const body = (
+            <>
+              {item.label}
+              {item.hint && <span className="mt-0.5 block text-[11px] font-semibold tracking-wide text-ink-soft">{item.hint}</span>}
+            </>
+          );
+          return item.external ? (
+            <a key={item.href} href={item.href} target="_blank" rel="noopener" onClick={hide} className={cls}>
+              {body}
+            </a>
+          ) : (
+            <Link key={item.href} href={item.href} onClick={hide} className={cls}>
+              {body}
+            </Link>
+          );
+        })}
       </div>
     </div>
   );
@@ -130,13 +161,11 @@ export default function Header({ hiddenHrefs = [], weather = null }: { hiddenHre
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const hidden = new Set(hiddenHrefs);
-  const nav = NAV.filter((i) => !hidden.has(i.href));
-  const more = MORE.filter((i) => !hidden.has(i.href));
+  const groups = GROUPS.map((g) => ({ ...g, items: g.items.filter((i) => !hidden.has(i.href)) })).filter((g) => g.items.length > 0);
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   const linkCls = (href: string) =>
-    `whitespace-nowrap text-sm font-medium transition-colors hover:text-primary ${
-      pathname === href || pathname.startsWith(`${href}/`) ? "text-primary" : "text-ink"
-    }`;
+    `whitespace-nowrap text-sm font-medium transition-colors hover:text-primary ${isActive(href) ? "text-primary" : "text-ink"}`;
 
   return (
     <div className="sticky top-0 z-50">
@@ -159,7 +188,7 @@ export default function Header({ hiddenHrefs = [], weather = null }: { hiddenHre
           </span>
           <LanguageSwitcher />
           <a
-            href="/documents/Oferta%20v.1.1.pdf"
+            href={OFFER_PDF}
             target="_blank"
             rel="noopener"
             title={t("offerTitle")}
@@ -195,31 +224,37 @@ export default function Header({ hiddenHrefs = [], weather = null }: { hiddenHre
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-5 xl:flex" aria-label="Main">
-          {nav.map((item) =>
-            item.href === "/laboratories" ? (
-              <NavDropdown
-                key={item.href}
-                label={t(item.key)}
-                active={pathname === item.href || pathname.startsWith(`${item.href}/`)}
-                align="left"
-                width="w-80"
-                items={LABS_MENU.map((l) => ({ href: l.href, label: t(l.key), hint: l.code || undefined }))}
-              />
-            ) : (
-              <Link key={item.href} href={item.href} className={linkCls(item.href)}>
-                {t(item.key)}
-              </Link>
-            )
-          )}
-          {more.length > 0 && (
-            <NavDropdown label={t("accreditation")} items={more.map((i) => ({ href: i.href, label: t(i.key) }))} />
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Main">
+          {groups.map((g, i) => (
+            <NavDropdown
+              key={g.key}
+              label={t(g.key)}
+              active={g.items.some((item) => !item.external && isActive(item.href))}
+              align={i < 2 ? "left" : "right"}
+              width={g.width}
+              items={g.items.map((item) => ({ href: item.href, label: t(item.key), hint: item.hint, external: item.external }))}
+            />
+          ))}
+          {!hidden.has("/contacts") && (
+            <Link href="/contacts" className={linkCls("/contacts")}>
+              {t("contacts")}
+            </Link>
           )}
         </nav>
 
-        <div className="flex items-center gap-3 xl:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
+          <a
+            href={PHONE_MAIN_TEL}
+            aria-label={`${t("call")}: ${PHONE_MAIN}`}
+            className="flex h-11 items-center gap-2 rounded-card border border-primary/40 px-3 text-sm font-semibold text-primary"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+            </svg>
+            <span className="hidden min-[400px]:inline">{PHONE_MAIN}</span>
+          </a>
           <button
-            className="flex h-9 w-9 items-center justify-center rounded-card border border-line xl:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-card border border-line"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-label="Menu"
@@ -241,35 +276,36 @@ export default function Header({ hiddenHrefs = [], weather = null }: { hiddenHre
       </div>
 
       {/* Mobile menu: grows open as an accordion panel under the header bar. */}
-      <div className="t-acc xl:hidden" data-open={open}>
+      <div className="t-acc lg:hidden" data-open={open}>
         <div className="t-acc-panel">
           <div className="t-acc-panel-inner" inert={!open}>
-            <nav className="border-t border-line bg-paper px-4 py-3" aria-label="Mobile">
-              {[...nav, ...more].map((item) => (
-                <div key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className="block rounded-[2px] px-2 py-2.5 text-sm font-medium text-ink hover:bg-band hover:text-primary"
-                  >
-                    {t(item.key)}
-                  </Link>
-                  {item.href === "/laboratories" && (
-                    <div className="mb-1 ml-3 border-l border-line pl-2">
-                      {LABS_MENU.filter((l) => l.href !== "/laboratories").map((l) => (
-                        <Link
-                          key={l.href}
-                          href={l.href}
-                          onClick={() => setOpen(false)}
-                          className="block rounded-[2px] px-2 py-2 text-sm text-ink-soft hover:bg-band hover:text-primary"
-                        >
-                          {t(l.key)}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
+            <nav className="max-h-[70vh] overflow-y-auto border-t border-line bg-paper px-4 py-3" aria-label="Mobile">
+              {groups.map((g) => (
+                <div key={g.key} className="py-1">
+                  <p className="px-2 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wide text-ink-soft">{t(g.key)}</p>
+                  {g.items.map((item) => {
+                    const cls = "block rounded-[2px] px-2 py-2.5 text-sm font-medium text-ink hover:bg-band hover:text-primary";
+                    return item.external ? (
+                      <a key={item.href} href={item.href} target="_blank" rel="noopener" onClick={() => setOpen(false)} className={cls}>
+                        {t(item.key)}
+                      </a>
+                    ) : (
+                      <Link key={item.href} href={item.href} onClick={() => setOpen(false)} className={cls}>
+                        {t(item.key)}
+                      </Link>
+                    );
+                  })}
                 </div>
               ))}
+              {!hidden.has("/contacts") && (
+                <Link
+                  href="/contacts"
+                  onClick={() => setOpen(false)}
+                  className="mt-1 block rounded-[2px] border-t border-line px-2 py-3 text-sm font-semibold text-ink hover:text-primary"
+                >
+                  {t("contacts")}
+                </Link>
+              )}
             </nav>
           </div>
         </div>

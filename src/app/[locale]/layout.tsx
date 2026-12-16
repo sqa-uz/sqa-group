@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Golos_Text } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import Header from "@/components/public/Header";
@@ -11,6 +11,7 @@ import { getDisabledPageKeys } from "@/lib/pageSettings";
 import { PAGES } from "@/lib/pages";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { getTashkentWeather } from "@/lib/weather";
+import { SITE_URL } from "@/lib/seo";
 
 const golos = Golos_Text({
   subsets: ["latin", "cyrillic"],
@@ -18,6 +19,9 @@ const golos = Golos_Text({
   variable: "--font-golos",
   display: "swap",
 });
+
+/** Message namespaces used by "use client" components (Header, forms, search, org chart). */
+const CLIENT_NAMESPACES = ["nav", "common", "apply", "appeals", "consent", "products", "structurePage"] as const;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -36,9 +40,7 @@ export async function generateMetadata({
       template: "%s · SQA Group",
     },
     description: t("heroText"),
-    alternates: {
-      languages: Object.fromEntries(routing.locales.map((l) => [l, `/${l}`])),
-    },
+    metadataBase: new URL(SITE_URL),
   };
 }
 
@@ -53,7 +55,9 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
-  const [disabledKeys, weather] = await Promise.all([getDisabledPageKeys(), getTashkentWeather()]);
+  const [disabledKeys, weather, messages] = await Promise.all([getDisabledPageKeys(), getTashkentWeather(), getMessages()]);
+  // Only the namespaces client components read go into the page; the rest stays on the server.
+  const clientMessages = Object.fromEntries(CLIENT_NAMESPACES.filter((ns) => ns in messages).map((ns) => [ns, messages[ns]]));
   const disabled = new Set(disabledKeys);
   const hiddenHrefs = PAGES.filter((p) => disabled.has(p.key)).map((p) => p.href);
 
@@ -64,7 +68,7 @@ export default async function LocaleLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className={`${golos.variable} font-sans`}>
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={clientMessages}>
           <Header hiddenHrefs={hiddenHrefs} weather={weather} />
           <main>{children}</main>
           <Footer hiddenHrefs={hiddenHrefs} />
