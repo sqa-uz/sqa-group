@@ -11,8 +11,8 @@ test.describe("homepage", () => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/uz");
     await expect(page.locator("h1")).toContainText("ishonchli hamkoringiz");
-    await expect(page.getByText("O'ZAKK.MS.0052").first()).toBeVisible();
-    await expect(page.getByText("O'ZAKK.SL.0162").first()).toBeVisible();
+    await expect(page.getByText("O'ZAK.MS.0052").first()).toBeVisible();
+    await expect(page.getByText("O'ZAK.SL.0162").first()).toBeVisible();
     await expect(page.locator(".marquee-track--left")).toHaveCount(1);
     await expect(page.locator(".marquee-track--right")).toHaveCount(1);
   });

@@ -18,14 +18,14 @@
     "home": "Home",
     "about": "About us",
     "certificationBody": "Certification body",
-    "products": "Our accreditation scope",
+    "products": "What we certify",
     "laboratories": "Laboratories",
     "team": "Team",
-    "news": "Blog",
+    "news": "News & announcements",
     "financing": "Financing",
     "schemes": "Certification schemes",
     "accreditation": "Accreditation",
-    "accreditationCertification": "Certification scope",
+    "accreditationCertification": "Certification body scope",
     "accreditationLaboratories": "Laboratory scope",
     "appeals": "Appeals & complaints",
     "contacts": "Contacts",
@@ -37,10 +37,18 @@
     "structure": "Organisational structure",
     "structureShort": "Structure",
     "offer": "Offer",
-    "offerTitle": "Public offer (PDF)"
+    "offerTitle": "Public offer (PDF)",
+    "groupServices": "Services",
+    "groupCompany": "Company",
+    "groupClients": "For clients",
+    "rules": "Rules for applicants",
+    "verify": "Certificate check",
+    "privacy": "Personal data policy",
+    "requisites": "Company details",
+    "call": "Call us"
   },
   "home": {
-    "heroEyebrow": "Accredited by the Uzbek Accreditation Centre (O'ZAKK)",
+    "heroEyebrow": "Accredited by the Uzbek Accreditation Centre (O'ZAK)",
     "heroTitle": "Your trusted partner in product certification and testing",
     "heroText": "SQA Group is a product certification body with accredited testing laboratories. We provide impartial conformity assessment against national and international standards.",
     "ribbonCertBody": "Certification body",
@@ -55,12 +63,12 @@
     "lab2CardTitle": "S-LAB testing laboratory",
     "lab2CardText": "Our second testing laboratory, accredited to O'z DSt ISO/IEC 17025:2019.",
     "certificatesTitle": "Accreditation certificates",
-    "certificatesText": "All three units are accredited by the Uzbek Accreditation Centre (O'ZAKK). Click a certificate to open it as a PDF; its status can be checked on the official website.",
+    "certificatesText": "All three units are accredited by the Uzbek Accreditation Centre (O'ZAK). Click a certificate to open it as a PDF; its status can be checked on the official website.",
     "certificatesSubtitle": "Official documents",
     "teamTitle": "Our team",
     "teamSubtitle": "Our specialists",
-    "newsTitle": "Latest from the blog",
-    "newsSubtitle": "Blog",
+    "newsTitle": "Latest news and announcements",
+    "newsSubtitle": "News",
     "financingTitle": "Sources of financing",
     "financingTeaser": "Information about the body's sources of financing and guarantees of financial independence.",
     "schemesTitle": "Certification schemes",
@@ -109,16 +117,16 @@
   "about": {
     "title": "About us",
     "intro": "Standart and Quality Assessment Group LLC (SQA Group) is a conformity assessment company based in Tashkent and working since 2013. It brings together a product certification body and two accredited testing laboratories.",
-    "statAccreditations": "O'ZAKK accreditation certificates",
+    "statAccreditations": "O'ZAK accreditation certificates",
     "statProducts": "product types in the accreditation scope",
     "statCodes": "HS (TN VED) codes",
     "statTeam": "specialists on the team",
     "unitsTitle": "Our units",
-    "unitsEyebrow": "O'ZAKK accreditation",
+    "unitsEyebrow": "O'ZAK accreditation",
     "units": [
       {
         "title": "Product certification body",
-        "code": "O'ZAKK.MS.0052",
+        "code": "O'ZAK.MS.0052",
         "standard": "O'z DSt ISO/IEC 17065:2015",
         "text": "Mandatory and voluntary certification of products made locally and imported.",
         "valid": "Certificate valid until 11.01.2027",
@@ -126,7 +134,7 @@
       },
       {
         "title": "SQA testing laboratory",
-        "code": "O'ZAKK.SL.0162",
+        "code": "O'ZAK.SL.0162",
         "standard": "O'z DSt ISO/IEC 17025:2019",
         "text": "Testing and measurement of product samples for certification.",
         "valid": "Certificate valid until 10.01.2027",
@@ -134,7 +142,7 @@
       },
       {
         "title": "S-LAB testing laboratory",
-        "code": "O'ZAKK.SL.0437",
+        "code": "O'ZAK.SL.0437",
         "standard": "O'z DSt ISO/IEC 17025:2019",
         "text": "The group's second accredited testing laboratory.",
         "valid": "Certificate valid until 11.05.2031",
@@ -219,7 +227,7 @@
     "storyTitle": "Our story",
     "story": [
       "SQA Group was founded in Tashkent in 2013. From day one we have worked with manufacturers and importers in Uzbekistan, helping them prove what matters most: that their products are safe and meet the requirements.",
-      "We were accredited before 2022, and in January 2022 we successfully passed re-accreditation with the Uzbek Accreditation Centre (O'ZAKK): the certification body to ISO/IEC 17065 and the testing laboratory to ISO/IEC 17025.",
+      "We were accredited before 2022, and in January 2022 we successfully passed re-accreditation with the Uzbek Accreditation Centre (O'ZAK): the certification body to ISO/IEC 17065 and the testing laboratory to ISO/IEC 17025.",
       "In May 2026 a second accredited laboratory, S-LAB, joined us. Today the certification body's scope covers 188 product types, from polymer pipes and linoleum to furniture, tableware and playground equipment.",
       "Our work now goes beyond product certification. We help companies prepare for management system certification and, together with our European partners, obtain certificates and permits for export to Europe. Exporters from Uzbekistan and across Central Asia handle all of this with us in Tashkent, in Russian or Uzbek.",
       "What matters most to us has not changed since 2013: impartiality, precision and respect for our clients' time."
@@ -231,17 +239,17 @@
       },
       {
         "year": "2022",
-        "text": "O'ZAKK re-accreditation: certification body (O'ZAKK.MS.0052, ISO/IEC 17065) and testing laboratory (O'ZAKK.SL.0162, ISO/IEC 17025)"
+        "text": "O'ZAK re-accreditation: certification body (O'ZAK.MS.0052, ISO/IEC 17065) and testing laboratory (O'ZAK.SL.0162, ISO/IEC 17025)"
       },
       {
         "year": "2026",
-        "text": "Second laboratory S-LAB (O'ZAKK.SL.0437), accreditation scope of 188 product types, cooperation with European partners"
+        "text": "Second laboratory S-LAB (O'ZAK.SL.0437), accreditation scope of 188 product types, cooperation with European partners"
       }
     ]
   },
   "certificationBody": {
     "title": "Certification body",
-    "intro": "The product certification body operates in accordance with O'z DSt ISO/IEC 17065:2015 and is accredited under certificate O'ZAKK.MS.0052.",
+    "intro": "The product certification body operates in accordance with O'z DSt ISO/IEC 17065:2015 and is accredited under certificate O'ZAK.MS.0052.",
     "scopeTitle": "Scope of activity",
     "scopeText": "The body carries out mandatory and voluntary certification of product groups included in its accreditation scope: document review, sampling, organisation of testing, conformity assessment and certificate issuance.",
     "impartialityTitle": "Guarantee of impartiality",
@@ -259,11 +267,11 @@
     "title": "Testing laboratories",
     "intro": "Two testing units operate within the company. The laboratories are equipped with modern instruments and staffed by qualified specialists.",
     "lab1Title": "SQA testing laboratory",
-    "lab1Text": "Accredited to O'z DSt ISO/IEC 17025:2019 (certificate O'ZAKK.SL.0162). Performs tests and measurements for products included in the accreditation scope.",
-    "lab1Badge": "O'ZAKK.SL.0162",
+    "lab1Text": "Accredited to O'z DSt ISO/IEC 17025:2019 (certificate O'ZAK.SL.0162). Performs tests and measurements for products included in the accreditation scope.",
+    "lab1Badge": "O'ZAK.SL.0162",
     "lab2Title": "S-LAB testing laboratory",
-    "lab2Text": "Our second testing laboratory, accredited to O'z DSt ISO/IEC 17025:2019 (certificate O'ZAKK.SL.0437). Performs tests and measurements across additional product groups.",
-    "lab2Badge": "O'ZAKK.SL.0437",
+    "lab2Text": "Our second testing laboratory, accredited to O'z DSt ISO/IEC 17025:2019 (certificate O'ZAK.SL.0437). Performs tests and measurements across additional product groups.",
+    "lab2Badge": "O'ZAK.SL.0437",
     "downloadCert": "Download certificate",
     "equipmentTitle": "Why our laboratories",
     "eq1": "Accredited testing methods",
@@ -288,9 +296,9 @@
     "emptyState": "Team members will appear here soon."
   },
   "news": {
-    "title": "Blog",
+    "title": "News & announcements",
     "subtitle": "Latest updates",
-    "intro": "Company activities, accreditation and industry news.",
+    "intro": "Company activities, accreditation, official announcements and industry news.",
     "latestTitle": "Latest posts",
     "emptyState": "No posts yet.",
     "publishedOn": "Published on",
@@ -400,10 +408,10 @@
   },
   "accreditation": {
     "certTitle": "Certification body accreditation scope",
-    "certIntro": "The certification body is accredited under certificate O'ZAKK.MS.0052. The accreditation scope is an integral part of the certificate.",
+    "certIntro": "The certification body is accredited under certificate O'ZAK.MS.0052. The accreditation scope is an integral part of the certificate.",
     "certText": "The full list of product groups included in the accreditation scope is available in the annex to the official certificate — download the document or verify it at akkred.uz.",
     "labTitle": "Laboratory accreditation scope",
-    "labIntro": "The SQA testing laboratory is accredited under certificate O'ZAKK.SL.0162, while the S-LAB testing laboratory is accredited under certificate O'ZAKK.SL.0437. Each laboratory's accreditation scope defines its applicable test types and methods.",
+    "labIntro": "The SQA testing laboratory is accredited under certificate O'ZAK.SL.0162, while the S-LAB testing laboratory is accredited under certificate O'ZAK.SL.0437. Each laboratory's accreditation scope defines its applicable test types and methods.",
     "labText": "The test methods covered by both laboratories are listed in the annexes to their official accreditation certificates. You can view and download both certificates below or verify them at akkred.uz.",
     "labOneTitle": "SQA testing laboratory",
     "labOneText": "Tests product samples using methods covered by its accreditation and issues official test reports based on the results.",
@@ -474,7 +482,8 @@
     "hoursTitle": "Working hours",
     "hours": "Monday – Friday, 9:00 – 18:00",
     "socialTitle": "Social media",
-    "directorEmailLabel": "Contact management"
+    "directorEmailLabel": "Contact management",
+    "officePhotoAlt": "Testing in the SQA laboratory"
   },
   "footer": {
     "tagline": "Product certification body and accredited testing laboratories.",
@@ -482,7 +491,10 @@
     "contactsTitle": "Contacts",
     "officeTitle": "Our office",
     "rights": "All rights reserved.",
-    "cta": "Need a certificate? Call us or send a request."
+    "cta": "Need a certificate? Call us or send a request.",
+    "docsTitle": "Documents",
+    "mapLink": "Open in maps",
+    "stir": "Tax ID (STIR)"
   },
   "admin": {
     "loginTitle": "Administrator sign in"
@@ -517,7 +529,7 @@
   "products": {
     "title": "Our accreditation scope",
     "intro": "Products the SQA certification body certifies within its accreditation. Find your product by its HS (TN VED) code or by name.",
-    "sourceNote": "Names, codes and standards are given as listed in accreditation scope O'ZAKK.MS.0052 (revision 13 of 15.10.2026); product names are in the original language of the scope.",
+    "sourceNote": "Names, codes and standards are given as listed in accreditation scope O'ZAK.MS.0052 (revision 13 of 15.10.2026); product names are in the original language of the scope.",
     "searchLabel": "Search by HS (TN VED) code or name",
     "searchPlaceholder": "HS / TN VED code (e.g. 3917) or product name",
     "countAll": "{count} positions in the accreditation scope",
@@ -583,7 +595,7 @@
     "support": "Support unit",
     "more": "More about this unit",
     "statStaff": "employees",
-    "statCertificates": "O'ZAKK accreditation certificates",
+    "statCertificates": "O'ZAK accreditation certificates",
     "statLabs": "testing laboratories",
     "statFounded": "year founded",
     "nodes": {
@@ -685,5 +697,127 @@
       "intern": "Intern",
       "technical": "Technical officer"
     }
+  },
+  "consent": {
+    "label": "I consent to Standart and Quality Assessment Group LLC processing my personal data to review this request and contact me, as set out in the <policy>Personal data policy</policy>. The data is not published or passed to third parties for their own purposes.",
+    "error": "Please confirm your consent to personal data processing."
+  },
+  "privacy": {
+    "title": "Personal data policy",
+    "intro": "This policy explains how personal data received through sqa.uz is processed under Law No. ZRU-547 of the Republic of Uzbekistan “On Personal Data”.",
+    "edition": "Version of 16 December 2026",
+    "sections": [
+      {
+        "title": "1. Owner and operator",
+        "text": "Standart and Quality Assessment Group LLC (STIR 302714454), 11 Zarkand 1st dead-end street, Chilanzar district, Tashkent. Contact: info@sqa.uz, +998 95 195 80 40."
+      },
+      {
+        "title": "2. Data we process",
+        "items": [
+          "From the application form: full name, phone, email, organisation and the text of the request.",
+          "From the complaint and appeal form: the same, plus postal address, applicant status, name for signature and the content of the submission.",
+          "Site statistics: the page opened, the referring source, country, device type and an encrypted identifier that changes every day. IP addresses and browser data are not stored in plain form, and no tracking cookies are used."
+        ]
+      },
+      {
+        "title": "3. Purposes",
+        "items": [
+          "to review your request or submission and reply to you;",
+          "to conclude and perform the contract (public offer);",
+          "to keep the record of submissions a certification body is required to keep;",
+          "to analyse how the site works."
+        ]
+      },
+      {
+        "title": "4. Legal basis",
+        "text": "The consent the data subject ticks when sending a form, and the need to conclude and perform a contract to which they are a party."
+      },
+      {
+        "title": "5. Where and how long data is stored",
+        "text": "Data is stored on servers located in the Republic of Uzbekistan. Notice of a new request reaches the company mailbox through email services. Data is kept for as long as the purposes and the law require, then deleted."
+      },
+      {
+        "title": "6. Third parties",
+        "text": "Data is not published or passed to third parties for their own purposes. It is given to state bodies only where the law requires it."
+      },
+      {
+        "title": "7. Your rights",
+        "items": [
+          "to be informed about the processing of your data;",
+          "to have it corrected or deleted;",
+          "to withdraw consent by writing to info@sqa.uz;",
+          "to complain to the competent state authority if you believe your rights were breached."
+        ]
+      },
+      {
+        "title": "8. Security",
+        "text": "The site works only over encrypted HTTPS, access to data is limited to authorised staff, and backups are stored separately."
+      }
+    ]
+  },
+  "rules": {
+    "title": "Rules for applicants and certificate holders",
+    "intro": "These rules apply to applicants and holders of certificates issued by the SQA certification body (O'ZAK.MS.0052): rights and obligations, and use of the conformity mark and references to the certificate.",
+    "edition": "Version of 16 December 2026",
+    "rightsTitle": "Applicant's rights",
+    "rights": [
+      "to receive information on the scheme, procedure and fees before applying;",
+      "confidentiality of the information provided;",
+      "to be informed about progress and the decision taken;",
+      "to appeal a decision of the certification body and to complain;",
+      "to use a valid certificate and the conformity mark within the scope of certification."
+    ],
+    "dutiesTitle": "Obligations of the applicant and certificate holder",
+    "duties": [
+      "to fulfil the certification requirements, including changes the body communicates;",
+      "to enable the evaluation: access to documents, products, samples and premises where needed;",
+      "to claim certification only for the products the certificate covers;",
+      "not to use the certificate in a way that damages the body's reputation or misleads;",
+      "to stop all advertising and material referring to the certificate once it is suspended, withdrawn or expired;",
+      "to reproduce the certificate only in full;",
+      "to keep a record of complaints about the product and make it available to the body on request;",
+      "to report without delay changes that affect the product's conformity (design, production, owner, address)."
+    ],
+    "markTitle": "Conformity mark",
+    "mark": [
+      "Under Law No. ZRU-819 “On Technical Regulation”, the conformity mark is used to label products that have passed conformity confirmation.",
+      "Domestic manufacturers and importers obtain the right to use the mark under an agreement with the certification body that issued the certificate.",
+      "The mark goes only on products listed in a valid certificate, and only when the certificate states that the mark is applied.",
+      "The mark must not be used so as to suggest that other products, a management system or the company itself are certified.",
+      "Use of the mark stops from the date the certificate is suspended or withdrawn."
+    ],
+    "refsTitle": "References to SQA and the accreditation certificate",
+    "refs": [
+      "The SQA certification body name and accreditation number O'ZAK.MS.0052 may be cited only to show that our body issued the certificate.",
+      "The SQA Group logo must not be placed on products, packaging or labels.",
+      "The Accreditation Centre's mark is for the accredited body itself only."
+    ],
+    "noteText": "Full terms are set by the public offer, the certification scheme and the contract. Questions: info@sqa.uz."
+  },
+  "verify": {
+    "title": "Certificate check",
+    "intro": "You can check whether a conformity certificate registered in Uzbekistan is valid in official sources, or ask us.",
+    "registryTitle": "State registers",
+    "registryText": "The Uzbek Agency for Technical Regulation publishes the state registers of conformity certificates and lists of suspended and cancelled certificates.",
+    "registryLink": "Open the agency page",
+    "askTitle": "Check through SQA Group",
+    "askText": "Send us the number of any conformity certificate registered in Uzbekistan — we will check its status in the state register and reply. For certificates issued by our body we confirm the status straight away.",
+    "askEmail": "Email the number",
+    "askSubject": "Certificate check",
+    "askPhone": "or call",
+    "need": "Include: certificate number, date of issue and product name."
+  },
+  "requisites": {
+    "title": "Company details",
+    "address": "Registered address",
+    "stir": "Tax ID (STIR)",
+    "vat": "VAT payer code",
+    "oked": "OKED",
+    "account": "Bank account",
+    "bank": "Bank",
+    "mfo": "Bank code (MFO)",
+    "director": "Director",
+    "phones": "Phones",
+    "addressValue": "11 Zarkand 1st dead-end street, Chilanzar district, Tashkent 100043"
   }
 }

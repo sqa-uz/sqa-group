@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 import { locales } from "@/i18n/routing";
+import { languageAlternates } from "@/lib/seo";
 
 const STATIC_PATHS = [
   "",
@@ -19,6 +20,10 @@ const STATIC_PATHS = [
   "/accreditation/laboratories",
   "/appeals",
   "/contacts",
+  "/apply",
+  "/rules",
+  "/verify",
+  "/privacy",
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -27,7 +32,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   for (const locale of locales) {
     for (const p of STATIC_PATHS) {
-      entries.push({ url: `${base}/${locale}${p}`, changeFrequency: "monthly", priority: p === "" ? 1 : 0.7 });
+      entries.push({
+        url: `${base}/${locale}${p}`,
+        changeFrequency: "monthly",
+        priority: p === "" ? 1 : 0.7,
+        alternates: { languages: languageAlternates(p) },
+      });
     }
   }
 

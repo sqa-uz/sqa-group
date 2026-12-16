@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -11,7 +12,7 @@ type Unit = { code: string; standard: string; valid: string };
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "laboratories" });
-  return { title: t("title") };
+  return pageMetadata(locale, "/laboratories", { title: t("title"), description: t("intro") });
 }
 
 export default async function LaboratoriesPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -41,7 +42,7 @@ export default async function LaboratoriesPage({ params }: { params: Promise<{ l
                 <div className="relative aspect-[16/9] overflow-hidden">
                   <Image
                     src={lab.photo}
-                    alt=""
+                    alt={t(lab.title)}
                     fill
                     sizes="(max-width: 768px) 100vw, 600px"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"

@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import SuccessCheck from "./SuccessCheck";
+import ConsentCheckbox from "./ConsentCheckbox";
 import { submitComplaint, type ComplaintState } from "@/lib/complaints";
 
 const inputCls =
@@ -10,6 +11,7 @@ const inputCls =
 
 export default function ComplaintForm() {
   const t = useTranslations("appeals");
+  const tConsent = useTranslations("consent");
   const locale = useLocale();
   const [state, action, pending] = useActionState<ComplaintState | undefined, FormData>(submitComplaint, undefined);
 
@@ -123,7 +125,11 @@ export default function ComplaintForm() {
         <input name="signatureName" required maxLength={200} className={inputCls} />
       </label>
 
-      {state?.error && <p className="text-sm font-medium text-red-600">{t("formError")}</p>}
+      <ConsentCheckbox />
+
+      {state?.error && (
+        <p className="text-sm font-medium text-red-600">{state.error === "consent" ? tConsent("error") : t("formError")}</p>
+      )}
 
       <button
         type="submit"

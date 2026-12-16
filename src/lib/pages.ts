@@ -15,7 +15,7 @@ export const PAGES: PageDef[] = [
   { key: "what-we-certify", href: "/what-we-certify", navKey: "products", label: "What we certify", group: "main" },
   { key: "laboratories", href: "/laboratories", navKey: "laboratories", label: "Laboratories", group: "main" },
   { key: "team", href: "/team", navKey: "team", label: "Team", group: "main" },
-  { key: "news", href: "/news", navKey: "news", label: "Blog", group: "main" },
+  { key: "news", href: "/news", navKey: "news", label: "News & announcements", group: "main" },
   { key: "contacts", href: "/contacts", navKey: "contacts", label: "Contacts", group: "main" },
   { key: "apply", href: "/apply", navKey: "apply", label: "Apply", group: "more" },
   { key: "financing", href: "/financing", navKey: "financing", label: "Financing", group: "more" },
@@ -23,6 +23,8 @@ export const PAGES: PageDef[] = [
   { key: "accreditation-certification", href: "/accreditation/certification", navKey: "accreditationCertification", label: "Accreditation — certification", group: "more" },
   { key: "accreditation-laboratories", href: "/accreditation/laboratories", navKey: "accreditationLaboratories", label: "Accreditation — laboratories", group: "more" },
   { key: "appeals", href: "/appeals", navKey: "appeals", label: "Appeals & complaints", group: "more" },
+  { key: "rules", href: "/rules", navKey: "rules", label: "Rules for applicants", group: "more" },
+  { key: "verify", href: "/verify", navKey: "verify", label: "Certificate check", group: "more" },
 ];
 
 export const PAGE_KEYS = new Set(PAGES.map((p) => p.key));

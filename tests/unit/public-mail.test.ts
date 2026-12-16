@@ -26,7 +26,7 @@ beforeEach(() => {
 describe("public form notifications", () => {
   it("keeps an application in the admin inbox when mail delivery fails", async () => {
     mocks.send.mockRejectedValue(new Error("SMTP unavailable"));
-    const result = await submitApplication(undefined, form({ name: "Website test", phone: "test", email: "test@example.com", serviceType: "testing", message: "Test application", locale: "uz" }));
+    const result = await submitApplication(undefined, form({ name: "Website test", phone: "test", email: "test@example.com", serviceType: "testing", message: "Test application", locale: "uz", consent: "on" }));
     expect(result).toEqual({ ok: true });
     expect(mocks.create).toHaveBeenCalledOnce();
     expect(mocks.send).toHaveBeenCalledOnce();
@@ -34,7 +34,7 @@ describe("public form notifications", () => {
   });
 
   it.each(["complaint", "appeal"])("emails a %s with its completed DOCX attachment", async (submissionType) => {
-    const result = await submitComplaint(undefined, form({ submissionType, applicantName: "Website test", phone: "test", email: "test@example.com", subject: "Test request", details: "Testing delivery", signatureName: "Website test", locale: "uz" }));
+    const result = await submitComplaint(undefined, form({ submissionType, applicantName: "Website test", phone: "test", email: "test@example.com", subject: "Test request", details: "Testing delivery", signatureName: "Website test", locale: "uz", consent: "on" }));
     expect(result).toEqual({ ok: true });
     const mail = mocks.send.mock.calls[0][0];
     expect(mail.text).toContain("Test request");
@@ -44,7 +44,24 @@ describe("public form notifications", () => {
 
   it("shows a delivery error for a complaint if email is not configured", async () => {
     mocks.send.mockResolvedValue({ sent: false, skipped: true });
-    const result = await submitComplaint(undefined, form({ submissionType: "complaint", applicantName: "Website test", phone: "test", email: "test@example.com", subject: "Test request", details: "Testing delivery", signatureName: "Website test" }));
+    const result = await submitComplaint(undefined, form({ submissionType: "complaint", applicantName: "Website test", phone: "test", email: "test@example.com", subject: "Test request", details: "Testing delivery", signatureName: "Website test", consent: "on" }));
     expect(result).toEqual({ error: "delivery" });
+  });
+
+  it("refuses an application without consent to personal data processing", async () => {
+    const result = await submitApplication(undefined, form({ name: "Website test", phone: "test", serviceType: "testing", message: "Test application" }));
+    expect(result).toEqual({ error: "consent" });
+    expect(mocks.create).not.toHaveBeenCalled();
+  });
+
+  it("refuses a complaint without consent to personal data processing", async () => {
+    const result = await submitComplaint(undefined, form({ submissionType: "complaint", applicantName: "Website test", phone: "test", email: "test@example.com", subject: "Test request", details: "Testing delivery", signatureName: "Website test" }));
+    expect(result).toEqual({ error: "consent" });
+    expect(mocks.send).not.toHaveBeenCalled();
+  });
+
+  it("records when consent was given", async () => {
+    await submitApplication(undefined, form({ name: "Website test", phone: "test", serviceType: "testing", message: "Test application", consent: "on" }));
+    expect(mocks.create.mock.calls[0][0].data.consentAt).toBeInstanceOf(Date);
   });
 });

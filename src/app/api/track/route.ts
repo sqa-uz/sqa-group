@@ -27,7 +27,8 @@ export async function POST(request: Request) {
   if (!page) return NO_CONTENT();
 
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "0";
-  const country = (request.headers.get("x-vercel-ip-country") ?? "").toUpperCase();
+  // Cloudflare sends the visitor country in CF-IPCountry; the Vercel header is kept for old deployments.
+  const country = (request.headers.get("cf-ipcountry") ?? request.headers.get("x-vercel-ip-country") ?? "").toUpperCase();
   const day = new Date().toISOString().slice(0, 10);
 
   try {

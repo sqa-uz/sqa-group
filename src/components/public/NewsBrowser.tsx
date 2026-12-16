@@ -48,7 +48,7 @@ export default function NewsBrowser({ items, labels }: { items: NewsItem[]; labe
             {lead.imageUrl ? (
               <Image
                 src={lead.imageUrl}
-                alt=""
+                alt={lead.title}
                 fill
                 priority
                 unoptimized={isLocalMediaUrl(lead.imageUrl)}

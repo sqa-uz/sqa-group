@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { ITEMS, search, formatCode } from "../../src/lib/scopeSearch";
 
 describe("certification scope data", () => {
-  it("holds every position of scope O'ZAKK.MS.0052 rev. 13", () => {
+  it("holds every position of scope O'ZAK.MS.0052 rev. 13", () => {
     expect(ITEMS).toHaveLength(188);
     expect(ITEMS[0].n).toBe("1.1");
     expect(ITEMS.at(-1)?.n).toBe("1.188");

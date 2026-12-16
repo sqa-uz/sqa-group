@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { guardPage } from "@/lib/pageSettings";
 import { notFound } from "next/navigation";
@@ -16,7 +17,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     where: { slug },
     include: { translations: { where: { locale } } },
   });
-  return { title: member?.translations[0]?.name ?? "Team" };
+  const tr = member?.translations[0];
+  return pageMetadata(locale, `/team/${slug}`, {
+    title: tr?.name ?? "Team",
+    description: tr ? [tr.name, tr.position].filter(Boolean).join(" — ") : undefined,
+    image: member?.photoUrl ?? null,
+  });
 }
 
 export default async function StaffDetailPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {

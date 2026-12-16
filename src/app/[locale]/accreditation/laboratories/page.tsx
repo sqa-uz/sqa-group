@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { guardPage } from "@/lib/pageSettings";
 import Reveal from "@/components/public/Reveal";
@@ -6,7 +7,7 @@ import { CertificateCard } from "@/components/public/DocDownload";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "accreditation" });
-  return { title: t("labTitle") };
+  return pageMetadata(locale, "/accreditation/laboratories", { title: t("labTitle"), description: t("labIntro") });
 }
 
 export default async function AccredLabPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -19,7 +20,7 @@ export default async function AccredLabPage({ params }: { params: Promise<{ loca
     <div className="mx-auto max-w-[1200px] px-4 py-14">
       <Reveal>
         <p className="eyebrow mb-2">
-          O&apos;ZAKK.SL.0162 · O&apos;ZAKK.SL.0437 · O&apos;z DSt ISO/IEC 17025:2019
+          O&apos;ZAK.SL.0162 · O&apos;ZAK.SL.0437 · O&apos;z DSt ISO/IEC 17025:2019
         </p>
         <h1 className="text-3xl font-black tracking-tight sm:text-4xl">{t("labTitle")}</h1>
         <p className="mt-4 max-w-3xl text-lg leading-relaxed text-ink-soft">{t("labIntro")}</p>
@@ -29,13 +30,13 @@ export default async function AccredLabPage({ params }: { params: Promise<{ loca
           <p className="leading-relaxed text-ink-soft">{t("labText")}</p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <section className="card border-l-4 border-l-primary p-5">
-              <p className="text-xs font-bold uppercase tracking-wide text-primary">O&apos;ZAKK.SL.0162</p>
+              <p className="text-xs font-bold uppercase tracking-wide text-primary">O&apos;ZAK.SL.0162</p>
               <h2 className="mt-2 text-base font-bold text-ink">{t("labOneTitle")}</h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{t("labOneText")}</p>
               <p className="mt-4 text-xs text-ink-soft">{t("validUntil")}: 10.01.2027</p>
             </section>
             <section className="card border-l-4 border-l-primary p-5">
-              <p className="text-xs font-bold uppercase tracking-wide text-primary">O&apos;ZAKK.SL.0437</p>
+              <p className="text-xs font-bold uppercase tracking-wide text-primary">O&apos;ZAK.SL.0437</p>
               <h2 className="mt-2 text-base font-bold text-ink">{t("labTwoTitle")}</h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{t("labTwoText")}</p>
               <p className="mt-4 text-xs text-ink-soft">{t("validUntil")}: 11.05.2031</p>
@@ -53,13 +54,13 @@ export default async function AccredLabPage({ params }: { params: Promise<{ loca
           <div className="grid gap-5 sm:grid-cols-2">
             <CertificateCard
               img="/images/certificates/testing-laboratory-2025.jpeg"
-              caption="O'ZAKK.SL.0162"
+              caption="O'ZAK.SL.0162"
               href="/documents/sqa-laboratory-certificate.pdf"
               downloadLabel={t("downloadCert")}
             />
             <CertificateCard
               img="/images/certificates/s-lab-2026.jpeg"
-              caption="O'ZAKK.SL.0437"
+              caption="O'ZAK.SL.0437"
               href="/documents/sqa-s-lab-certificate.pdf"
               downloadLabel={t("downloadCert")}
             />

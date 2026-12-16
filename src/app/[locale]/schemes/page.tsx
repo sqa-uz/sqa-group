@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { guardPage } from "@/lib/pageSettings";
 import { Link } from "@/i18n/navigation";
@@ -7,7 +8,7 @@ import SectionHeading from "@/components/public/SectionHeading";
 /**
  * Schemes of paragraph 93 of the Regulation on product certification
  * (Annex 2 to Cabinet of Ministers Resolution No. 502 of 14.08.2024, as amended by No. 472 of 07.09.2026).
- * `mark`: the scheme requires the conformity mark. `inScope`: listed in our accreditation scope O'ZAKK.MS.0052.
+ * `mark`: the scheme requires the conformity mark. `inScope`: listed in our accreditation scope O'ZAK.MS.0052.
  * `seller`: a seller (importer) may also apply, not only the manufacturer.
  */
 const SCHEMES = [
@@ -38,7 +39,7 @@ function schemeCode(key: string, locale: string) {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "schemes" });
-  return { title: t("title"), description: t("intro") };
+  return pageMetadata(locale, "/schemes", { title: t("title"), description: t("intro") });
 }
 
 export default async function SchemesPage({ params }: { params: Promise<{ locale: string }> }) {

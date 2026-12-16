@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { guardPage } from "@/lib/pageSettings";
 import Reveal from "@/components/public/Reveal";
@@ -5,7 +6,7 @@ import Reveal from "@/components/public/Reveal";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "financing" });
-  return { title: t("title") };
+  return pageMetadata(locale, "/financing", { title: t("title"), description: `${t("intro")} ${t("p1")}` });
 }
 
 export default async function FinancingPage({ params }: { params: Promise<{ locale: string }> }) {

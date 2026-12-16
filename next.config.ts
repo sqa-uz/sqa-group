@@ -4,6 +4,8 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
+  // Do not advertise the framework in every response.
+  poweredByHeader: false,
   experimental: {
     // Images are capped at 5MB in the storage layer. Allow multipart overhead
     // without leaving the default 1MB Server Action limit as a hidden failure.

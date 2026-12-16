@@ -71,10 +71,10 @@ export const NODES: Record<string, OrgNode> = {
   director: { type: "director", icon: "director" },
   partners: { type: "external", icon: "partner" },
   accounting: { type: "support", icon: "accounting", staff: 2 },
-  "lab-sqa": { type: "unit", icon: "lab", code: "O'ZAKK.SL.0162", page: "/laboratories/sqa" },
-  organ: { type: "unit", icon: "organ", code: "O'ZAKK.MS.0052", page: "/certification-body" },
+  "lab-sqa": { type: "unit", icon: "lab", code: "O'ZAK.SL.0162", page: "/laboratories/sqa" },
+  organ: { type: "unit", icon: "organ", code: "O'ZAK.MS.0052", page: "/certification-body" },
   quality: { type: "unit", icon: "quality" },
-  "s-lab": { type: "unit", icon: "lab", code: "O'ZAKK.SL.0437", page: "/laboratories/s-lab" },
+  "s-lab": { type: "unit", icon: "lab", code: "O'ZAK.SL.0437", page: "/laboratories/s-lab" },
   hr: { type: "support", icon: "hr", staff: 1 },
 
   // certification body (annex A of SQA.MS-N)
@@ -181,17 +181,17 @@ export const VIEWS: Record<ViewId, View> = {
 /** Facts shown in the side panel; values are legal data from the accreditation certificates. */
 export const FACTS: Partial<Record<ViewId, { key: "acc" | "std" | "valid"; value: string }[]>> = {
   organ: [
-    { key: "acc", value: "O'ZAKK.MS.0052" },
+    { key: "acc", value: "O'ZAK.MS.0052" },
     { key: "std", value: "O'z DSt ISO/IEC 17065:2015" },
     { key: "valid", value: "11.01.2027" },
   ],
   "lab-sqa": [
-    { key: "acc", value: "O'ZAKK.SL.0162" },
+    { key: "acc", value: "O'ZAK.SL.0162" },
     { key: "std", value: "O'z DSt ISO/IEC 17025:2019" },
     { key: "valid", value: "10.01.2027" },
   ],
   "s-lab": [
-    { key: "acc", value: "O'ZAKK.SL.0437" },
+    { key: "acc", value: "O'ZAK.SL.0437" },
     { key: "std", value: "O'z DSt ISO/IEC 17025:2019" },
     { key: "valid", value: "11.05.2031" },
   ],

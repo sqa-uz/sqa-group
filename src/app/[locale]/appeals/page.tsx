@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { guardPage } from "@/lib/pageSettings";
 import Reveal from "@/components/public/Reveal";
@@ -6,7 +7,7 @@ import ComplaintForm from "@/components/public/ComplaintForm";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "appeals" });
-  return { title: t("title") };
+  return pageMetadata(locale, "/appeals", { title: t("title"), description: t("intro") });
 }
 
 export default async function AppealsPage({ params }: { params: Promise<{ locale: string }> }) {

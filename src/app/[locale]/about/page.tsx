@@ -1,3 +1,5 @@
+import { COMPANY, PHONE_MAIN_TEL, pick } from "@/lib/company";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { guardPage } from "@/lib/pageSettings";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -17,7 +19,7 @@ const UNIQUE_CODES = new Set(ITEMS.flatMap((i) => i.codes)).size;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "about" });
-  return { title: t("title"), description: t("intro") };
+  return pageMetadata(locale, "/about", { title: t("title"), description: t("intro") });
 }
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -27,6 +29,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const t = await getTranslations("about");
   const tc = await getTranslations("contacts");
   const tn = await getTranslations("nav");
+  const tr = await getTranslations("requisites");
   const staffCount = await prisma.staff.count({ where: { published: true } });
 
   const units = t.raw("units") as Unit[];
@@ -64,14 +67,21 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             </div>
           </Reveal>
           <Reveal delay={100}>
-            <div className="card p-6">
+            <div id="requisites" className="card scroll-mt-32 p-6">
               <h2 className="text-sm font-bold uppercase tracking-wide text-ink">{t("detailsTitle")}</h2>
-              <dl className="mt-4 space-y-4">
+              <dl className="mt-4 space-y-3">
                 {[
                   { label: t("detailsName"), value: t("detailsNameValue") },
-                  { label: t("detailsAddress"), value: tc("address") },
-                  { label: t("detailsPhone"), value: "+998 95 195 80 40", href: "tel:+998951958040" },
-                  { label: t("detailsEmail"), value: "info@sqa.uz", href: "mailto:info@sqa.uz" },
+                  { label: tr("address"), value: tr("addressValue") },
+                  { label: tr("stir"), value: COMPANY.stir },
+                  { label: tr("vat"), value: COMPANY.vatCode },
+                  { label: tr("oked"), value: COMPANY.oked },
+                  { label: tr("account"), value: COMPANY.account },
+                  { label: tr("bank"), value: pick(COMPANY.bank, locale) },
+                  { label: tr("mfo"), value: COMPANY.bankMfo },
+                  { label: tr("director"), value: pick(COMPANY.director, locale) },
+                  { label: tr("phones"), value: COMPANY.phones.join(", "), href: PHONE_MAIN_TEL },
+                  { label: t("detailsEmail"), value: COMPANY.email, href: `mailto:${COMPANY.email}` },
                 ].map((d) => (
                   <div key={d.label} className="border-l-2 border-primary pl-3">
                     <dt className="text-xs font-semibold uppercase tracking-wide text-ink-soft">{d.label}</dt>
@@ -87,7 +97,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                   </div>
                 ))}
               </dl>
-              <Image src="/images/office/office.jpg" alt="" width={400} height={260} className="mt-6 w-full rounded-card border border-line object-cover" />
+              <Image src="/images/office/office.jpg" alt={tc("officePhotoAlt")} width={400} height={260} className="mt-6 w-full rounded-card border border-line object-cover" />
             </div>
           </Reveal>
         </div>

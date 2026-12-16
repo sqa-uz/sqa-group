@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { guardPage } from "@/lib/pageSettings";
 import { prisma } from "@/lib/prisma";
@@ -9,7 +10,7 @@ export const revalidate = 3600;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "team" });
-  return { title: t("title") };
+  return pageMetadata(locale, "/team", { title: t("title"), description: t("intro") });
 }
 
 export default async function TeamPage({ params }: { params: Promise<{ locale: string }> }) {

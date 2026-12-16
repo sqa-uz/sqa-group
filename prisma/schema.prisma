@@ -103,6 +103,7 @@ model Lead {
   message     String
   status      String   @default("new") // new | processed
   locale      String   @default("uz")
+  consentAt   DateTime? // when the visitor ticked consent to personal data processing
   createdAt   DateTime @default(now())
 
   @@index([status, createdAt])

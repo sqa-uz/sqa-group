@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { guardPage } from "@/lib/pageSettings";
 import { Link } from "@/i18n/navigation";
@@ -7,7 +8,7 @@ import ScopeSearch from "@/components/public/ScopeSearch";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "products" });
-  return { title: t("title"), description: t("intro") };
+  return pageMetadata(locale, "/what-we-certify", { title: t("title"), description: t("intro") });
 }
 
 export default async function WhatWeCertifyPage({
@@ -27,7 +28,7 @@ export default async function WhatWeCertifyPage({
   return (
     <div className="mx-auto max-w-[1200px] px-4 py-14">
       <Reveal>
-        <p className="eyebrow mb-2">O&apos;ZAKK.MS.0052 · O&apos;z DSt ISO/IEC 17065:2015</p>
+        <p className="eyebrow mb-2">O&apos;ZAK.MS.0052 · O&apos;z DSt ISO/IEC 17065:2015</p>
         <h1 className="text-3xl font-black tracking-tight sm:text-4xl">{t("title")}</h1>
         <p className="mt-4 max-w-3xl text-lg leading-relaxed text-ink-soft">{t("intro")}</p>
         <p className="mt-2 max-w-3xl text-sm text-ink-soft">{t("sourceNote")}</p>
