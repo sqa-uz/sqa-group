@@ -4,7 +4,7 @@ import { locales } from "@/i18n/routing";
 /** The one public origin. sqa.uz redirects here (nginx), so every canonical URL points at it. */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.sqa.uz").replace(/\/$/, "");
 
-const OG_LOCALE: Record<string, string> = { uz: "uz_UZ", ru: "ru_RU", en: "en_US" };
+const OG_LOCALE: Record<string, string> = { uz: "uz_UZ", ru: "ru_RU", en: "en_US", zh: "zh_CN" };
 
 /** Absolute URL of a locale-relative path ("" = home). */
 export function localeUrl(locale: string, path = ""): string {
@@ -33,7 +33,7 @@ export function pageMetadata(
   }: { title?: string; description?: string; image?: string | null; type?: "website" | "article" }
 ): Metadata {
   const url = localeUrl(locale, path);
-  const desc = description ? clip(description) : undefined;
+  const desc = description ? clip(description, locale === "zh" ? 80 : 160) : undefined;
   return {
     ...(title ? { title } : {}),
     ...(desc ? { description: desc } : {}),
@@ -54,8 +54,8 @@ function absolute(src: string): string {
   return /^https?:\/\//.test(src) ? src : `${SITE_URL}${src.startsWith("/") ? "" : "/"}${src}`;
 }
 
-/** Search engines show about 160 characters of a description. */
-function clip(text: string, max = 160): string {
+/** Search engines show about 160 characters of a description, or 80 Chinese ones. */
+function clip(text: string, max: number): string {
   const plain = text.replace(/\s+/g, " ").trim();
   if (plain.length <= max) return plain;
   const cut = plain.slice(0, max - 1);

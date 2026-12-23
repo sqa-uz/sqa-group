@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/seo";
+import { contentLocales, intlLocale, translationFor } from "@/i18n/locale";
 import Image from "next/image";
 import { guardPage } from "@/lib/pageSettings";
 import { notFound } from "next/navigation";
@@ -18,10 +19,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale, slug } = await params;
   const article = await prisma.news.findUnique({
     where: { slug },
-    include: { translations: { where: { locale } } },
+    include: { translations: translationFor(locale) },
   });
   const tr = article?.translations[0];
-  const meta = pageMetadata(locale, `/news/${slug}`, {
+  const meta = pageMetadata(tr?.locale ?? locale, `/news/${slug}`, {
     title: tr?.title ?? "SQA Group",
     description: tr?.summary ?? undefined,
     image: article?.imageUrl ?? null,
@@ -42,10 +43,11 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ loc
 
   const article = await prisma.news.findUnique({
     where: { slug },
-    include: { translations: { where: { locale } } },
+    include: { translations: translationFor(locale) },
   });
   if (!article || article.status !== "published" || !article.translations[0]) notFound();
   const tr = article.translations[0];
+  const textLang = tr.locale === locale ? undefined : tr.locale; // an English article on the Chinese site
 
   const blocks = parseArticle(tr.body);
   const headings = articleHeadings(blocks).filter((h) => h.level === 2 || h.level === 3);
@@ -53,33 +55,33 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ loc
   const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.sqa.uz";
   const url = `${base}/${locale}/news/${article.slug}`;
 
-  const dateFmt = new Intl.DateTimeFormat(locale === "uz" ? "uz-UZ" : locale === "ru" ? "ru-RU" : "en-GB", {
+  const dateFmt = new Intl.DateTimeFormat(intlLocale(locale), {
     day: "numeric",
     month: "long",
     year: "numeric",
   });
 
-  const publishedFilter = { status: "published", translations: { some: { locale } } };
+  const publishedFilter = { status: "published", translations: { some: { locale: { in: contentLocales(locale) } } } };
   const [older, newer, more] = await Promise.all([
     article.publishedAt
       ? prisma.news.findFirst({
           where: { ...publishedFilter, publishedAt: { lt: article.publishedAt } },
           orderBy: { publishedAt: "desc" },
-          include: { translations: { where: { locale } } },
+          include: { translations: translationFor(locale) },
         })
       : null,
     article.publishedAt
       ? prisma.news.findFirst({
           where: { ...publishedFilter, publishedAt: { gt: article.publishedAt } },
           orderBy: { publishedAt: "asc" },
-          include: { translations: { where: { locale } } },
+          include: { translations: translationFor(locale) },
         })
       : null,
     prisma.news.findMany({
       where: { ...publishedFilter, NOT: { id: article.id } },
       orderBy: { publishedAt: "desc" },
       take: 3,
-      include: { translations: { where: { locale } } },
+      include: { translations: translationFor(locale) },
     }),
   ]);
 
@@ -103,8 +105,8 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ loc
             <span aria-hidden="true">·</span>
             <span>{t("minRead", { n: minutes })}</span>
           </div>
-          <h1 className="mt-3 text-3xl font-black leading-tight tracking-tight sm:text-[2.6rem]">{tr.title}</h1>
-          {tr.summary && <p className="mt-4 text-lg leading-relaxed text-ink-soft sm:text-xl">{tr.summary}</p>}
+          <h1 lang={textLang} className="mt-3 text-3xl font-black leading-tight tracking-tight sm:text-[2.6rem]">{tr.title}</h1>
+          {tr.summary && <p lang={textLang} className="mt-4 text-lg leading-relaxed text-ink-soft sm:text-xl">{tr.summary}</p>}
         </div>
       </Reveal>
 
@@ -132,7 +134,9 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ loc
               </ul>
             </details>
           )}
-          <ArticleBody blocks={blocks} className="max-w-[720px]" />
+          <div lang={textLang}>
+            <ArticleBody blocks={blocks} className="max-w-[720px]" />
+          </div>
           <div className="mt-12 border-t border-line pt-6 lg:hidden">{share}</div>
         </div>
 

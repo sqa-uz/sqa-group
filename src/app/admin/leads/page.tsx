@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import AdminShell from "@/components/admin/AdminShell";
 import { deleteLead, setLeadStatus } from "@/lib/leads";
 import { adminHref, adminMessages, getAdminLocale } from "@/i18n/admin";
+import { intlLocale } from "@/i18n/locale";
 
 export const dynamic = "force-dynamic";
 
@@ -85,7 +86,7 @@ export default async function AdminLeadsPage({
             </div>
             <p className="mt-3 whitespace-pre-wrap rounded-card bg-band p-4 text-sm leading-relaxed">{lead.message}</p>
             <div className="mt-3 flex items-center justify-between">
-              <time className="text-xs text-ink-soft">{lead.createdAt.toLocaleString(locale === "uz" ? "uz-UZ" : locale === "ru" ? "ru-RU" : "en-GB")}</time>
+              <time className="text-xs text-ink-soft">{lead.createdAt.toLocaleString(intlLocale(locale))}</time>
               <div className="flex gap-2">
                 <form action={setLeadStatus}>
                   <input type="hidden" name="id" value={lead.id} />

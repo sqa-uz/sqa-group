@@ -4,6 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
+import { certificateDate } from "@/i18n/locale";
 import { isLocalMediaUrl } from "@/lib/media-url";
 import {
   FACTS,
@@ -135,6 +136,7 @@ export default function OrgExplorer({ photos = {} }: { photos?: Record<string, s
   const staff = (n: number) => {
     if (locale === "uz") return `${n} nafar xodim`;
     if (locale === "en") return `${n} ${n === 1 ? "employee" : "employees"}`;
+    if (locale === "zh") return `${n} 名员工`;
     const m10 = n % 10;
     const m100 = n % 100;
     const w = m10 === 1 && m100 !== 11 ? "сотрудник" : m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? "сотрудника" : "сотрудников";
@@ -535,7 +537,7 @@ export default function OrgExplorer({ photos = {} }: { photos?: Record<string, s
     const node = NODES[view];
     const icon = node.type === "unit" ? node.icon : "organ";
     const page = node.type === "unit" ? node.page : undefined;
-    const facts: [string, string][] = [[t("staffL"), staff(headcount(view))], ...(FACTS[view] ?? []).map((f) => [t(f.key), f.value] as [string, string])];
+    const facts: [string, string][] = [[t("staffL"), staff(headcount(view))], ...(FACTS[view] ?? []).map((f) => [t(f.key), f.key === "valid" ? certificateDate(f.value, locale) : f.value] as [string, string])];
     return (
       <>
         <section className="card p-5">

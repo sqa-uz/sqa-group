@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { loginAction } from "@/lib/actions";
 import { adminHref, adminMessages, type AdminLocale } from "@/i18n/admin";
-import { locales } from "@/i18n/routing";
+import { requiredLocales } from "@/i18n/routing";
 import { ADMIN_TAB_SESSION_KEY } from "./AdminTabSessionGuard";
 
 const LANGUAGE_LABELS: Record<AdminLocale, string> = { uz: "O'z", ru: "Рус", en: "Eng" };
@@ -21,7 +21,7 @@ export default function AdminLoginForm({ locale }: { locale: AdminLocale }) {
           <Image src="/images/logo/logo-black.jpg" alt="SQA Group" width={64} height={64} className="rounded-card" />
           <h1 className="mt-4 text-lg font-bold">{t.auth.title}</h1>
           <div className="mt-4 flex items-center rounded-card border border-line bg-paper p-0.5" role="group" aria-label="Language">
-            {locales.map((nextLocale) => (
+            {requiredLocales.map((nextLocale) => (
               <Link
                 key={nextLocale}
                 href={adminHref("/admin/login", nextLocale)}

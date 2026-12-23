@@ -34,6 +34,7 @@ export const ACCREDITATION = {
 
 export const OFFER_PDF = "/documents/Oferta%20v.1.1.pdf";
 
+/** Names of people and banks stay in Latin letters on the Chinese pages. */
 export function pick(value: Record<"uz" | "ru" | "en", string>, locale: string): string {
-  return value[locale as "uz" | "ru" | "en"] ?? value.uz;
+  return value[locale as "uz" | "ru" | "en"] ?? value.en;
 }

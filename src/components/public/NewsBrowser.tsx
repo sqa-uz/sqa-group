@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { isLocalMediaUrl } from "@/lib/media-url";
+import { useSearchText } from "@/lib/useSearchText";
 import LearnChevron from "./LearnChevron";
 import NewsCard from "./NewsCard";
 
@@ -23,7 +24,7 @@ type Labels = { search: string; all: string; featured: string; readMore: string;
 
 /** Blog index: a large lead story, then a searchable grid with year filters. */
 export default function NewsBrowser({ items, labels }: { items: NewsItem[]; labels: Labels }) {
-  const [query, setQuery] = useState("");
+  const { query, field } = useSearchText();
   const [year, setYear] = useState<number | null>(null);
 
   const lead = items.find((n) => n.featured) ?? items[0];
@@ -86,8 +87,7 @@ export default function NewsBrowser({ items, labels }: { items: NewsItem[]; labe
             </svg>
             <input
               type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              {...field}
               placeholder={labels.search}
               className="w-full rounded-card border border-line bg-paper py-2.5 pl-9 pr-3 text-sm text-ink outline-none transition-colors focus:border-primary"
             />

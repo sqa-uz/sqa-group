@@ -33,6 +33,32 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* ---------- Chinese: Golos has no Chinese glyphs, the visitor's system font draws them ---------- */
+@font-face {
+  /* “ ” — … take a full character in Chinese; Golos would draw them at Latin width */
+  font-family: "Han punctuation";
+  src: local("PingFangSC-Regular"), local("PingFang SC"), local("Microsoft YaHei"), local("Noto Sans SC"),
+    local("Noto Sans CJK SC"), local("Source Han Sans SC");
+  unicode-range: U+2014, U+201C-201D, U+2026;
+}
+:lang(zh) {
+  --font-sans: "Han punctuation", var(--font-golos), "PingFang SC", "Microsoft YaHei", "Noto Sans SC",
+    "Noto Sans CJK SC", "Source Han Sans SC", system-ui, sans-serif;
+  --tracking-tight: 0em; /* Chinese characters already fill their squares */
+  font-family: var(--font-sans);
+}
+:root:lang(zh) body {
+  text-wrap: pretty; /* no single character on the last line */
+  text-autospace: normal; /* a hairline between Chinese characters and digits or Latin letters */
+}
+:root:lang(zh) :is(h1, h2, h3, .org-explorer [data-id]) {
+  text-wrap: balance;
+  word-break: keep-all; /* break headings after a comma or colon, not inside a word */
+  overflow-wrap: anywhere;
+}
+:root:lang(zh) :is(em, .italic) { font-style: normal; } /* Chinese has no italics */
+:root:lang(zh) :is(.text-\[10px\], .text-\[11px\], .text-\[11\.5px\]) { font-size: 12px; } /* strokes merge below 12px */
+
 /* ---------- dark theme: chosen with the toggle in the top bar ---------- */
 :root[data-theme="dark"] {
   --color-primary: #6a57ff; /* still carries white button text at AA contrast */
@@ -752,7 +778,8 @@ body {
 .lang-tabs .t-tab,
 .lang-tabs .t-tabs-pill { border-radius: 2px; }
 .lang-tabs.t-tabs { border: 1px solid var(--color-line); }
-.lang-tabs .t-tab { height: 26px; padding: 0 10px; font-size: 0.75rem; font-weight: 600; }
+.lang-tabs .t-tab { height: 26px; padding: 0 10px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+@media (max-width: 340px) { .lang-tabs .t-tab { padding: 0 8px; } }
 .lang-tabs .t-tabs-pill { height: 26px; }
 .lang-tabs .t-tab[aria-current="true"] { color: var(--tabs-text-active); }
 .lang-tabs .t-tab:not([aria-current="true"]):hover { color: var(--color-primary); }

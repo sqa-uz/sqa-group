@@ -35,6 +35,7 @@ export default function StaffForm({ staff, locale }: { staff?: StaffData; locale
       <input type="hidden" name="adminLang" value={locale} />
 
       <TranslationTabs
+        adminLocale={locale}
         render={(locale) => (
           <div className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">

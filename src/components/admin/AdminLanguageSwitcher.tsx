@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { locales } from "@/i18n/routing";
+import { requiredLocales } from "@/i18n/routing";
 import type { AdminLocale } from "@/i18n/admin";
 
 const LABELS: Record<AdminLocale, string> = { uz: "O'z", ru: "Рус", en: "Eng" };
@@ -13,7 +13,7 @@ export default function AdminLanguageSwitcher({ locale }: { locale: AdminLocale 
 
   return (
     <div className="flex items-center rounded-card border border-line bg-paper p-0.5" role="group" aria-label="Language">
-      {locales.map((nextLocale) => {
+      {requiredLocales.map((nextLocale) => {
         const params = new URLSearchParams(searchParams.toString());
         if (nextLocale === "uz") params.delete("lang");
         else params.set("lang", nextLocale);

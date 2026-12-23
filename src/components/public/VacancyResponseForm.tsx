@@ -77,7 +77,7 @@ export default function VacancyResponseForm({ vacancyId }: { vacancyId?: string 
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
           <span className={labelCls}>{t("phone")}</span>
-          <input name="phone" type="tel" required maxLength={50} autoComplete="tel" placeholder="+998" className={inputCls} />
+          <input name="phone" type="tel" required maxLength={50} autoComplete="tel" placeholder={locale === "zh" ? "+86" : "+998"} className={inputCls} />
         </label>
         <label className="block">
           <span className={labelCls}>{t("email")} {optional}</span>

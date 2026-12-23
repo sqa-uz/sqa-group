@@ -3,9 +3,9 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import { useLocale } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
-import { locales } from "@/i18n/routing";
+import { locales, type Locale } from "@/i18n/routing";
 
-const LABELS: Record<string, string> = { uz: "O'z", ru: "Рус", en: "Eng" };
+const LABELS: Record<Locale, string> = { uz: "O'z", ru: "Рус", en: "Eng", zh: "中文" };
 
 /** Language switcher as a segmented control: the active pill slides to the chosen language (transitions-dev tabs sliding). */
 export default function LanguageSwitcher() {
@@ -54,6 +54,7 @@ export default function LanguageSwitcher() {
         <button
           key={l}
           type="button"
+          lang={l}
           className="t-tab"
           onClick={(e) => {
             if (l === locale) return;

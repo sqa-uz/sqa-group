@@ -4,6 +4,7 @@ import { guardPage } from "@/lib/pageSettings";
 import { Link } from "@/i18n/navigation";
 import Reveal from "@/components/public/Reveal";
 import ScopeSearch from "@/components/public/ScopeSearch";
+import type { ScopeNames } from "@/lib/scopeSearch";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -24,6 +25,7 @@ export default async function WhatWeCertifyPage({
   await guardPage("what-we-certify");
   const t = await getTranslations("products");
   const tn = await getTranslations("nav");
+  const names = locale === "zh" ? ((await import("@/data/certification-scope.zh.json")).default as unknown as ScopeNames) : undefined;
 
   return (
     <div className="mx-auto max-w-[1200px] px-4 py-14">
@@ -35,7 +37,7 @@ export default async function WhatWeCertifyPage({
       </Reveal>
 
       <div className="mt-6">
-        <ScopeSearch initialQuery={typeof q === "string" ? q.slice(0, 120) : ""} />
+        <ScopeSearch initialQuery={typeof q === "string" ? q.slice(0, 120) : ""} names={names} />
       </div>
 
       <div className="guilloche mt-12 rounded-card p-7 text-white">

@@ -1,4 +1,5 @@
 import { pageMetadata, localeUrl } from "@/lib/seo";
+import { intlLocale, translationFor } from "@/i18n/locale";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -12,7 +13,7 @@ import Reveal from "@/components/public/Reveal";
 export const revalidate = 3600;
 
 const findVacancy = (slug: string, locale: string) =>
-  prisma.vacancy.findUnique({ where: { slug }, include: { translations: { where: { locale } } } });
+  prisma.vacancy.findUnique({ where: { slug }, include: { translations: translationFor(locale) } });
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const tr = vacancy?.translations[0];
   const t = await getTranslations({ locale, namespace: "vacancies" });
   return {
-    ...pageMetadata(locale, `/vacancies/${slug}`, {
+    ...pageMetadata(tr?.locale ?? locale, `/vacancies/${slug}`, {
       title: tr ? `${tr.title} — ${t("title")}` : t("title"),
       description: tr?.summary || (tr && listItems(tr.duties).join("; ")) || t("intro"),
     }),
@@ -41,7 +42,7 @@ export default async function VacancyPage({ params }: { params: Promise<{ locale
   const open = isVacancyOpen(vacancy);
   const url = localeUrl(locale, `/vacancies/${vacancy.slug}`);
   const salary = salaryMessage(vacancy);
-  const dateFmt = new Intl.DateTimeFormat(locale === "uz" ? "uz-UZ" : locale === "ru" ? "ru-RU" : "en-GB", {
+  const dateFmt = new Intl.DateTimeFormat(intlLocale(locale), {
     dateStyle: "long",
     timeZone: "Asia/Tashkent",
   });

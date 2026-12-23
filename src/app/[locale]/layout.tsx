@@ -3,6 +3,7 @@ import { Golos_Text } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { htmlLang } from "@/i18n/locale";
 import { routing } from "@/i18n/routing";
 import Header from "@/components/public/Header";
 import Footer from "@/components/public/Footer";
@@ -37,7 +38,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "home" });
   return {
     title: {
-      default: "SQA Group — Standart and Quality Assessment Group",
+      default: t("metaTitle"),
       template: "%s · SQA Group",
     },
     description: t("heroText"),
@@ -65,7 +66,7 @@ export default async function LocaleLayout({
   return (
     // The theme script sets data-theme on <html> before hydration. The font variable must sit here too:
     // Tailwind resolves --font-sans on :root, so on <body> it fell back to the system font.
-    <html lang={locale} data-theme="light" className={golos.variable} suppressHydrationWarning>
+    <html lang={htmlLang(locale)} data-theme="light" className={golos.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>

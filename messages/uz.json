@@ -52,12 +52,13 @@
     "respond": "Rezyume yuborish"
   },
   "home": {
+    "metaTitle": "SQA Group — Standart and Quality Assessment Group",
     "heroEyebrow": "O'ZAK tomonidan akkreditatsiyalangan",
     "heroTitle": "Ishonchli sertifikatlashtirish",
     "heroText": "SQA Group — mahsulotlarni sertifikatlashtirish organi va akkreditatsiyalangan sinov laboratoriyalari. Biz O'zbekiston va xalqaro standartlarga muvofiqlikni xolis baholaymiz.",
     "ribbonCertBody": "Sertifikatlash organi",
     "ribbonLab": "Sinov laboratoriyasi",
-    "ribbonValid": "Amal qilish muddati",
+    "ribbonValid": "Amal qilish muddati: {date}",
     "servicesTitle": "Faoliyat yo'nalishlarimiz",
     "servicesSubtitle": "Akkreditatsiya doirasidagi xizmatlar",
     "certBodyCardTitle": "SQA Sertifikatlash idorasi",
@@ -500,7 +501,7 @@
     "downloadCert": "Guvohnomani ko'rish",
     "verifyTitle": "Rasmiy tekshirish",
     "verifyText": "Akkreditatsiya holatini O'zbekiston akkreditatsiya markazining rasmiy saytida tekshirishingiz mumkin:",
-    "validUntil": "Amal qilish muddati"
+    "validUntil": "Amal qilish muddati: {date}"
   },
   "appeals": {
     "title": "Shikoyat va takliflar",
@@ -622,6 +623,7 @@
     "contactUs": "Biz bilan bog'lanish",
     "codesLabel": "TIF TN kodlari",
     "normsLabel": "Me'yoriy hujjatlar",
+    "originalLabel": "Asl nomi",
     "moreCodes": "yana {count} ta",
     "scheme318": "VMQ № 318",
     "scheme318Full": "VMning 06.07.2004-yildagi 318-son qarori 2-ilovasi bo'yicha sertifikatlash sxemalari (3, 7)",

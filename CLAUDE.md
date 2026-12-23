@@ -1,7 +1,7 @@
 # CLAUDE.md — SQA.uz project conventions
 
 ## Stack
-Next.js 16 App Router + TS, Tailwind v4 (tokens in `src/app/globals.css` `@theme`), Prisma 6 + PostgreSQL, NextAuth v5 (credentials, JWT), next-intl v4 (`uz` default, `ru`, `en`, prefix always).
+Next.js 16 App Router + TS, Tailwind v4 (tokens in `src/app/globals.css` `@theme`), Prisma 6 + PostgreSQL, NextAuth v5 (credentials, JWT), next-intl v4 (`uz` default, `ru`, `en`, `zh`, prefix always).
 
 ## Layout of the code
 - `src/app/[locale]/…` — public pages (server components, `revalidate = 3600` where DB-backed; admin actions call `revalidatePublic()` so edits show at once)
@@ -9,7 +9,7 @@ Next.js 16 App Router + TS, Tailwind v4 (tokens in `src/app/globals.css` `@theme
 - `src/lib/actions.ts` — ALL mutations as server actions; every action calls `requireAdmin()`
 - `src/lib/vacancies.ts` / `vacancyResponses.ts` — vacancies and the public response form. CVs are personal data: they live in the database (`VacancyResume`), leave it only through the signed-in admin download, and are never put in `public/uploads` or in an email
 - `src/lib/publish.ts` — translation-completeness rule; enforce on the server, never only in UI
-- `messages/{uz,ru,en}.json` — static page copy. DB translations handle dynamic content (staff/news/partners)
+- `messages/{uz,ru,en,zh}.json` — static page copy, the same keys in all four. DB translations handle dynamic content (staff/news/partners)
 - Storage: `src/lib/storage.ts` — local `public/uploads` (on the VDS `/srv/sqa/app/public/uploads`, git-ignored, served by nginx at `/api/media/`); Vercel Blob only if `BLOB_READ_WRITE_TOKEN` is set
 - Hosting: Arsenal VDS 95.46.96.240 (Ubuntu 24.04, PostgreSQL 18, nginx, systemd `sqa`); configs and `deploy.sh` in `deploy/`. Cloudflare in front (real IP via `CF-Connecting-IP`)
 - Legal data: company requisites live in `src/lib/company.ts` (source: offer v1.1, section 9); accreditation numbers too
@@ -18,6 +18,7 @@ Next.js 16 App Router + TS, Tailwind v4 (tokens in `src/app/globals.css` `@theme
 - Brand: primary `#2003bd` (from the actual logo), ink `#10153a`, band `#f2f4fb`, radius 2px (`--radius-card`), blue is for actions — hero and ribbon use neutral navy `--color-night`. No new colors without reason.
 - Uzbek is Latin script (modern standard), not Cyrillic.
 - Any new public content type MUST follow the translation pattern: parent row + `XxxTranslation` with `@@unique([parentId, locale])` + publish validation via `missingTranslations`.
+- Chinese (`zh`, simplified) is optional for content and is not an admin language: `requiredLocales` are uz/ru/en, and queries use `translationFor(locale)`, which falls back to English. The scope's Chinese product names (`src/data/certification-scope.zh.json`) are a reference translation; the legal name stays on every card.
 - Accreditation facts are real legal data — never invent numbers/dates. Source: O'ZAK.MS.0052 (ISO/IEC 17065:2015, until 11.01.2027), O'ZAK.SL.0162 (ISO/IEC 17025:2019, until 10.01.2027).
 - Quality gates before any "done": `npm run lint`, `npm run build`, `npx vitest run`, `npx playwright test`.
 - Conventional commits; one vertical slice per commit.

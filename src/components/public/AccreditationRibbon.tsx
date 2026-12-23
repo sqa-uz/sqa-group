@@ -1,4 +1,5 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { certificateDate } from "@/i18n/locale";
 import { ACCREDITATION } from "@/lib/company";
 import GuillocheField from "./GuillocheField";
 
@@ -9,6 +10,7 @@ import GuillocheField from "./GuillocheField";
  */
 export default function AccreditationRibbon() {
   const t = useTranslations("home");
+  const locale = useLocale();
 
   const items = [
     { label: t("ribbonCertBody"), number: ACCREDITATION.body, standard: "ISO/IEC 17065:2015", valid: "11.01.2027" },
@@ -31,7 +33,7 @@ export default function AccreditationRibbon() {
               <p className="text-xs font-medium text-white/80">{item.label}</p>
               <p className="font-bold">{item.number}</p>
               <p className="text-xs text-white/80">
-                {item.standard} · {t("ribbonValid")}: {item.valid}
+                {item.standard} · {t("ribbonValid", { date: certificateDate(item.valid, locale) })}
               </p>
             </div>
           </div>

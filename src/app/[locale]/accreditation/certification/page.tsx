@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/seo";
+import { certificateDate } from "@/i18n/locale";
 import Image from "next/image";
 import { guardPage } from "@/lib/pageSettings";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -32,7 +33,7 @@ export default async function AccredCertPage({ params }: { params: Promise<{ loc
             <a href="https://akkred.uz" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-semibold text-primary hover:underline">
               akkred.uz →
             </a>
-            <p className="mt-4 text-xs text-ink-soft">{t("validUntil")}: 11.01.2027</p>
+            <p className="mt-4 text-xs text-ink-soft">{t("validUntil", { date: certificateDate("11.01.2027", locale) })}</p>
           </div>
           <a
             href="/documents/sqa-certification-body-certificate.pdf"

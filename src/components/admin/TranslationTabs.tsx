@@ -1,24 +1,27 @@
 "use client";
 
 import { useState } from "react";
-import { locales } from "@/i18n/routing";
-
-const LABELS: Record<string, string> = { uz: "O'zbekcha", ru: "Русский", en: "English" };
+import { adminMessages, type AdminLocale } from "@/i18n/admin";
+import { locales, requiredLocales } from "@/i18n/routing";
 
 /**
  * Tabbed translation editor. All locales' fields stay mounted (hidden, not
- * unmounted) so every value submits with the form.
+ * unmounted) so every value submits with the form. Chinese is optional.
  */
 export default function TranslationTabs({
+  adminLocale,
   render,
 }: {
+  adminLocale: AdminLocale;
   render: (locale: string) => React.ReactNode;
 }) {
   const [active, setActive] = useState<string>(locales[0]);
+  const t = adminMessages[adminLocale];
+  const isOptional = (l: string) => !(requiredLocales as readonly string[]).includes(l);
 
   return (
     <div>
-      <div className="flex gap-1 border-b border-line" role="tablist">
+      <div className="flex flex-wrap gap-1 border-b border-line" role="tablist">
         {locales.map((l) => (
           <button
             key={l}
@@ -32,12 +35,14 @@ export default function TranslationTabs({
                 : "border-transparent text-ink-soft hover:text-ink"
             }`}
           >
-            {LABELS[l]}
+            {t.languageNames[l]}
+            {isOptional(l) && <span className="ml-1.5 font-normal text-ink-soft">({t.common.optional})</span>}
           </button>
         ))}
       </div>
       {locales.map((l) => (
-        <div key={l} hidden={active !== l} className="rounded-b-card border border-t-0 border-line bg-white p-5">
+        <div key={l} hidden={active !== l} lang={l === "zh" ? "zh-Hans" : undefined} className="rounded-b-card border border-t-0 border-line bg-white p-5">
+          {isOptional(l) && <p className="mb-4 text-sm leading-relaxed text-ink-soft">{t.common.optionalLanguageHint}</p>}
           {render(l)}
         </div>
       ))}

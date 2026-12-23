@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { ITEMS, normalize, search, formatCode, type ScopeItem } from "@/lib/scopeSearch";
+import { ITEMS, normalize, search, formatCode, type ScopeItem, type ScopeNames } from "@/lib/scopeSearch";
+import { useSearchText } from "@/lib/useSearchText";
 
 const CODE_PREVIEW = 6;
 
@@ -37,7 +38,7 @@ function Highlight({ text, tokens }: { text: string; tokens: string[] }) {
   return <>{parts}</>;
 }
 
-function ItemCard({ item, prefix, tokens }: { item: ScopeItem; prefix: string; tokens: string[] }) {
+function ItemCard({ item, name, prefix, tokens }: { item: ScopeItem; name?: string; prefix: string; tokens: string[] }) {
   const t = useTranslations("products");
   const [open, setOpen] = useState(false);
   const matched = prefix ? item.codes.filter((c) => c.startsWith(prefix)) : [];
@@ -50,7 +51,7 @@ function ItemCard({ item, prefix, tokens }: { item: ScopeItem; prefix: string; t
     <li className="card p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <h3 className="max-w-3xl text-[15px] font-semibold leading-snug text-ink">
-          <Highlight text={item.name} tokens={tokens} />
+          <Highlight text={name ?? item.name} tokens={tokens} />
         </h3>
         <span
           className="shrink-0 rounded-[2px] bg-band px-2 py-0.5 text-[11px] font-semibold tracking-wide text-ink-soft"
@@ -94,15 +95,29 @@ function ItemCard({ item, prefix, tokens }: { item: ScopeItem; prefix: string; t
         <dd className="text-ink-soft">
           <Highlight text={item.norms.join(" · ")} tokens={tokens} />
         </dd>
+        {name && (
+          <>
+            <dt className="text-xs font-semibold uppercase tracking-wide text-ink-soft sm:pt-0.5">{t("originalLabel")}</dt>
+            <dd className="text-ink-soft">
+              {/* the legal wording can run to ten lines: one line shows, a click opens the rest */}
+              <details className="group">
+                <summary className="line-clamp-1 cursor-pointer group-open:line-clamp-none">
+                  <Highlight text={item.name} tokens={tokens} />
+                </summary>
+              </details>
+            </dd>
+          </>
+        )}
       </dl>
     </li>
   );
 }
 
-export default function ScopeSearch({ initialQuery = "" }: { initialQuery?: string }) {
+/** `names`: reference names in the page language; the wording of the scope itself stays on every card. */
+export default function ScopeSearch({ initialQuery = "", names }: { initialQuery?: string; names?: ScopeNames }) {
   const t = useTranslations("products");
   // Deep links: /what-we-certify?q=3917 (used by the search box on the home page)
-  const [query, setQuery] = useState(initialQuery);
+  const { query, field } = useSearchText(initialQuery);
 
   // Keep the address shareable as the visitor types.
   useEffect(() => {
@@ -112,7 +127,7 @@ export default function ScopeSearch({ initialQuery = "" }: { initialQuery?: stri
     window.history.replaceState(null, "", url);
   }, [query]);
 
-  const result = useMemo(() => search(query), [query]);
+  const result = useMemo(() => search(query, names), [query, names]);
   const prefix = result.mode === "code" ? result.prefix : "";
   const tokens = result.mode === "text" ? result.tokens : [];
 
@@ -141,8 +156,7 @@ export default function ScopeSearch({ initialQuery = "" }: { initialQuery?: stri
             type="search"
             inputMode="search"
             autoComplete="off"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            {...field}
             placeholder={t("searchPlaceholder")}
             className="h-14 w-full rounded-card border border-line bg-paper pl-12 pr-4 text-base text-ink shadow-card outline-none transition-colors placeholder:text-ink-soft/70 focus:border-primary"
           />
@@ -162,7 +176,7 @@ export default function ScopeSearch({ initialQuery = "" }: { initialQuery?: stri
       {result.items.length > 0 ? (
         <ul className="mt-2 space-y-3">
           {result.items.map((item) => (
-            <ItemCard key={item.n} item={item} prefix={prefix} tokens={tokens} />
+            <ItemCard key={item.n} item={item} name={names?.[item.n]?.[0]} prefix={prefix} tokens={tokens} />
           ))}
         </ul>
       ) : (
