@@ -16,8 +16,8 @@ export const metadata: Metadata = {
 
 export default function AdminRootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={`${golos.variable} bg-band font-sans`}>{children}</body>
+    <html lang="en" className={golos.variable}>
+      <body className="bg-band font-sans">{children}</body>
     </html>
   );
 }

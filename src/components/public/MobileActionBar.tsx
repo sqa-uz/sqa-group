@@ -1,12 +1,17 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
 import { PHONE_MAIN, PHONE_MAIN_TEL } from "@/lib/company";
 
-/** Phones and tablets: call and apply stay under the thumb at the bottom of every page. */
+/**
+ * Phones and tablets: call and apply stay under the thumb at the bottom of every page.
+ * On a vacancy page "apply" means the job, not a certificate, so the button leads to that form.
+ */
 export default function MobileActionBar({ hiddenHrefs = [] }: { hiddenHrefs?: string[] }) {
   const t = useTranslations("nav");
+  const forJob = usePathname().startsWith("/vacancies");
+  const applyCls = "btn-press flex h-12 flex-1 items-center justify-center rounded-card bg-primary text-sm font-semibold text-white";
   return (
     <div className="action-bar fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-line bg-paper p-2 lg:hidden">
       <a
@@ -19,10 +24,16 @@ export default function MobileActionBar({ hiddenHrefs = [] }: { hiddenHrefs?: st
         </svg>
         {t("call")}
       </a>
-      {!hiddenHrefs.includes("/apply") && (
-        <Link href="/apply" className="btn-press flex h-12 flex-1 items-center justify-center rounded-card bg-primary text-sm font-semibold text-white">
-          {t("apply")}
-        </Link>
+      {forJob ? (
+        <a href="#respond" className={applyCls}>
+          {t("respond")}
+        </a>
+      ) : (
+        !hiddenHrefs.includes("/apply") && (
+          <Link href="/apply" className={applyCls}>
+            {t("apply")}
+          </Link>
+        )
       )}
     </div>
   );
