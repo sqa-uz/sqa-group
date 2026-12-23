@@ -545,7 +545,7 @@ export async function saveVacancy(
     return formFailure(formData, t.vacancies.salaryInvalid);
   }
 
-  const fields = [...VACANCY_REQUIRED, "summary"];
+  const fields = [...VACANCY_REQUIRED, "conditions", "summary"];
   const translations = translationFields(formData, fields);
   if (wantPublish) {
     const problems = missingTranslations(translations, [...VACANCY_REQUIRED]);

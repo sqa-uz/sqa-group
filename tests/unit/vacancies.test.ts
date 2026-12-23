@@ -31,6 +31,10 @@ describe("list fields", () => {
       "-20 °C gacha",
     ]);
   });
+  it("treats a field filled with a dash as empty", () => {
+    expect(listItems("-")).toEqual([]);
+    expect(listItems(" — \n...")).toEqual([]);
+  });
 });
 
 describe("salary field", () => {
