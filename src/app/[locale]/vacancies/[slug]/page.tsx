@@ -77,7 +77,8 @@ export default async function VacancyPage({ params }: { params: Promise<{ locale
       </Reveal>
 
       {!open && (
-        <div role="status" className="mt-8 rounded-card border border-amber-500/35 bg-amber-500/[0.08] p-5">
+        // the same anchor as the form: links to it still lead somewhere useful
+        <div id="respond" role="status" className="mt-8 scroll-mt-32 rounded-card border border-amber-500/35 bg-amber-500/[0.08] p-5">
           <p className="font-bold">{t("closedTitle")}</p>
           <p className="mt-1 leading-relaxed text-ink-soft">{t("closedText")}</p>
           <Link href="/vacancies" className="mt-3 inline-block font-semibold text-primary hover:underline">

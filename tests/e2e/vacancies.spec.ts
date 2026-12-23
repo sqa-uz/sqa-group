@@ -142,7 +142,7 @@ test("a closed vacancy leaves the list and refuses a form opened earlier", async
   await expect(page.getByRole("link", { name: TITLE.uz })).toHaveCount(0);
   await page.goto(`/uz/vacancies/${SLUG}`);
   await expect(page.locator("article").getByRole("status")).toContainText("qabul yopilgan");
-  await expect(page.locator("#respond")).toHaveCount(0);
+  await expect(page.locator("#respond form")).toHaveCount(0);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
 });
 
