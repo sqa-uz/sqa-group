@@ -14,6 +14,7 @@
   --color-night: #10153a; /* hero and ribbon: neutral navy, so blue is left for actions */
 
   --font-sans: var(--font-golos), system-ui, sans-serif;
+  --font-weight-black: 700; /* Golos at 900 closes the letters up in tight Cyrillic headings */
 
   --radius-card: 2px; /* near-square corners throughout */
 
