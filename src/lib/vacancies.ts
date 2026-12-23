@@ -10,7 +10,7 @@ export type VacancyDepartment = (typeof VACANCY_DEPARTMENTS)[number];
 export type EmploymentType = (typeof EMPLOYMENT_TYPES)[number];
 export type ExperienceLevel = (typeof EXPERIENCE_LEVELS)[number];
 
-export const VACANCY_REQUIRED = ["title", "duties", "requirements", "conditions"] as const;
+export const VACANCY_REQUIRED = ["title", "duties", "requirements"] as const;
 
 export const MAX_RESUME_BYTES = 5 * 1024 * 1024;
 /** All CVs together. The nightly dump keeps 30 copies, so this bounds what a flood of uploads can take from the disk. */
@@ -41,12 +41,12 @@ export function tashkentDay(date: Date | string | null | undefined): string {
   return date ? new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tashkent" }).format(new Date(date)) : "";
 }
 
-/** One list item per line; bullets and numbers pasted from Word are dropped. */
+/** One list item per line; bullets and numbers pasted from Word are dropped, and so is a lone dash. */
 export function listItems(text: string): string[] {
   return text
     .split(/\r?\n/)
     .map((line) => line.replace(/^\s*(?:[-–—•·*▪●]|\d+[.)])\s+/, "").trim())
-    .filter(Boolean);
+    .filter((line) => /[\p{L}\p{N}]/u.test(line));
 }
 
 /** "5 000 000" -> 5000000, "" -> null (not stated), anything that cannot be a monthly pay in UZS -> undefined. */

@@ -44,13 +44,13 @@ export default async function CertificationBodyPage({ params }: { params: Promis
               <p className="mt-3 leading-relaxed text-ink-soft">{t("scopeText")}</p>
               <div className="mt-5 overflow-hidden rounded-card border border-line bg-band">
                 <iframe
-                  src="/documents/sqa-idora.pdf#view=FitH"
+                  src="/documents/sqa-certification-body-scope.pdf#view=FitH"
                   title={t("scopeTitle")}
                   className="h-[68vh] max-h-[760px] min-h-[440px] w-full"
                 />
               </div>
               <div className="mt-3">
-                <DocDownload href="/documents/sqa-idora.pdf" label={t("downloadScope")} />
+                <DocDownload href="/documents/sqa-certification-body-scope.pdf" label={t("downloadScope")} />
               </div>
             </section>
           </Reveal>

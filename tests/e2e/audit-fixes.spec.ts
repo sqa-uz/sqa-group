@@ -9,6 +9,14 @@ test.describe("site audit fixes", () => {
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /og\.jpg$/);
   });
 
+  test("calls to action keep the dark panel under their white text", async ({ page }) => {
+    for (const path of ["/ru/about", "/ru/schemes", "/ru/what-we-certify"]) {
+      await page.goto(path);
+      const background = await page.locator("main .guilloche").evaluate((el) => getComputedStyle(el).backgroundColor);
+      expect(background, path).toBe("rgb(22, 2, 127)");
+    }
+  });
+
   test("the application form cannot be sent without consent", async ({ page }) => {
     await page.goto("/ru/apply");
     await expect(page.locator('input[name="consent"]')).toHaveAttribute("required", "");

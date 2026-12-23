@@ -46,7 +46,9 @@ export default async function VacancyPage({ params }: { params: Promise<{ locale
     timeZone: "Asia/Tashkent",
   });
 
-  const sections = (["duties", "requirements", "conditions"] as const).map((key) => ({ title: t(key), items: listItems(tr[key]) }));
+  const sections = (["duties", "requirements", "conditions"] as const)
+    .map((key) => ({ title: t(key), items: listItems(tr[key]) }))
+    .filter((section) => section.items.length > 0);
   const facts = [
     { label: t("department"), value: t(`departments.${vacancy.department}`) },
     { label: t("employment"), value: t(`employmentTypes.${vacancy.employment}`) },

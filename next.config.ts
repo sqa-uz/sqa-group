@@ -6,6 +6,10 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const nextConfig: NextConfig = {
   // Do not advertise the framework in every response.
   poweredByHeader: false,
+  // The PDF held revision 10 of the accreditation scope; old links to it open the revision in force.
+  redirects: async () => [
+    { source: "/documents/sqa-idora.pdf", destination: "/documents/sqa-certification-body-scope.pdf", permanent: true },
+  ],
   experimental: {
     // Images are capped at 5MB in the storage layer. Allow multipart overhead
     // without leaving the default 1MB Server Action limit as a hidden failure.
