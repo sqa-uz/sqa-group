@@ -38,6 +38,7 @@ export default function NewsForm({ news, locale }: { news?: NewsData; locale: Ad
       <input type="hidden" name="adminLang" value={locale} />
 
       <TranslationTabs
+        adminLocale={locale}
         render={(locale) => (
           <div className="space-y-4">
             <Input label={`${t.news.formTitle} (${locale})`} name={`${locale}_title`} defaultValue={value(`${locale}_title`, tr(locale)?.title ?? "")} />

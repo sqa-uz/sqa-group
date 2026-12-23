@@ -39,6 +39,7 @@ export default function VacancyForm({ vacancy, locale }: { vacancy?: VacancyData
       </div>
 
       <TranslationTabs
+        adminLocale={locale}
         render={(locale) => (
           <div className="space-y-4">
             <Input label={`${t.fields.title} (${locale})`} name={`${locale}_title`} maxLength={160} defaultValue={value(`${locale}_title`, tr(locale)?.title)} />

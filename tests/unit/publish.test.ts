@@ -23,6 +23,12 @@ describe("publishing rule", () => {
     expect(problems).toContain("en: position is empty");
   });
 
+  it("lets Chinese stay empty, but not half-filled", () => {
+    expect(missingTranslations([...full, { locale: "zh", name: "", position: " " }], ["name", "position"])).toEqual([]);
+    expect(missingTranslations([...full, { locale: "zh", name: "姓名", position: "" }], ["name", "position"])).toEqual(["zh: position is empty"]);
+    expect(missingTranslations([...full, { locale: "zh", name: "", position: "", intro: "简介" }], ["name"])).toEqual(["zh: name is empty"]);
+  });
+
   it("reports every missing locale, not just the first", () => {
     const problems = missingTranslations([full[0]], ["name"]);
     expect(problems).toContain("ru: missing translation");

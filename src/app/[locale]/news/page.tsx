@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/seo";
+import { intlLocale, translationFor } from "@/i18n/locale";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { guardPage } from "@/lib/pageSettings";
 import { prisma } from "@/lib/prisma";
@@ -24,10 +25,10 @@ export default async function NewsPage({ params }: { params: Promise<{ locale: s
   const news = await prisma.news.findMany({
     where: { status: "published" },
     orderBy: { publishedAt: "desc" },
-    include: { translations: { where: { locale } } },
+    include: { translations: translationFor(locale) },
   });
 
-  const dateFmt = new Intl.DateTimeFormat(locale === "uz" ? "uz-UZ" : locale === "ru" ? "ru-RU" : "en-GB", {
+  const dateFmt = new Intl.DateTimeFormat(intlLocale(locale), {
     day: "numeric",
     month: "long",
     year: "numeric",

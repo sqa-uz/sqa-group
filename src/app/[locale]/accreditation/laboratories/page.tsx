@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/seo";
+import { certificateDate } from "@/i18n/locale";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { guardPage } from "@/lib/pageSettings";
 import Reveal from "@/components/public/Reveal";
@@ -33,13 +34,13 @@ export default async function AccredLabPage({ params }: { params: Promise<{ loca
               <p className="text-xs font-bold uppercase tracking-wide text-primary">O&apos;ZAK.SL.0162</p>
               <h2 className="mt-2 text-base font-bold text-ink">{t("labOneTitle")}</h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{t("labOneText")}</p>
-              <p className="mt-4 text-xs text-ink-soft">{t("validUntil")}: 10.01.2027</p>
+              <p className="mt-4 text-xs text-ink-soft">{t("validUntil", { date: certificateDate("10.01.2027", locale) })}</p>
             </section>
             <section className="card border-l-4 border-l-primary p-5">
               <p className="text-xs font-bold uppercase tracking-wide text-primary">O&apos;ZAK.SL.0437</p>
               <h2 className="mt-2 text-base font-bold text-ink">{t("labTwoTitle")}</h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{t("labTwoText")}</p>
-              <p className="mt-4 text-xs text-ink-soft">{t("validUntil")}: 11.05.2031</p>
+              <p className="mt-4 text-xs text-ink-soft">{t("validUntil", { date: certificateDate("11.05.2031", locale) })}</p>
             </section>
           </div>
           <div className="card mt-6 p-6">

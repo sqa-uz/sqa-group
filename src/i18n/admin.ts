@@ -1,10 +1,10 @@
-import type { Locale } from "./routing";
+import type { RequiredLocale } from "./routing";
 
-export type AdminLocale = Locale;
+export type AdminLocale = RequiredLocale;
 
 export const adminMessages = {
   uz: {
-    languageNames: { uz: "O'zbekcha", ru: "Русский", en: "English" },
+    languageNames: { uz: "O'zbekcha", ru: "Русский", en: "English", zh: "中文" },
     nav: {
       dashboard: "Boshqaruv",
       applications: "Arizalar",
@@ -67,6 +67,7 @@ export const adminMessages = {
       saving: "Saqlanmoqda...",
       settings: "Sozlamalar",
       optional: "ixtiyoriy",
+      optionalLanguageHint: "Bo'sh qoldirish mumkin: unda saytning xitoycha sahifasida inglizcha matn ko'rinadi. Boshqa tillardagi matnni o'zgartirsangiz, bu yerni ham yangilang yoki tozalang, aks holda xitoycha sahifada eski matn qoladi.",
       fixBeforePublish: "Chop etishdan oldin to'g'rilang",
       missingTranslation: "tarjima yo'q",
       emptyField: "maydoni bo'sh",
@@ -303,7 +304,7 @@ export const adminMessages = {
     },
   },
   ru: {
-    languageNames: { uz: "O'zbekcha", ru: "Русский", en: "English" },
+    languageNames: { uz: "O'zbekcha", ru: "Русский", en: "English", zh: "中文" },
     nav: {
       dashboard: "Панель",
       applications: "Заявки",
@@ -366,6 +367,7 @@ export const adminMessages = {
       saving: "Сохранение...",
       settings: "Настройки",
       optional: "необязательно",
+      optionalLanguageHint: "Можно оставить пустым: тогда на китайской странице будет английский текст. Если меняете текст на других языках, обновите и этот или очистите поля, иначе на китайской странице останется старый.",
       fixBeforePublish: "Перед публикацией исправьте",
       missingTranslation: "нет перевода",
       emptyField: "поле пустое",
@@ -602,7 +604,7 @@ export const adminMessages = {
     },
   },
   en: {
-    languageNames: { uz: "O'zbekcha", ru: "Русский", en: "English" },
+    languageNames: { uz: "O'zbekcha", ru: "Русский", en: "English", zh: "中文" },
     nav: {
       dashboard: "Dashboard",
       applications: "Applications",
@@ -665,6 +667,7 @@ export const adminMessages = {
       saving: "Saving...",
       settings: "Settings",
       optional: "optional",
+      optionalLanguageHint: "May stay empty: the Chinese page then shows the English text. When you change the other languages, update this text too or clear it, otherwise the Chinese page keeps the old version.",
       fixBeforePublish: "Fix before publishing",
       missingTranslation: "missing translation",
       emptyField: "is empty",

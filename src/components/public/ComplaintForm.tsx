@@ -62,7 +62,7 @@ export default function ComplaintForm() {
         </label>
         <label className="block">
           <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-ink-soft">{t("phone")}</span>
-          <input name="phone" required maxLength={50} placeholder="+998" className={inputCls} />
+          <input name="phone" required maxLength={50} placeholder={locale === "zh" ? "+86" : "+998"} className={inputCls} />
         </label>
         <label className="block">
           <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-ink-soft">{t("email")}</span>

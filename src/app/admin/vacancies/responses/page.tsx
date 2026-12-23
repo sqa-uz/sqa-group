@@ -8,6 +8,7 @@ import VacancyTabs from "@/components/admin/VacancyTabs";
 import { deleteVacancyResponse, setVacancyResponseStatus } from "@/lib/actions";
 import { MAX_RESUME_STORAGE } from "@/lib/vacancies";
 import { adminHref, adminMessages, getAdminLocale } from "@/i18n/admin";
+import { intlLocale } from "@/i18n/locale";
 
 export const dynamic = "force-dynamic";
 
@@ -39,7 +40,7 @@ export default async function AdminVacancyResponses({
   const storedBytes = stored._sum.size ?? 0;
   const vacancyTitle = (response: (typeof responses)[number]) =>
     response.vacancy?.translations.find((tr) => tr.locale === locale)?.title || response.vacancyTitle || t.general;
-  const dateFmt = new Intl.DateTimeFormat(locale === "ru" ? "ru-RU" : locale === "uz" ? "uz-UZ" : "en-GB", {
+  const dateFmt = new Intl.DateTimeFormat(intlLocale(locale), {
     dateStyle: "medium",
     timeStyle: "short",
     timeZone: "Asia/Tashkent",

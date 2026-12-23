@@ -2,6 +2,9 @@ import scope from "@/data/certification-scope.json";
 
 export type ScopeItem = { n: string; s: string; name: string; norms: string[]; codes: string[] };
 
+/** Reference names in another language, by position number: [name, more words to find it by]. */
+export type ScopeNames = Record<string, [string, string]>;
+
 export const ITEMS = scope.items as ScopeItem[];
 const MIN_FALLBACK_DIGITS = 4;
 
@@ -26,7 +29,19 @@ export type Result =
   | { mode: "code"; digits: string; prefix: string; exact: boolean; items: ScopeItem[] }
   | { mode: "text"; tokens: string[]; items: ScopeItem[] };
 
-export function search(query: string): Result {
+const HAN_WORD = /^\p{Script=Han}{4,}$/u;
+
+/** "塑料水管" is typed as one word but listed as 塑料管 and 水管: every piece of two or more characters must be there. */
+function includesWord(text: string, word: string): boolean {
+  if (text.includes(word)) return true;
+  if (!HAN_WORD.test(word)) return false;
+  for (let i = 2; i <= word.length - 2; i++) {
+    if (text.includes(word.slice(0, i)) && includesWord(text, word.slice(i))) return true;
+  }
+  return false;
+}
+
+export function search(query: string, names?: ScopeNames): Result {
   const q = query.trim();
   if (!q) return { mode: "all", items: ITEMS };
 
@@ -46,7 +61,10 @@ export function search(query: string): Result {
   }
 
   const tokens = normalize(q).split(/\s+/).filter(Boolean).map(stem);
-  const items = ITEMS.filter((_, idx) => tokens.every((t) => HAYSTACK[idx].includes(t)));
+  const items = ITEMS.filter((item, idx) => {
+    const name = names ? normalize(names[item.n]?.join(" ") ?? "") : "";
+    return tokens.every((t) => HAYSTACK[idx].includes(t) || includesWord(name, t));
+  });
   return { mode: "text", tokens, items };
 }
 

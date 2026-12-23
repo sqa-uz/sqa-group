@@ -52,12 +52,13 @@
     "respond": "Send a CV"
   },
   "home": {
+    "metaTitle": "SQA Group — Standart and Quality Assessment Group",
     "heroEyebrow": "Accredited by the Uzbek Accreditation Centre (O'ZAK)",
     "heroTitle": "Certification you can trust",
     "heroText": "SQA Group is a product certification body with accredited testing laboratories. We provide impartial conformity assessment against national and international standards.",
     "ribbonCertBody": "Certification body",
     "ribbonLab": "Testing laboratory",
-    "ribbonValid": "Valid until",
+    "ribbonValid": "Valid until: {date}",
     "servicesTitle": "What we do",
     "servicesSubtitle": "Services within our accreditation",
     "certBodyCardTitle": "SQA certification body",
@@ -500,7 +501,7 @@
     "downloadCert": "View certificate",
     "verifyTitle": "Official verification",
     "verifyText": "Accreditation status can be verified on the official website of the Uzbek Accreditation Centre:",
-    "validUntil": "Valid until"
+    "validUntil": "Valid until: {date}"
   },
   "appeals": {
     "title": "Appeals & complaints",
@@ -622,6 +623,7 @@
     "contactUs": "Contact us",
     "codesLabel": "HS / TN VED codes",
     "normsLabel": "Standards",
+    "originalLabel": "Original name",
     "moreCodes": "{count} more",
     "scheme318": "CM Res. 318",
     "scheme318Full": "Certification schemes per Annex 2 to Cabinet of Ministers Resolution No. 318 of 06.07.2004 (schemes 3, 7)",

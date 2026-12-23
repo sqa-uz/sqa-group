@@ -32,6 +32,7 @@ export default function PartnerForm({ partner, locale }: { partner?: PartnerData
       <input type="hidden" name="adminLang" value={locale} />
 
       <TranslationTabs
+        adminLocale={locale}
         render={(locale) => (
           <Input label={`${t.partners.name} (${locale})`} name={`${locale}_name`} defaultValue={value(`${locale}_name`, tr(locale)?.name ?? "")} />
         )}

@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/seo";
+import { intlLocale, translationFor } from "@/i18n/locale";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { guardPage } from "@/lib/pageSettings";
@@ -25,10 +26,10 @@ export default async function VacanciesPage({ params }: { params: Promise<{ loca
   const rows = await prisma.vacancy.findMany({
     where: openVacancies(),
     orderBy: { publishedAt: "desc" },
-    include: { translations: { where: { locale } } },
+    include: { translations: translationFor(locale) },
   });
   const vacancies = rows.filter((v) => v.translations[0]);
-  const dayFmt = new Intl.DateTimeFormat(locale === "uz" ? "uz-UZ" : locale === "ru" ? "ru-RU" : "en-GB", {
+  const dayFmt = new Intl.DateTimeFormat(intlLocale(locale), {
     day: "numeric",
     month: "long",
     timeZone: "Asia/Tashkent",

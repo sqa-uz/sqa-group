@@ -1,0 +1,908 @@
+{
+  "common": {
+    "companyName": "Standart and Quality Assessment Group",
+    "companyShort": "SQA Group",
+    "readMore": "了解更多",
+    "viewAll": "查看全部",
+    "back": "返回",
+    "loading": "加载中…",
+    "notFoundTitle": "页面不存在",
+    "notFoundText": "您访问的页面不存在，或已移至其他地址。",
+    "goHome": "返回首页",
+    "themeDark": "切换到深色模式",
+    "themeLight": "切换到浅色模式",
+    "tashkent": "塔什干",
+    "weatherLabel": "塔什干当前时间和天气",
+    "videoPause": "暂停视频",
+    "videoPlay": "继续播放视频"
+  },
+  "nav": {
+    "home": "首页",
+    "about": "关于我们",
+    "certificationBody": "认证机构",
+    "products": "可认证产品",
+    "laboratories": "实验室",
+    "team": "团队",
+    "vacancies": "招聘职位",
+    "news": "新闻与公告",
+    "financing": "资金来源",
+    "schemes": "认证方案",
+    "accreditation": "认可资质",
+    "accreditationCertification": "认证机构认可范围",
+    "accreditationLaboratories": "实验室认可范围",
+    "appeals": "申诉与投诉",
+    "contacts": "联系我们",
+    "apply": "提交申请",
+    "request": "立即咨询",
+    "labSqa": "SQA 检测实验室",
+    "labSlab": "S-LAB 检测实验室",
+    "labsAll": "全部实验室",
+    "structure": "组织架构",
+    "structureShort": "组织架构",
+    "offer": "公开要约",
+    "offerTitle": "公开要约（PDF，乌兹别克语）",
+    "groupServices": "服务",
+    "groupCompany": "公司",
+    "groupClients": "客户服务",
+    "rules": "申请人须知",
+    "verify": "证书查询",
+    "privacy": "个人数据政策",
+    "requisites": "公司信息",
+    "call": "致电我们",
+    "respond": "投递简历"
+  },
+  "home": {
+    "metaTitle": "SQA Group — 乌兹别克斯坦产品认证与检测",
+    "heroEyebrow": "已获乌兹别克斯坦认可中心（O'ZAK）认可",
+    "heroTitle": "值得信赖的产品认证",
+    "heroText": "SQA Group 是乌兹别克斯坦的产品认证机构，拥有获得认可的检测实验室，依据国家标准和国际标准开展公正的合格评定。",
+    "ribbonCertBody": "认证机构",
+    "ribbonLab": "检测实验室",
+    "ribbonValid": "有效期至{date}",
+    "servicesTitle": "我们的业务",
+    "servicesSubtitle": "认可范围内的服务",
+    "certBodyCardTitle": "SQA 认证机构",
+    "certBodyCardText": "依据 O'z DSt ISO/IEC 17065:2015 开展强制性和自愿性产品认证。",
+    "lab1CardTitle": "SQA 检测实验室",
+    "lab1CardText": "在依据 O'z DSt ISO/IEC 17025:2019 获得认可的实验室检测产品。",
+    "lab2CardTitle": "S-LAB 检测实验室",
+    "lab2CardText": "我们的第二家检测实验室，同样依据 O'z DSt ISO/IEC 17025:2019 获得认可。",
+    "certificatesTitle": "认可证书",
+    "certificatesText": "认证机构和两家实验室均已获得乌兹别克斯坦认可中心（O'ZAK）认可。点击证书可打开 PDF 文件，证书状态可在官方网站核实。",
+    "certificatesSubtitle": "官方文件",
+    "teamTitle": "我们的团队",
+    "teamSubtitle": "专业人员",
+    "newsTitle": "最新新闻与公告",
+    "newsSubtitle": "新闻",
+    "financingTitle": "资金来源",
+    "financingTeaser": "本机构的资金来源和财务独立性保障。",
+    "schemesTitle": "认证方案",
+    "schemesTeaser": "不同产品适用的认证方案及其实施方式。",
+    "accredCertTitle": "认证机构认可范围",
+    "accredCertTeaser": "认证机构认可范围涵盖的产品类别。",
+    "accredLabTitle": "实验室认可范围",
+    "accredLabTeaser": "实验室获得认可的检测类型和检测方法。",
+    "partnersTitle": "合作伙伴",
+    "partnersSubtitle": "与值得信赖的企业合作",
+    "applyTitle": "申请证书",
+    "applyText": "可通过乌兹别克斯坦官方政务平台在线提交认证申请。",
+    "applySingleWindow": "单一窗口 — singlewindow.uz",
+    "applyTris": "TRIS — tris.uz",
+    "searchPopular": "热门查询：",
+    "searchChips": [
+      {
+        "code": "9506",
+        "label": "体育用品"
+      },
+      {
+        "code": "3917",
+        "label": "塑料管"
+      },
+      {
+        "code": "9403",
+        "label": "家具"
+      },
+      {
+        "code": "6907",
+        "label": "瓷砖"
+      },
+      {
+        "code": "9503",
+        "label": "玩具"
+      },
+      {
+        "code": "4411",
+        "label": "纤维板（MDF）"
+      }
+    ],
+    "docsEyebrow": "文件",
+    "docsTitle": "文件与参考资料",
+    "docsText": "认可范围、认证方案和机构独立性说明，集中查看。",
+    "ribbonLabSlab": "S-LAB 检测实验室",
+    "searchShowAll": "显示全部"
+  },
+  "about": {
+    "title": "关于我们",
+    "intro": "Standart and Quality Assessment Group LLC（SQA Group）是位于塔什干的合格评定公司，自2013年起开展业务，设有一个产品认证机构和两家获得认可的检测实验室。",
+    "statAccreditations": "份 O'ZAK 认可证书",
+    "statProducts": "种产品在认可范围内",
+    "statCodes": "个HS编码（TN VED）",
+    "statTeam": "名专业人员",
+    "unitsTitle": "我们的机构",
+    "unitsEyebrow": "O'ZAK 认可",
+    "units": [
+      {
+        "title": "产品认证机构",
+        "code": "O'ZAK.MS.0052",
+        "standard": "O'z DSt ISO/IEC 17065:2015",
+        "text": "对乌兹别克斯坦国产产品和进口产品开展强制性和自愿性认证。",
+        "valid": "证书有效期至2027年1月11日",
+        "href": "/certification-body"
+      },
+      {
+        "title": "SQA 检测实验室",
+        "code": "O'ZAK.SL.0162",
+        "standard": "O'z DSt ISO/IEC 17025:2019",
+        "text": "为产品认证检测和测量样品。",
+        "valid": "证书有效期至2027年1月10日",
+        "href": "/laboratories/sqa"
+      },
+      {
+        "title": "S-LAB 检测实验室",
+        "code": "O'ZAK.SL.0437",
+        "standard": "O'z DSt ISO/IEC 17025:2019",
+        "text": "集团第二家获得认可的检测实验室。",
+        "valid": "证书有效期至2031年5月11日",
+        "href": "/laboratories/s-lab"
+      }
+    ],
+    "groupsEyebrow": "认可范围",
+    "groupsTitle": "可认证的产品",
+    "groupsText": "认证机构的认可范围涵盖188种产品，主要类别如下：",
+    "groups": [
+      "塑料管、薄膜、包装及其他塑料制品",
+      "塑料、玻璃和金属制餐具与厨房用具",
+      "刨花板、纤维板、胶合板和木制品",
+      "纸张、卫生用品和纸制容器",
+      "陶瓷砖、烧结砖和卫生洁具",
+      "卷材地板和天然石材基装饰板",
+      "家具，包括学校家具",
+      "玩具、体育用品和儿童游乐场设备",
+      "自行车、自行车轮胎和手推车",
+      "鞋类、箱包和背包",
+      "袋类、铝箔和其他包装",
+      "蜡烛、保温瓶和其他日用品"
+    ],
+    "groupsLink": "按HS编码（TN VED）查询产品",
+    "principlesEyebrow": "工作方式",
+    "principlesTitle": "我们的原则",
+    "principles": [
+      {
+        "title": "公正",
+        "text": "作出认证决定时不受商业利益影响。我们定期分析影响公正性的风险，并予以消除。"
+      },
+      {
+        "title": "专业",
+        "text": "工作由具备资质的专业人员承担，检测在依据 ISO/IEC 17025 获得认可的实验室进行。"
+      },
+      {
+        "title": "保密",
+        "text": "认证过程中获得的申请人及其产品信息不向第三方披露，法律要求披露的情形除外。"
+      },
+      {
+        "title": "公开",
+        "text": "认证程序和认证方案在本网站公布。对我们的任何决定均可提出申诉，投诉可在线提交。"
+      }
+    ],
+    "stepsEyebrow": "认证程序",
+    "stepsTitle": "认证如何进行",
+    "steps": [
+      {
+        "title": "申请",
+        "text": "通过“单一窗口”、TRIS 或本网站表单在线提交。"
+      },
+      {
+        "title": "审核申请",
+        "text": "我们核对文件，并与申请人共同选定认证方案。"
+      },
+      {
+        "title": "取样与检测",
+        "text": "我们确认产品、抽取样品，并在获得认可的实验室进行检测。"
+      },
+      {
+        "title": "生产评估",
+        "text": "在所选认证方案有此要求时进行。"
+      },
+      {
+        "title": "证书",
+        "text": "我们作出决定，并以电子形式签发合格证书。"
+      },
+      {
+        "title": "定期评估",
+        "text": "针对批量生产的产品，在认证方案有此要求时，于证书有效期内进行。"
+      }
+    ],
+    "detailsTitle": "公司信息",
+    "detailsName": "名称",
+    "detailsNameValue": "Standart and Quality Assessment Group LLC（有限责任公司）",
+    "detailsAddress": "地址",
+    "detailsPhone": "电话",
+    "detailsEmail": "电子邮箱",
+    "ctaTitle": "需要产品认证？",
+    "ctaText": "请向我们发送咨询，我们会说明适用的认证方案、办理时间和所需文件。",
+    "storyEyebrow": "始于2013年",
+    "storyTitle": "我们的历程",
+    "story": [
+      "SQA Group 于2013年在塔什干成立。从第一天起，我们就与乌兹别克斯坦的制造商和进口商合作，帮助他们证明最重要的一点：产品安全，并且符合要求。",
+      "我们在2022年之前就已获得认可，并于2022年1月顺利通过乌兹别克斯坦认可中心（O'ZAK）的再认可：认证机构依据 ISO/IEC 17065，检测实验室依据 ISO/IEC 17025。",
+      "2026年5月，第二家获得认可的实验室 S-LAB 加入我们。如今，认证机构的认可范围涵盖188种产品，从聚合物管材、卷材地板到家具、餐具和儿童游乐场设备。",
+      "我们的业务现已不限于产品认证。我们帮助企业为管理体系认证做准备，并与欧洲合作伙伴共同办理出口欧洲所需的证书和许可文件。乌兹别克斯坦和中亚各国的出口商可在塔什干用俄语或乌兹别克语与我们办理全部事宜。",
+      "自2013年以来，我们最看重的始终没有改变：公正、准确，以及尊重客户的时间。"
+    ],
+    "timeline": [
+      {
+        "year": "2013",
+        "text": "SQA Group 在塔什干成立"
+      },
+      {
+        "year": "2022",
+        "text": "通过 O'ZAK 再认可：认证机构（O'ZAK.MS.0052，ISO/IEC 17065）和检测实验室（O'ZAK.SL.0162，ISO/IEC 17025）"
+      },
+      {
+        "year": "2026",
+        "text": "第二家实验室 S-LAB（O'ZAK.SL.0437）加入，认可范围涵盖188种产品，与欧洲合作伙伴开展合作"
+      }
+    ]
+  },
+  "certificationBody": {
+    "title": "认证机构",
+    "intro": "产品认证机构依据 O'z DSt ISO/IEC 17065:2015 开展工作，已获得认可，证书编号 O'ZAK.MS.0052。",
+    "scopeTitle": "业务范围",
+    "scopeText": "本机构对认可范围内的产品类别开展强制性和自愿性认证，工作包括审核文件、抽取样品、组织检测、合格评定和签发证书。",
+    "impartialityTitle": "公正性保证",
+    "impartialityText": "作出认证决定时不受商业、财务或其他压力影响。我们定期分析影响公正性的风险，并予以消除。",
+    "processTitle": "认证步骤",
+    "step1": "提交申请和审核文件",
+    "step2": "抽取样品和确认产品",
+    "step3": "在获得认可的实验室检测",
+    "step4": "评价结果和作出决定",
+    "step5": "签发证书",
+    "downloadScope": "下载认可范围（PDF，原文）",
+    "structureLink": "组织架构"
+  },
+  "laboratories": {
+    "title": "检测实验室",
+    "intro": "公司设有两家检测实验室，配备现代化仪器，由具备资质的专业人员开展工作。",
+    "lab1Title": "SQA 检测实验室",
+    "lab1Text": "依据 O'z DSt ISO/IEC 17025:2019 获得认可（证书编号 O'ZAK.SL.0162），对认可范围内的产品进行检测和测量。",
+    "lab1Badge": "O'ZAK.SL.0162",
+    "lab2Title": "S-LAB 检测实验室",
+    "lab2Text": "我们的第二家检测实验室，依据 O'z DSt ISO/IEC 17025:2019 获得认可（证书编号 O'ZAK.SL.0437），对其他产品类别进行检测和测量。",
+    "lab2Badge": "O'ZAK.SL.0437",
+    "downloadCert": "下载证书",
+    "equipmentTitle": "为什么选择我们的实验室",
+    "eq1": "经认可的检测方法",
+    "eq2": "测量仪器具有计量溯源性",
+    "eq3": "结果公正、准确",
+    "eq4": "短时间内出具正式检测报告",
+    "allLabs": "全部实验室",
+    "otherLab": "我们的另一家实验室",
+    "structureLink": "组织架构"
+  },
+  "team": {
+    "title": "我们的团队",
+    "subtitle": "专业人员",
+    "intro": "认证机构和检测实验室中具备资质的专业人员。",
+    "deptCertification": "认证机构",
+    "deptLaboratory": "SQA 检测实验室",
+    "deptSlab": "S-LAB 检测实验室",
+    "deptManagement": "管理层",
+    "deptSpecialists": "专业人员",
+    "contactTitle": "联系方式",
+    "relatedTitle": "其他专业人员",
+    "emptyState": "团队成员信息即将公布。",
+    "joinTitle": "想加入我们吗？",
+    "joinLink": "查看招聘职位"
+  },
+  "vacancies": {
+    "title": "招聘职位",
+    "eyebrow": "加入 SQA Group",
+    "intro": "认证机构、检测实验室和行政部门的空缺职位。可直接在本页应聘，无需注册。",
+    "all": "全部职位",
+    "emptyTitle": "目前没有空缺职位",
+    "emptyText": "您可以提前投递简历。有合适的职位时，我们会查看。",
+    "duties": "岗位职责",
+    "requirements": "任职要求",
+    "conditions": "工作条件",
+    "salary": "薪资",
+    "salaryExact": "{from, number} 苏姆",
+    "salaryRange": "{from, number} – {to, number} 苏姆",
+    "salaryFrom": "{from, number} 苏姆起",
+    "salaryTo": "最高 {to, number} 苏姆",
+    "salaryNone": "面试时商议",
+    "salaryOpen": "薪资面议",
+    "salaryNote": "每月，税前",
+    "employment": "工作性质",
+    "employmentTypes": {
+      "full": "全职",
+      "part": "兼职",
+      "temporary": "临时工作",
+      "internship": "实习"
+    },
+    "experience": "工作经验",
+    "experienceLevels": {
+      "none": "无需经验",
+      "one": "1年以上",
+      "three": "3年以上",
+      "five": "5年以上"
+    },
+    "department": "部门",
+    "departments": {
+      "certification": "认证机构",
+      "laboratory": "SQA 检测实验室",
+      "slab": "S-LAB 检测实验室",
+      "administration": "行政部门"
+    },
+    "place": "工作地点",
+    "closes": "应聘截止日期",
+    "closesShort": "截止日期：{date}",
+    "respond": "应聘",
+    "closedTitle": "该职位已停止招聘",
+    "closedText": "本职位不再接受应聘。请查看其他职位，或投递通用简历。",
+    "formTitle": "应聘该职位",
+    "formText": "填写姓名、电话和几句自我介绍即可，也可以附上简历文件。",
+    "generalTitle": "没有合适的职位？",
+    "generalText": "请投递简历。有合适的职位时，我们会查看。",
+    "storageNote": "您的简历保存在公司位于乌兹别克斯坦的服务器上，只有获得授权的 SQA Group 员工可以查看。如需删除数据，请发送邮件至 info@sqa.uz。",
+    "name": "姓名",
+    "phone": "电话",
+    "email": "电子邮箱",
+    "optional": "选填",
+    "message": "简要介绍您自己和工作经验",
+    "resume": "简历",
+    "resumePick": "选择文件，或将文件拖放到此处",
+    "resumeHint": "PDF、DOCX、JPG 或 PNG，不超过 5 MB",
+    "resumeRemove": "移除文件",
+    "submit": "提交",
+    "sending": "正在提交…",
+    "success": "我们已收到您的应聘信息",
+    "successText": "如果您的经验合适，我们会通过您填写的电话或邮箱与您联系。",
+    "errors": {
+      "validation": "请检查姓名和电话，并填写自我介绍或附上简历。",
+      "file-type": "不支持该文件格式，请使用 PDF、DOCX、JPG 或 PNG。",
+      "file-size": "文件超过 5 MB，请选择较小的文件。",
+      "rate-limit": "尝试次数过多，请稍后再试或致电我们。",
+      "closed": "该职位已停止招聘。",
+      "failed": "提交失败，请重试或致电我们。"
+    }
+  },
+  "news": {
+    "title": "新闻与公告",
+    "subtitle": "最新动态",
+    "intro": "公司活动、认可工作、官方公告和行业新闻。",
+    "latestTitle": "最新文章",
+    "emptyState": "暂无文章。",
+    "publishedOn": "发布日期",
+    "minRead": "阅读约{n}分钟",
+    "contents": "目录",
+    "share": "分享",
+    "copyLink": "复制链接",
+    "linkCopied": "链接已复制",
+    "featured": "推荐",
+    "allPosts": "全部文章",
+    "previous": "上一篇",
+    "next": "下一篇",
+    "morePosts": "更多文章",
+    "searchPlaceholder": "搜索文章",
+    "allYears": "全部",
+    "nothingFound": "没有找到文章，请换一个关键词或年份。"
+  },
+  "financing": {
+    "title": "资金来源",
+    "intro": "本机构财务稳定性和独立性的说明。",
+    "p1": "本机构的经费来自认证和检测服务的收入。服务费按经批准的收费标准确定，对所有客户一视同仁。",
+    "p2": "资金安排不影响认证决定的公正性：我们作出决定时不考虑与客户的财务关系。",
+    "p3": "本机构不接受国家预算拨款，也不依附于任何制造商或贸易组织。"
+  },
+  "schemes": {
+    "title": "认证方案",
+    "intro": "乌兹别克斯坦共和国现行的产品认证方案（认证模式）及其区别。",
+    "noticeTitle": "2026年的变化",
+    "noticeText": "根据2026年9月7日第472号决议，2004年7月6日内阁第318号决议自2026年9月9日起失效。产品认证与所有合格评定工作一样，现在依据《产品认证程序规定》（2024年8月14日第502号决议附件2）开展。",
+    "schemesEyebrow": "《规定》第93条",
+    "schemesTitle": "现行方案",
+    "schemesText": "认证方案取决于产品和供货形式：批量生产、单一批次或单件产品。技术法规允许采用几种方案时，由申请人选择。",
+    "inScope": "在我们的认可范围内",
+    "applicantLabel": "申请人",
+    "markLabel": "合格标志",
+    "markYes": "产品须加贴标志",
+    "markNo": "不要求",
+    "applicantMaker": "制造商或其授权代表",
+    "applicantMakerOrSeller": "制造商（授权代表）或销售商（进口商）",
+    "schemes": {
+      "1S": {
+        "title": "批量生产的产品",
+        "text": "适用于批量生产的产品。"
+      },
+      "2S": {
+        "title": "管理体系已获认证的批量产品",
+        "text": "适用于持有管理体系证书的制造商批量生产的产品。"
+      },
+      "3S": {
+        "title": "单一批次",
+        "text": "适用于一个批次的产品。认证可在产品进口到乌兹别克斯坦之前进行，申请人负责抽取样品并将样品送交认证机构。进口产品可用申请人方便的形式加贴标志。"
+      },
+      "3A": {
+        "title": "同一外贸合同项下的供货",
+        "text": "适用于根据同一外贸合同进口的相同货物，车辆除外。证书只签发一次，有效期不超过一个日历年。该方案由2026年9月7日第472号决议增设。"
+      },
+      "4S": {
+        "title": "单件产品",
+        "text": "适用于单件产品，前提是技术法规要求的检测和测量不会损坏该产品。"
+      },
+      "5S": {
+        "title": "无法仅凭检测完全验证的批量产品",
+        "text": "适用于通过成品检测和测量无法完全确认其符合性的批量产品。"
+      },
+      "6S": {
+        "title": "同上，且具有管理体系",
+        "text": "适用于通过成品检测无法完全确认其符合性，且制造商持有管理体系证书的批量产品。"
+      },
+      "7S": {
+        "title": "计划改型的批量产品",
+        "text": "适用于制造商计划推出改型的批量产品。"
+      },
+      "8S": {
+        "title": "计划改型，且具有管理体系",
+        "text": "适用于计划推出改型，且制造商持有管理体系证书的批量产品。"
+      },
+      "9S": {
+        "title": "企业配套设备",
+        "text": "适用于为乌兹别克斯坦企业配套的单件产品。认证以对技术文件的分析为基础。"
+      }
+    },
+    "validityTitle": "证书有效期",
+    "validity": [
+      {
+        "title": "批量生产的产品",
+        "text": "3年。在此期间生产的产品视为已获认证，无需重新认证。"
+      },
+      {
+        "title": "单一批次",
+        "text": "以产品的保质期或保修期为限。"
+      },
+      {
+        "title": "方案3A",
+        "text": "只签发一次，有效期不超过一个日历年。"
+      }
+    ],
+    "markTitle": "合格标志",
+    "markText1": "按1C、2C、3C、3A、5C、6C、7C和8C方案认证的产品须加贴合格标志。",
+    "markText2": "自2026年10月12日起，国家信息系统“技术监管”自动在按上述方案签发的证书上加注合格标志。",
+    "markText3": "制造商和进口商根据与发证机构签订的协议取得标志使用权，使用标志须一次性缴费（《技术监管法》第28条）。",
+    "noteTitle": "不确定适用哪种方案？",
+    "noteText": "我们的专业人员会免费说明适用的方案、办理时间和所需文件。请向我们发送咨询。",
+    "sourcesTitle": "法律依据",
+    "source502": "2024年8月14日内阁第502号决议（lex.uz）",
+    "source318": "2004年7月6日内阁第318号决议，已失效（lex.uz）",
+    "sourceLetter": "乌兹别克斯坦技术监管署2026年10月5日第04-16-4581号函"
+  },
+  "accreditation": {
+    "certTitle": "认证机构认可范围",
+    "certIntro": "认证机构已获得认可，证书编号 O'ZAK.MS.0052。认可范围是证书不可分割的组成部分。",
+    "certText": "认可范围内产品类别的完整清单见正式证书的附件，您可以下载该文件，或在 akkred.uz 核实。",
+    "labTitle": "实验室认可范围",
+    "labIntro": "SQA 检测实验室的认可证书编号为 O'ZAK.SL.0162，S-LAB 检测实验室的认可证书编号为 O'ZAK.SL.0437。各实验室的认可范围规定了可开展的检测类型和方法。",
+    "labText": "两家实验室可采用的检测方法列于各自正式认可证书的附件。您可以在下方查看和下载两份证书，或在 akkred.uz 核实。",
+    "labOneTitle": "SQA 检测实验室",
+    "labOneText": "采用认可范围内的方法检测产品样品，并根据结果出具正式检测报告。",
+    "labTwoTitle": "S-LAB 检测实验室",
+    "labTwoText": "我们的第二家获得认可的检测实验室，依据 O'z DSt ISO/IEC 17025:2019 开展工作。",
+    "downloadCert": "查看证书",
+    "verifyTitle": "官方核实",
+    "verifyText": "认可状态可在乌兹别克斯坦认可中心官方网站核实：",
+    "validUntil": "有效期至{date}"
+  },
+  "appeals": {
+    "title": "申诉与投诉",
+    "intro": "如何对认证机构的决定提出申诉，或提交投诉和建议。",
+    "processTitle": "处理程序",
+    "p1": "投诉或申诉以书面形式受理并登记，我们通过电子邮件通知申请人已收到。",
+    "p2": "负责人员按照公正和保密的原则审理。必要时可能要求补充文件，最终答复以书面形式发出。",
+    "downloadTitle": "投诉和申诉处理规则",
+    "downloadText": "书面投诉或申诉不限格式，请说明理由并签字后发送给我们。",
+    "downloadCta": "下载处理规则（DOCX，俄语）",
+    "downloadNote": "文件为 Word 格式，以俄语编写。",
+    "formTitle": "提交投诉或申诉",
+    "formIntro": "请在下方填写书面材料所需的信息。提交后，系统会生成正式的 DOCX 文件并发送至公司邮箱。",
+    "formLead": "您可以在线提交，也可以参阅处理规则，自行准备书面材料。",
+    "submissionType": "提交类型 *",
+    "submissionComplaint": "投诉",
+    "submissionAppeal": "申诉",
+    "applicantName": "申请人姓名 *",
+    "organization": "单位名称",
+    "applicantRole": "申请人身份",
+    "phone": "电话 *",
+    "email": "电子邮箱 *",
+    "postalAddress": "邮寄地址",
+    "relatedActivity": "涉及哪项工作？*",
+    "activityCertification": "认证工作",
+    "activityTesting": "检测实验室工作",
+    "activitySurveillance": "获证后监督",
+    "activityDecision": "认证机构的决定",
+    "activityOther": "其他",
+    "referenceNumber": "决定、申请、证书或文件编号",
+    "decisionDate": "决定日期",
+    "eventDate": "事件或情况发生日期",
+    "complaintSubject": "主题 *",
+    "details": "详细内容 *",
+    "grounds": "投诉原因或申诉理由",
+    "requestedOutcome": "期望的结果或请求采取的措施",
+    "attachmentsDescription": "附件或证明文件清单",
+    "signatureName": "签字人姓名 *",
+    "formSubmit": "提交",
+    "formSending": "正在提交…",
+    "formSuccess": "您的材料已收到，正式 DOCX 文件已发送至公司邮箱。",
+    "formError": "提交失败。请检查必填项，或致电我们。",
+    "templateTitle": "书面材料模板",
+    "templateText": "请按以下格式提交，以便更快审理：",
+    "templateBody": "致：Standart and Quality Assessment Group LLC\n提交人：[姓名／单位]\n联系方式：[电话、电子邮箱]\n主题：[投诉／申诉／建议]\n\n内容：\n[请详细说明情况，包括日期和相关文件编号]\n\n附件：[如有]\n日期和签字",
+    "copyTemplate": "复制模板",
+    "copied": "已复制",
+    "sendTitle": "发送地址",
+    "sendText": "材料统一通过以下邮箱接收，由负责人员审理："
+  },
+  "contacts": {
+    "title": "联系我们",
+    "intro": "如有疑问，请与我们联系，我们的专业人员会为您提供帮助。工作语言为乌兹别克语和俄语。",
+    "addressTitle": "地址",
+    "openInMaps": "在地图中打开",
+    "address": "100043 塔什干市奇兰扎尔区 Zarkand 1-berk ko'chasi 11号",
+    "phoneTitle": "电话",
+    "emailTitle": "电子邮箱",
+    "hoursTitle": "工作时间",
+    "hours": "周一至周五 9:00–18:00（塔什干时间，比北京时间晚3小时）",
+    "socialTitle": "社交媒体",
+    "directorEmailLabel": "联系管理层",
+    "officePhotoAlt": "SQA 实验室的检测工作"
+  },
+  "footer": {
+    "tagline": "产品认证机构和获得认可的检测实验室。",
+    "navTitle": "页面",
+    "contactsTitle": "联系方式",
+    "officeTitle": "我们的办公室",
+    "rights": "版权所有。",
+    "cta": "需要证书？请致电或在线咨询。",
+    "docsTitle": "文件",
+    "mapLink": "在地图中打开",
+    "stir": "税号（STIR）"
+  },
+  "admin": {
+    "loginTitle": "管理员登录"
+  },
+  "apply": {
+    "title": "提交申请",
+    "intro": "提交认证或检测申请。工作语言为乌兹别克语和俄语，请务必填写产品名称和HS编码。",
+    "name": "姓名 *",
+    "phone": "电话 *",
+    "email": "电子邮箱",
+    "company": "单位",
+    "serviceType": "服务类型 *",
+    "opt1": "产品认证",
+    "opt2": "实验室检测",
+    "opt3": "获证后监督",
+    "opt4": "其他／咨询",
+    "message": "产品和需求说明 *",
+    "submit": "提交申请",
+    "sending": "正在提交…",
+    "success": "您的申请已收到，我们的专业人员会尽快与您联系。",
+    "error": "提交失败，请重试或致电我们。",
+    "stateNote": "强制性认证的正式申请也可通过“单一窗口”（singlewindow.uz）或 TRIS 系统提交。",
+    "stateCta": "通过“单一窗口”申请",
+    "docsTitle": "申请所需文件",
+    "doc1": "商业发票或账单",
+    "doc2": "运单或其他运输单据",
+    "doc3": "HS编码（TN VED）和产品说明",
+    "doc4": "产品的规范性文件（GOST、技术条件或其他标准）",
+    "doc5": "原产地证书（如有）",
+    "formTitle": "在线申请"
+  },
+  "products": {
+    "title": "我们的认可范围",
+    "intro": "SQA 认证机构在认可范围内认证的产品。请按HS编码（TN VED）或产品名称查询。中国海关编码与 TN VED 编码一般只有前6位相同，建议输入前4至6位。",
+    "sourceNote": "编码和标准以 O'ZAK.MS.0052 认可范围（2026年10月15日第13版）为准。中文产品名称为参考译文，正式名称见每项的“原文名称”。",
+    "searchLabel": "按HS编码（TN VED）或名称查询",
+    "searchPlaceholder": "HS编码（如 3917）或产品名称",
+    "countAll": "认可范围共有{count}项",
+    "countFound": "找到{count}项，共{total}项",
+    "codeFound": "编码以 {code} 开头的产品：{count}项",
+    "codeNear": "没有完全匹配的编码。前{digits}位（{prefix}）相同的产品：{count}项",
+    "codeNone": "编码 {code} 不在认可范围内",
+    "emptyTitle": "没有找到产品",
+    "emptyText": "请减少编码位数，或换一个词。如果列表中没有您的产品，请联系我们，我们会告诉您可以在哪里认证。",
+    "contactUs": "联系我们",
+    "codesLabel": "HS编码（TN VED）",
+    "normsLabel": "标准",
+    "originalLabel": "原文名称",
+    "moreCodes": "另有{count}个",
+    "scheme318": "第318号决议",
+    "scheme318Full": "认证方案依据2004年7月6日内阁第318号决议附件2（方案3、7）",
+    "scheme502": "第502号决议",
+    "scheme502Full": "认证方案依据2024年8月14日内阁第502号决议附件2（方案1C、2C、3C、4C、9C）",
+    "ctaTitle": "找到您的产品了吗？",
+    "ctaText": "请在线申请认证，我们会就认证方案和办理时间与您联系。",
+    "homeTitle": "我们能认证您的产品吗？",
+    "homeText": "输入HS编码（TN VED）或产品名称，即可查询认可范围。",
+    "homeButton": "查询"
+  },
+  "beyond": {
+    "eyebrow": "认可范围以外的服务",
+    "title": "不止于产品证书",
+    "items": [
+      {
+        "key": "management",
+        "title": "管理体系",
+        "text": "您可以通过 SQA Group 办理管理体系认证：ISO 9001（质量）、ISO 14001（环境）、ISO 45001（职业健康安全）、ISO 22000（食品安全）。我们受理申请并选择合作认证机构，由合作机构进行审核并签发证书。",
+        "link": "立即咨询"
+      },
+      {
+        "key": "export",
+        "title": "出口欧洲",
+        "text": "为乌兹别克斯坦和中亚各国的出口商办理进入欧洲市场所需的证书和许可文件。我们与欧洲合作伙伴协作：您在塔什干与我们联系，欧洲方面的工作由我们处理。",
+        "link": "立即咨询"
+      },
+      {
+        "key": "mark",
+        "title": "合格标志",
+        "text": "按1C、2C、3C、3A和5C–8C方案认证的产品须加贴合格标志（muvofiqlik belgisi）。自2026年10月12日起，国家“技术监管”系统自动在证书上加注该标志。",
+        "link": "了解认证方案"
+      }
+    ]
+  },
+  "structurePage": {
+    "metaTitle": "组织架构",
+    "eyebrow": "SQA Group · 塔什干",
+    "title": "组织架构",
+    "lead": "Standart and Quality Assessment Group LLC 设有一个产品认证机构和两家获得认可的检测实验室。选择一个部门，查看其架构和人员。",
+    "back": "完整架构",
+    "root": "架构",
+    "open": "查看架构",
+    "solid": "隶属关系",
+    "dashed": "协作关系",
+    "acc": "认可",
+    "std": "标准",
+    "valid": "有效期至",
+    "staffL": "人员",
+    "related": "协作部门",
+    "support": "支持部门",
+    "more": "了解该部门",
+    "statStaff": "名员工",
+    "statCertificates": "份 O'ZAK 认可证书",
+    "statLabs": "家检测实验室",
+    "statFounded": "年成立",
+    "nodes": {
+      "director": {
+        "title": "总经理",
+        "sub": "Standart and Quality Assessment Group LLC"
+      },
+      "organ": {
+        "title": "产品认证机构",
+        "short": "认证机构",
+        "desc": "独立的第三方，按强制性和自愿性方案认证国内制造商和进口商的产品。"
+      },
+      "lab-sqa": {
+        "title": "SQA 检测实验室",
+        "short": "SQA 实验室",
+        "desc": "对认可范围内的产品进行检测和测量，并出具正式检测报告。"
+      },
+      "s-lab": {
+        "title": "S-LAB 检测实验室",
+        "short": "S-LAB 实验室",
+        "desc": "公司第二家获得认可的实验室，对其他产品类别进行检测和测量。"
+      },
+      "quality": {
+        "title": "质量管理体系",
+        "short": "质量管理",
+        "sub": "质量经理",
+        "rel": "与认证机构和 SQA 实验室协作",
+        "desc": "负责公司的管理体系，与认证机构和 SQA 实验室协作。"
+      },
+      "accounting": {
+        "title": "财务部"
+      },
+      "hr": {
+        "title": "人力资源部"
+      },
+      "organ-head": {
+        "title": "认证机构负责人"
+      },
+      "lab-head": {
+        "title": "实验室负责人"
+      },
+      "slab-head": {
+        "title": "实验室负责人"
+      },
+      "qm-lead": {
+        "title": "质量管理体系高级专员"
+      },
+      "regulators": {
+        "title": "技术监管署、认可中心、标准研究院"
+      },
+      "partners": {
+        "title": "获得认可的认证机构和检测实验室"
+      },
+      "organ-staff": {
+        "title": "认证机构专业人员"
+      },
+      "of-intake": {
+        "title": "受理和审核申请、抽取样品、制定检测方案"
+      },
+      "of-decision": {
+        "title": "作出颁发或拒绝颁发证书的决定"
+      },
+      "of-issue": {
+        "title": "签发和核对证书"
+      },
+      "of-normative": {
+        "title": "规范性文件负责人"
+      },
+      "of-other": {
+        "title": "其他职能负责人"
+      },
+      "lab-staff": {
+        "title": "实验室专业人员"
+      },
+      "slab-staff": {
+        "title": "实验室专业人员"
+      },
+      "lf-testing": {
+        "title": "检测"
+      },
+      "lf-reports": {
+        "title": "出具和核对检测报告"
+      },
+      "lf-equipment": {
+        "title": "设备负责人"
+      },
+      "lf-normative": {
+        "title": "规范性文件负责人"
+      },
+      "lf-uncertainty": {
+        "title": "测量不确定度、判定、验证和进货检验"
+      },
+      "lf-other": {
+        "title": "其他职能负责人"
+      }
+    },
+    "positions": {
+      "lead": "高级专员",
+      "intern": "实习生",
+      "technical": "技术员"
+    }
+  },
+  "consent": {
+    "label": "我同意 Standart and Quality Assessment Group LLC 按照<policy>个人数据政策</policy>处理我的个人数据，用于审理本次请求并与我联系。数据不会公开，也不会转交第三方用于其自身目的。",
+    "candidate": "我同意 Standart and Quality Assessment Group LLC 按照<policy>个人数据政策</policy>处理我的个人数据，用于审核我的应聘并与我联系。数据不会公开，也不会转交第三方用于其自身目的。",
+    "error": "请确认您同意处理个人数据。"
+  },
+  "privacy": {
+    "title": "个人数据政策",
+    "intro": "本政策说明我们如何依据乌兹别克斯坦共和国第ZRU-547号《个人数据法》处理通过 sqa.uz 收到的个人数据。中文译本仅供参考，如有歧义，以乌兹别克语版本为准。",
+    "edition": "2026年12月23日版",
+    "sections": [
+      {
+        "title": "1. 数据所有者和处理者",
+        "text": "Standart and Quality Assessment Group LLC（STIR 302714454），塔什干市奇兰扎尔区 Zarkand 1-berk ko'chasi 11号。联系方式：info@sqa.uz，+998 95 195 80 40。"
+      },
+      {
+        "title": "2. 我们处理的数据",
+        "items": [
+          "申请表单：姓名、电话、电子邮箱、单位和申请内容。",
+          "投诉和申诉表单：除上述内容外，还包括邮寄地址、申请人身份、签字人姓名和材料内容。",
+          "应聘信息：姓名、电话、电子邮箱、您的自我介绍和简历文件。",
+          "网站统计：访问的页面、来源、国家、设备类型和每天更换的加密标识符。我们不以明文保存IP地址和浏览器数据，也不使用跟踪型 Cookie。"
+        ]
+      },
+      {
+        "title": "3. 处理目的",
+        "items": [
+          "审理您的请求或材料并答复您；",
+          "审核您的应聘并与您联系；",
+          "订立和履行合同（公开要约）；",
+          "按要求保存认证机构应当保存的来件记录；",
+          "分析网站运行情况。"
+        ]
+      },
+      {
+        "title": "4. 法律依据",
+        "text": "数据主体在发送表单时勾选表示的同意，以及订立和履行其作为当事人的合同的需要。"
+      },
+      {
+        "title": "5. 数据的存储地点和期限",
+        "text": "数据存储在位于乌兹别克斯坦共和国境内的服务器上。简历文件和您的自我介绍不通过电子邮件发送。新请求的通知经由电子邮件服务到达公司邮箱。数据按上述目的和法律要求的期限保存，之后删除。"
+      },
+      {
+        "title": "6. 第三方",
+        "text": "数据不会公开，也不会转交第三方用于其自身目的。仅在法律要求时提供给国家机关。"
+      },
+      {
+        "title": "7. 您的权利",
+        "items": [
+          "了解您的数据处理情况；",
+          "要求更正或删除数据；",
+          "发送邮件至 info@sqa.uz 撤回同意；",
+          "如认为自己的权利受到侵犯，可向主管国家机关投诉。"
+        ]
+      },
+      {
+        "title": "8. 安全",
+        "text": "网站只通过加密的 HTTPS 运行，只有获得授权的人员可以访问数据，备份单独保存。"
+      }
+    ]
+  },
+  "rules": {
+    "title": "申请人和证书持有人须知",
+    "intro": "本须知适用于申请人和 SQA 认证机构（O'ZAK.MS.0052）所签发证书的持有人，内容包括权利和义务、合格标志的使用以及对证书的引用。",
+    "edition": "2026年12月16日版",
+    "rightsTitle": "申请人的权利",
+    "rights": [
+      "在申请前了解认证方案、程序和费用；",
+      "所提供的信息得到保密；",
+      "了解工作进展和所作的决定；",
+      "对认证机构的决定提出申诉，以及提出投诉；",
+      "在认证范围内使用有效证书和合格标志。"
+    ],
+    "dutiesTitle": "申请人和证书持有人的义务",
+    "duties": [
+      "履行认证要求，包括认证机构通知的变更；",
+      "为评价提供条件：必要时提供文件、产品和样品，并允许进入相关场所；",
+      "只就证书涵盖的产品声明已获认证；",
+      "不以损害认证机构声誉或误导他人的方式使用证书；",
+      "证书被暂停、撤销或到期后，停止使用一切引用该证书的广告和材料；",
+      "只能完整复制证书；",
+      "记录与产品有关的投诉，并在认证机构要求时提供；",
+      "及时告知影响产品符合性的变更（设计、生产、所有者、地址）。"
+    ],
+    "markTitle": "合格标志",
+    "mark": [
+      "根据第ZRU-819号《技术监管法》，合格标志用于标识已通过合格确认的产品。",
+      "国内制造商和进口商根据与发证的认证机构签订的协议取得标志使用权。",
+      "标志只能加贴在有效证书所列的产品上，并且证书中须注明加贴标志。",
+      "使用标志时不得使人误以为其他产品、管理体系或公司本身已获认证。",
+      "自证书被暂停或撤销之日起，停止使用标志。"
+    ],
+    "refsTitle": "引用 SQA 和认可证书",
+    "refs": [
+      "SQA 认证机构的名称和认可编号 O'ZAK.MS.0052 只能用于说明证书由本机构签发。",
+      "不得将 SQA Group 的标志用于产品、包装或标签。",
+      "认可中心的标志仅供获得认可的机构自身使用。"
+    ],
+    "noteText": "完整条款以公开要约、认证方案和合同为准。中文译本仅供参考，如有歧义，以乌兹别克语版本为准。咨询：info@sqa.uz。"
+  },
+  "verify": {
+    "title": "证书查询",
+    "intro": "您可以通过官方渠道核实在乌兹别克斯坦登记的合格证书是否有效，也可以向我们查询。",
+    "registryTitle": "国家登记册",
+    "registryText": "乌兹别克斯坦技术监管署公布合格证书国家登记册，以及已暂停和已撤销证书的名单。",
+    "registryLink": "打开技术监管署页面",
+    "askTitle": "通过 SQA Group 查询",
+    "askText": "请把在乌兹别克斯坦登记的合格证书编号发送给我们，我们会在国家登记册中核实其状态并答复您。对于本机构签发的证书，我们可以立即确认状态。",
+    "askEmail": "用邮件发送编号",
+    "askSubject": "Certificate check / 证书查询",
+    "askPhone": "或致电",
+    "need": "请注明：证书编号、签发日期和产品名称。"
+  },
+  "requisites": {
+    "title": "公司信息",
+    "address": "注册地址",
+    "stir": "税号（STIR）",
+    "vat": "增值税纳税人代码",
+    "oked": "经济活动代码（OKED）",
+    "account": "银行账号",
+    "bank": "银行",
+    "mfo": "银行代码（MFO）",
+    "director": "总经理",
+    "phones": "电话",
+    "addressValue": "100043 塔什干市奇兰扎尔区 Zarkand 1-berk ko'chasi 11号"
+  }
+}

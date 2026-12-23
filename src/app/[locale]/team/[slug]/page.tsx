@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/seo";
+import { translationFor } from "@/i18n/locale";
 import Image from "next/image";
 import { guardPage } from "@/lib/pageSettings";
 import { notFound } from "next/navigation";
@@ -15,10 +16,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale, slug } = await params;
   const member = await prisma.staff.findUnique({
     where: { slug },
-    include: { translations: { where: { locale } } },
+    include: { translations: translationFor(locale) },
   });
   const tr = member?.translations[0];
-  return pageMetadata(locale, `/team/${slug}`, {
+  return pageMetadata(tr?.locale ?? locale, `/team/${slug}`, {
     title: tr?.name ?? "Team",
     description: tr ? [tr.name, tr.position].filter(Boolean).join(" — ") : undefined,
     image: member?.photoUrl ?? null,
@@ -34,7 +35,7 @@ export default async function StaffDetailPage({ params }: { params: Promise<{ lo
 
   const member = await prisma.staff.findUnique({
     where: { slug },
-    include: { translations: { where: { locale } } },
+    include: { translations: translationFor(locale) },
   });
   if (!member || !member.published || !member.translations[0]) notFound();
   const tr = member.translations[0];
@@ -46,7 +47,7 @@ export default async function StaffDetailPage({ params }: { params: Promise<{ lo
     where: { published: true, department: member.department, NOT: { id: member.id } },
     orderBy: { order: "asc" },
     take: 4,
-    include: { translations: { where: { locale } } },
+    include: { translations: translationFor(locale) },
   });
 
   return (

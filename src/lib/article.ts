@@ -258,16 +258,27 @@ export function articleHeadings(blocks: Block[]): { id: string; text: string; le
   return blocks.flatMap((b) => (b.type === "heading" ? [{ id: b.id, text: b.text, level: b.level }] : []));
 }
 
-/** Words in the visible text, for "N min read". */
-export function articleWordCount(body: string): number {
+const HAN = /\p{Script=Han}/gu;
+
+/** Counts the visible text. Chinese is written without spaces, so its characters are counted one by one. */
+function measure(body: string): { words: number; characters: number } {
   const text = body
     .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
-    .replace(/https?:\/\/\S+/g, " ")
-    .replace(/[#>*_=|:\-[\]]/g, " ");
-  return text.split(/\s+/).filter(Boolean).length;
+    .replace(/https?:\/\/\S+/g, " ");
+  return {
+    words: text.replace(HAN, " ").split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length,
+    characters: text.match(HAN)?.length ?? 0,
+  };
 }
 
+export function articleWordCount(body: string): number {
+  const { words, characters } = measure(body);
+  return words + characters;
+}
+
+/** For "N min read". */
 export function readingMinutes(body: string): number {
-  return Math.max(1, Math.round(articleWordCount(body) / 180));
+  const { words, characters } = measure(body);
+  return Math.max(1, Math.round(words / 180 + characters / 400));
 }

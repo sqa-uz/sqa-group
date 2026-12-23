@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/seo";
+import { translationFor } from "@/i18n/locale";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getDisabledPageKeys, guardPage } from "@/lib/pageSettings";
@@ -24,7 +25,7 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
   const staff = await prisma.staff.findMany({
     where: { published: true },
     orderBy: { order: "asc" },
-    include: { translations: { where: { locale } } },
+    include: { translations: translationFor(locale) },
   });
 
   const disabledPages = await getDisabledPageKeys();

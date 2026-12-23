@@ -27,7 +27,7 @@ model Staff {
 model StaffTranslation {
   id        String  @id @default(cuid())
   staffId   String
-  locale    String // uz | ru | en
+  locale    String // uz | ru | en | zh
   name      String
   position  String
   intro     String?
@@ -134,7 +134,7 @@ model Vacancy {
 model VacancyTranslation {
   id           String  @id @default(cuid())
   vacancyId    String
-  locale       String // uz | ru | en
+  locale       String // uz | ru | en | zh
   title        String
   summary      String?
   duties       String // one item per line, like the two fields below
