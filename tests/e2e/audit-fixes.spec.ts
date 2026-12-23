@@ -31,14 +31,14 @@ test.describe("site audit fixes", () => {
     await expect(page.locator("footer")).toContainText("302714454");
   });
 
-  test("the grouped menu opens and the mobile header has a call button", async ({ page }) => {
+  test("the grouped menu opens and phones have a call button in the bottom bar", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/ru");
     await page.getByRole("button", { name: "Клиентам" }).click();
     await expect(page.getByRole("link", { name: "Проверка сертификата" }).first()).toBeVisible();
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/ru");
-    await expect(page.locator('header a[href="tel:+998951958040"]')).toBeVisible();
+    await expect(page.locator('.action-bar a[href="tel:+998951958040"]')).toBeVisible();
   });
 
   test("accreditation numbers match the O'ZAK certificates", async ({ page }) => {

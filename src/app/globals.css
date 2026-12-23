@@ -11,8 +11,10 @@
   --color-band-deep: #e8ecf8;
   --color-line: #dfe3f0;
   --color-paper: #ffffff;
+  --color-night: #10153a; /* hero and ribbon: neutral navy, so blue is left for actions */
 
   --font-sans: var(--font-golos), system-ui, sans-serif;
+  --font-weight-black: 700; /* Golos at 900 closes the letters up in tight Cyrillic headings */
 
   --radius-card: 2px; /* near-square corners throughout */
 
@@ -69,42 +71,15 @@ body {
   opacity: 1;
 }
 .hero-shade {
-  /* dissolves the footage into the accreditation ribbon below */
-  --hero-fade: linear-gradient(
-    to top,
-    var(--color-primary-deep) 0%,
-    rgb(22 2 127 / 0.82) 12%,
-    rgb(22 2 127 / 0.45) 30%,
-    rgb(22 2 127 / 0) 55%
-  );
+  /* neutral navy shade; dissolves the footage into the ribbon below */
   position: absolute;
   inset: 0;
-  background: var(--hero-fade), linear-gradient(180deg, rgb(16 2 95 / 0.78), rgb(22 2 127 / 0.6));
-}
-@media (min-width: 1024px) {
-  /* text sits left; the shade eases off so the footage shows on the right */
-  .hero-shade {
-    background:
-      var(--hero-fade),
-      linear-gradient(
-        90deg,
-        rgb(16 2 95 / 0.8) 0%,
-        rgb(17 2 100 / 0.72) 20%,
-        rgb(19 2 110 / 0.56) 40%,
-        rgb(21 2 120 / 0.36) 60%,
-        rgb(22 2 127 / 0.2) 80%,
-        rgb(22 2 127 / 0.12) 100%
-      );
-  }
-}
-.hero-copy {
-  text-shadow: 0 1px 2px rgb(16 2 95 / 0.45), 0 0 28px rgb(16 2 95 / 0.5);
-}
-.hero-copy a {
-  text-shadow: none;
+  background:
+    linear-gradient(to top, var(--color-night) 0%, rgb(16 21 58 / 0) 45%),
+    linear-gradient(90deg, rgb(16 21 58 / 0.86) 0%, rgb(16 21 58 / 0.66) 50%, rgb(16 21 58 / 0.45) 100%);
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-video { display: none; }
+  .hero-video, .hero-pause { display: none; }
 }
 
 /* quiet guilloche for full-width primary sections */
@@ -126,11 +101,95 @@ body {
   color: var(--color-primary);
 }
 
-/* ---------- guilloche accreditation ribbon ---------- */
-.guilloche {
-  background-color: var(--color-primary-deep);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24' viewBox='0 0 120 24'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.13' stroke-width='1'%3E%3Cpath d='M0 12c10-10 20-10 30 0s20 10 30 0 20-10 30 0 20 10 30 0'/%3E%3Cpath d='M0 12c10 10 20 10 30 0s20-10 30 0 20 10 30 0 20-10 30 0'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 120px 24px;
+/* ---------- interactive home: scope check, seals, hologram, small feedback ---------- */
+.hero-check { box-shadow: 0 24px 60px rgb(5 8 30 / 0.45); }
+
+/* stamp: an empty dashed slot until the product is found, then the ink lands on it */
+.seal { width: 76px; flex-shrink: 0; margin: -6px -4px 0 0; color: var(--color-primary); }
+.seal svg { display: block; overflow: visible; }
+.seal-slot { opacity: 0.45; transition: opacity var(--duration-fast) var(--ease-smooth-out); }
+.seal-ink { opacity: 0; transform-origin: 50px 50px; transform: rotate(-9deg); transition: opacity var(--duration-quick) ease-out; }
+.seal[data-on="true"] .seal-slot { opacity: 0; }
+.seal[data-on="true"] .seal-ink { opacity: 1; animation: seal-land 420ms cubic-bezier(0.3, 0, 0.2, 1); }
+.seal-check { stroke-dasharray: 1; }
+.seal[data-on="true"] .seal-check { animation: draw-line 380ms var(--ease-smooth-out) 260ms backwards; }
+@keyframes seal-land {
+  0% { opacity: 0; transform: rotate(-24deg) scale(1.9); }
+  55% { opacity: 1; transform: rotate(-9deg) scale(0.92); }
+  100% { opacity: 1; transform: rotate(-9deg) scale(1); }
+}
+@keyframes draw-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+.check-row { animation: check-rise var(--duration-medium) var(--ease-smooth-out) calc(var(--i) * 50ms) backwards; }
+@keyframes check-rise { from { opacity: 0; transform: translateY(var(--distance-base)); } }
+
+/* ribbon seals: the check is drawn on load, the dashed ring turns slowly */
+.ribbon-seal-check { stroke-dasharray: 1; animation: draw-line 600ms var(--ease-smooth-out) calc(500ms + var(--i) * 160ms) backwards; }
+.ribbon-seal-ring { transform-origin: 17px 17px; animation: ring-turn 40s linear infinite; }
+@keyframes ring-turn { to { transform: rotate(360deg); } }
+
+/* line icons draw themselves when they scroll in and again on hover */
+.draw-icon path { stroke-dasharray: 1; }
+.reveal.is-visible .draw-icon path { animation: draw-line 900ms var(--ease-in-out) 150ms backwards; }
+.group:hover .draw-icon path { animation: draw-line-again 700ms var(--ease-in-out); }
+@keyframes draw-line-again { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* a certification step pops as the rail reaches it */
+.step-dot[data-on="true"] { animation: step-pop var(--duration-slow) var(--ease-bounce); }
+@keyframes step-pop { 0% { transform: scale(0.8); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+
+/* pressable controls sink a little under the finger */
+.btn-press { transition: transform var(--duration-quick) var(--ease-smooth-out), background-color var(--duration-quick), color var(--duration-quick), border-color var(--duration-quick); }
+.btn-press:active { transform: scale(0.97); }
+
+/* menu underline grows from the left */
+.nav-link { background: linear-gradient(var(--color-primary), var(--color-primary)) 0 100% / 0 2px no-repeat; transition: background-size var(--duration-fast) var(--ease-smooth-out), color var(--duration-quick); }
+.nav-link:hover, .nav-link[aria-expanded="true"] { background-size: 100% 2px; }
+
+/* transitions-dev card hover tilt; the glare is a hologram sheen so it shows on white paper */
+.t-tilt-card {
+  position: relative;
+  transform: perspective(900px) rotateX(var(--tilt-rx, 0deg)) rotateY(var(--tilt-ry, 0deg));
+  transition: transform 1000ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.t-tilt-card.is-tilting { transition-duration: 400ms; }
+.t-tilt-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: multiply;
+  background: linear-gradient(115deg, transparent 20%, #a9f0e0 35%, #b9c4ff 45%, #f3b8ea 55%, #ffe9a8 65%, transparent 80%) var(--tilt-gx, 50%) var(--tilt-gy, 50%) / 260% 260%;
+  transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.t-tilt.is-hover .t-tilt-glare { opacity: 0.65; }
+
+/* phones: card rows are swiped sideways instead of stacking into a long column */
+@media (max-width: 767px) {
+  .snap-row {
+    display: flex;
+    gap: 0.75rem;
+    margin-inline: -1rem;
+    padding: 0 1rem 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+    scrollbar-width: none;
+  }
+  .snap-row::-webkit-scrollbar { display: none; }
+  .snap-row > * { flex: 0 0 78%; scroll-snap-align: start; }
+  .snap-row > * > * { height: 100%; }
+}
+
+.action-bar { padding-bottom: calc(0.5rem + env(safe-area-inset-bottom)); animation: bar-in var(--duration-slow) var(--ease-smooth-out) 400ms backwards; }
+@keyframes bar-in { from { transform: translateY(100%); } }
+@media (max-width: 1023px) { body { padding-bottom: calc(4rem + 1px + env(safe-area-inset-bottom)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .seal[data-on="true"] .seal-ink, .seal[data-on="true"] .seal-check, .check-row, .ribbon-seal-check, .ribbon-seal-ring,
+  .reveal.is-visible .draw-icon path, .group:hover .draw-icon path, .step-dot[data-on="true"], .action-bar { animation: none; }
+  .t-tilt-card { transform: none !important; transition: none !important; }
+  .btn-press:active { transform: none; }
 }
 
 /* ---------- partner marquee (one row of frameless logos) ---------- */

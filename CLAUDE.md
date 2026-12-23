@@ -14,7 +14,7 @@ Next.js 16 App Router + TS, Tailwind v4 (tokens in `src/app/globals.css` `@theme
 - Legal data: company requisites live in `src/lib/company.ts` (source: offer v1.1, section 9); accreditation numbers too
 
 ## Rules
-- Brand: primary `#2003bd` (from the actual logo), ink `#10153a`, band `#f2f4fb`, radius 8px. No new colors without reason.
+- Brand: primary `#2003bd` (from the actual logo), ink `#10153a`, band `#f2f4fb`, radius 2px (`--radius-card`), blue is for actions — hero and ribbon use neutral navy `--color-night`. No new colors without reason.
 - Uzbek is Latin script (modern standard), not Cyrillic.
 - Any new public content type MUST follow the translation pattern: parent row + `XxxTranslation` with `@@unique([parentId, locale])` + publish validation via `missingTranslations`.
 - Accreditation facts are real legal data — never invent numbers/dates. Source: O'ZAK.MS.0052 (ISO/IEC 17065:2015, until 11.01.2027), O'ZAK.SL.0162 (ISO/IEC 17025:2019, until 10.01.2027).

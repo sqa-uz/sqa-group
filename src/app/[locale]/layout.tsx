@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import Header from "@/components/public/Header";
 import Footer from "@/components/public/Footer";
+import MobileActionBar from "@/components/public/MobileActionBar";
 import PageViewTracker from "@/components/public/PageViewTracker";
 import { getDisabledPageKeys } from "@/lib/pageSettings";
 import { PAGES } from "@/lib/pages";
@@ -62,16 +63,18 @@ export default async function LocaleLayout({
   const hiddenHrefs = PAGES.filter((p) => disabled.has(p.key)).map((p) => p.href);
 
   return (
-    // The theme script sets data-theme on <html> before hydration.
-    <html lang={locale} data-theme="light" suppressHydrationWarning>
+    // The theme script sets data-theme on <html> before hydration. The font variable must sit here too:
+    // Tailwind resolves --font-sans on :root, so on <body> it fell back to the system font.
+    <html lang={locale} data-theme="light" className={golos.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className={`${golos.variable} font-sans`}>
+      <body className="font-sans">
         <NextIntlClientProvider messages={clientMessages}>
           <Header hiddenHrefs={hiddenHrefs} weather={weather} />
           <main>{children}</main>
           <Footer hiddenHrefs={hiddenHrefs} />
+          <MobileActionBar hiddenHrefs={hiddenHrefs} />
           <PageViewTracker />
         </NextIntlClientProvider>
       </body>
