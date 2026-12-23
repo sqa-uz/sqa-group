@@ -18,7 +18,7 @@ export const COMPANY = {
     ru: "Юлдашев Диёр Хабибуллаевич",
     en: "Diyor Yuldashev",
   },
-  phones: ["+998 95 195 80 40", "+998 90 138 87 77"],
+  phones: ["+998 95 195 80 40"],
   email: "info@sqa.uz",
 } as const;
 
