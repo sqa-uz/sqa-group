@@ -12,7 +12,9 @@
     "themeDark": "Switch to dark theme",
     "themeLight": "Switch to light theme",
     "tashkent": "Tashkent",
-    "weatherLabel": "Time and weather in Tashkent"
+    "weatherLabel": "Time and weather in Tashkent",
+    "videoPause": "Pause video",
+    "videoPlay": "Resume video"
   },
   "nav": {
     "home": "Home",
@@ -49,7 +51,7 @@
   },
   "home": {
     "heroEyebrow": "Accredited by the Uzbek Accreditation Centre (O'ZAK)",
-    "heroTitle": "Your trusted partner in product certification and testing",
+    "heroTitle": "Certification you can trust",
     "heroText": "SQA Group is a product certification body with accredited testing laboratories. We provide impartial conformity assessment against national and international standards.",
     "ribbonCertBody": "Certification body",
     "ribbonLab": "Testing laboratory",
@@ -112,7 +114,9 @@
     ],
     "docsEyebrow": "Documents",
     "docsTitle": "Documents and reference",
-    "docsText": "Accreditation scopes, certification schemes and the body's independence in one place."
+    "docsText": "Accreditation scopes, certification schemes and the body's independence in one place.",
+    "ribbonLabSlab": "S-LAB testing laboratory",
+    "searchShowAll": "Show all"
   },
   "about": {
     "title": "About us",
@@ -560,7 +564,7 @@
       {
         "key": "management",
         "title": "Management systems",
-        "text": "We help you prepare for and pass management system certification — ISO 9001 (quality), ISO 14001 (environment), ISO 45001 (occupational safety), ISO 22000 (food safety): documentation, internal audit and support until the certificate is issued by an accredited body.",
+        "text": "Through SQA Group you can get your management system certified: ISO 9001 (quality), ISO 14001 (environment), ISO 45001 (occupational safety), ISO 22000 (food safety). We take the application and select a partner certification body. The partner body carries out the audit and issues the certificate.",
         "link": "Send a request"
       },
       {

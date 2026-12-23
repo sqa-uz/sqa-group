@@ -5,6 +5,8 @@ import { prisma } from "@/lib/prisma";
 import { getDisabledPageKeys } from "@/lib/pageSettings";
 import AccreditationRibbon from "@/components/public/AccreditationRibbon";
 import HeroVideo from "@/components/public/HeroVideo";
+import HeroCheck from "@/components/public/HeroCheck";
+import Tilt from "@/components/public/Tilt";
 import PartnerMarquee from "@/components/public/PartnerMarquee";
 import SectionHeading from "@/components/public/SectionHeading";
 import StaffCard from "@/components/public/StaffCard";
@@ -102,7 +104,7 @@ export default async function HomePage({
   const t = await getTranslations("home");
   const tt = await getTranslations("team");
   const tc = await getTranslations("common");
-  const tp = await getTranslations("products");
+  const tn = await getTranslations("nav");
   const ta = await getTranslations("about");
   const staffCount = await prisma.staff.count({ where: { published: true } });
   const steps = ta.raw("steps") as { title: string; text: string }[];
@@ -148,30 +150,42 @@ export default async function HomePage({
 
   return (
     <>
-      {/* HERO — thesis over footage: paperwork, laboratory, product testing, logistics, safety */}
-      <section className="relative overflow-hidden bg-primary-deep text-white">
+      {/* HERO: one promise, one action, and the live scope check over footage */}
+      <section className="relative overflow-hidden bg-night text-white">
         <HeroVideo
           sources={[
-            "/videos/hero-office.mp4",
             "/videos/hero-lab.mp4",
             "/videos/hero-testing.mp4",
             "/videos/hero-logistics.mp4",
             "/videos/hero-safety.mp4",
+            "/videos/hero-office.mp4",
           ]}
         />
-        <div aria-hidden="true" className="hero-shade" />
-        <div className="hero-copy relative mx-auto max-w-[1200px] px-4 py-20 sm:py-24">
-          <StaggerReveal className="max-w-2xl" stagger="var(--duration-micro)">
-            <p className="t-stagger-line t-stagger-line--1 mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-white/85">
-              {t("heroEyebrow")}
-            </p>
-            <h1 className="t-stagger-line t-stagger-line--2 text-3xl font-black leading-[1.12] tracking-tight text-white sm:text-5xl">
+        <div className="relative mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)] items-center gap-10 px-4 pb-20 pt-12 sm:pt-16 lg:grid-cols-[1fr_minmax(0,30rem)] lg:gap-14 lg:py-20">
+          <StaggerReveal className="hero-copy" stagger="var(--duration-micro)">
+            <h1 className="t-stagger-line t-stagger-line--1 text-balance text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.5rem]">
               {t("heroTitle")}
             </h1>
-            <p className="t-stagger-line t-stagger-line--3 mt-5 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
+            <p className="t-stagger-line t-stagger-line--2 mt-5 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
               {t("heroText")}
             </p>
+            {!disabledPages.includes("apply") && (
+              <div className="t-stagger-line t-stagger-line--3 mt-8">
+                <Link href="/apply" className="t-learn btn-press inline-flex h-13 items-center gap-2 rounded-card bg-white px-7 text-base font-semibold text-[#2003bd]">
+                  {tn("apply")} <LearnChevron size={16} />
+                </Link>
+              </div>
+            )}
           </StaggerReveal>
+          {!disabledPages.includes("what-we-certify") && (
+            <HeroCheck
+              action={`/${locale}/what-we-certify`}
+              chips={chips}
+              popular={t("searchPopular")}
+              showAll={t("searchShowAll")}
+              canApply={!disabledPages.includes("apply")}
+            />
+          )}
         </div>
       </section>
 
@@ -249,7 +263,7 @@ export default async function HomePage({
                 </div>
                 <div className="flex flex-col p-5">
                   <p className="text-[11px] font-bold tracking-wide text-ink-soft">{c.unit?.code}</p>
-                  <h3 className="mt-1.5 text-lg font-bold text-ink group-hover:text-primary">{c.title}</h3>
+                  <h3 className="mt-1.5 text-balance text-lg font-bold text-ink group-hover:text-primary">{c.title}</h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{c.text}</p>
                   <p className="mt-3 text-xs font-semibold text-primary">{c.unit?.valid}</p>
                   <span className="mt-auto inline-flex items-center gap-1 pt-3 text-sm font-semibold text-primary">
@@ -261,51 +275,6 @@ export default async function HomePage({
           ))}
         </div>
       </section>
-
-      {/* SCOPE LOOKUP: full-width band, big field and one-click popular searches */}
-      {!disabledPages.includes("what-we-certify") && (
-        <section className="guilloche-soft bg-primary text-white">
-          <div className="mx-auto grid max-w-[1200px] gap-8 px-4 py-14 lg:grid-cols-[1fr_1.35fr] lg:items-center">
-            <Reveal>
-              <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{tp("homeTitle")}</h2>
-              <p className="mt-3 max-w-md text-white/85">{tp("homeText")}</p>
-            </Reveal>
-            <Reveal delay={80}>
-              <form action={`/${locale}/what-we-certify`} method="get" role="search" className="flex gap-2">
-                <label htmlFor="home-scope-q" className="sr-only">
-                  {tp("searchLabel")}
-                </label>
-                <input
-                  id="home-scope-q"
-                  name="q"
-                  type="search"
-                  autoComplete="off"
-                  placeholder={tp("searchPlaceholder")}
-                  className="h-14 min-w-0 flex-1 rounded-card border-0 bg-paper px-5 text-base text-ink shadow-card outline-none placeholder:text-ink-soft/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                />
-                <button
-                  type="submit"
-                  className="h-14 shrink-0 rounded-card border border-white/40 bg-white/15 px-6 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:border-white/70 hover:bg-white/25"
-                >
-                  {tp("homeButton")}
-                </button>
-              </form>
-              <div className="mt-4 flex flex-wrap items-center gap-2">
-                <span className="mr-1 text-sm text-white/75">{t("searchPopular")}</span>
-                {chips.map((c) => (
-                  <Link
-                    key={c.code}
-                    href={{ pathname: "/what-we-certify", query: { q: c.code } }}
-                    className="rounded-card border border-white/30 bg-white/10 px-3 py-1.5 text-sm text-white transition-colors hover:border-white/70 hover:bg-white/20"
-                  >
-                    {c.label} <span className="ml-1 text-xs tabular-nums text-white/65">{c.code}</span>
-                  </Link>
-                ))}
-              </div>
-            </Reveal>
-          </div>
-        </section>
-      )}
 
       {/* BEYOND: management systems, export to Europe, conformity mark */}
       <section className="mx-auto max-w-[1200px] px-4 py-16">
@@ -322,14 +291,14 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* PRODUCT GROUPS: dark band, each group opens the scope search */}
+      {/* PRODUCT GROUPS: each group opens the scope search */}
       {!disabledPages.includes("what-we-certify") && (
-        <section className="relative overflow-hidden bg-primary-deep text-white">
+        <section>
           <div className="mx-auto max-w-[1200px] px-4 py-16">
             <Reveal>
-              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-white/70">{ta("groupsEyebrow")}</p>
+              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">{ta("groupsEyebrow")}</p>
               <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{ta("groupsTitle")}</h2>
-              <p className="mt-3 max-w-2xl text-white/80">{ta("groupsText")}</p>
+              <p className="mt-3 max-w-2xl text-ink-soft">{ta("groupsText")}</p>
             </Reveal>
             <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
               {groups.map((g, i) => (
@@ -337,26 +306,27 @@ export default async function HomePage({
                   <Reveal delay={(i % 4) * 50} className="h-full">
                     <Link
                       href={{ pathname: "/what-we-certify", query: { q: GROUP_LINKS[i]?.q ?? "" } }}
-                      className="group flex h-full items-start gap-3 rounded-card border border-white/15 bg-white/[0.04] p-4 transition-colors hover:border-white/40 hover:bg-white/10"
+                      className="group flex h-full items-start gap-3 card card-hover p-4"
                     >
-                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="mt-0.5 shrink-0 text-white/70 transition-colors group-hover:text-white">
-                        <path d={GROUP_LINKS[i]?.icon ?? ""} />
+                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="draw-icon mt-0.5 shrink-0 text-primary">
+                        <path pathLength={1} d={GROUP_LINKS[i]?.icon ?? ""} />
                       </svg>
-                      <span className="text-sm font-medium leading-snug text-white/90">{g}</span>
+                      <span className="text-sm font-medium leading-snug text-ink">{g}</span>
                     </Link>
                   </Reveal>
                 </li>
               ))}
             </ul>
-            <Link href="/what-we-certify" className="mt-8 inline-block rounded-card bg-white px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-band">
+            <Link href="/what-we-certify" className="btn-press mt-8 inline-block rounded-card border border-primary px-5 py-2.5 text-sm font-semibold text-primary hover:bg-primary hover:text-white">
               {ta("groupsLink")} →
             </Link>
           </div>
         </section>
       )}
 
-      {/* CERTIFICATES: compact row beside a short note */}
-      <section className="mx-auto grid max-w-[1200px] items-center gap-10 px-4 py-16 lg:grid-cols-[1fr_1.5fr]">
+      {/* CERTIFICATES: tilt like a hologram under the pointer; scopes, schemes and financing below */}
+      <section className="bg-band">
+        <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-4 py-16 lg:grid-cols-[1fr_1.5fr]">
         <Reveal>
           <SectionHeading eyebrow={t("certificatesSubtitle")} title={t("certificatesTitle")} />
           <p className="mt-3 text-ink-soft">{t("certificatesText")}</p>
@@ -371,7 +341,8 @@ export default async function HomePage({
             { src: "/images/certificates/s-lab-2026.jpeg", caption: "O'ZAK.SL.0437", href: "/documents/sqa-s-lab-certificate.pdf" },
           ].map((c, i) => (
             <Reveal key={c.caption} delay={i * 80}>
-              <a href={c.href} target="_blank" rel="noopener noreferrer" className="card card-hover block overflow-hidden">
+              <Tilt>
+              <a href={c.href} target="_blank" rel="noopener noreferrer" className="card block overflow-hidden">
                 <figure>
                   <div className="relative aspect-[3/4] bg-white">
                     <Image src={c.src} alt={c.caption} fill sizes="(max-width: 1024px) 33vw, 240px" className="object-contain p-2" />
@@ -381,86 +352,14 @@ export default async function HomePage({
                   </figcaption>
                 </figure>
               </a>
+              </Tilt>
             </Reveal>
           ))}
         </div>
-      </section>
-
-      {/* TEAM PREVIEW */}
-      {staff.length > 0 && (
-        <div className="bg-band">
-        <section className="mx-auto max-w-[1200px] px-4 py-16">
-          <Reveal>
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <SectionHeading eyebrow={t("teamSubtitle")} title={t("teamTitle")} />
-              <Link href="/team" className="text-sm font-semibold text-primary hover:underline">
-                {tc("viewAll")} →
-              </Link>
-            </div>
-          </Reveal>
-          <div className="mt-8 grid grid-cols-2 gap-5 lg:grid-cols-4">
-            {staff.map((s, i) => {
-              const tr = s.translations[0];
-              if (!tr) return null;
-              return (
-                <Reveal key={s.id} delay={i * 70}>
-                  <StaffCard
-                    slug={s.slug}
-                    name={tr.name}
-                    position={tr.position}
-                    photoUrl={s.photoUrl}
-                    department={deptLabel(s.department)}
-                  />
-                </Reveal>
-              );
-            })}
-          </div>
-        </section>
         </div>
-      )}
-
-      {/* LATEST NEWS */}
-      {news.length > 0 && (
-        <section>
-          <div className="mx-auto max-w-[1200px] px-4 py-16">
-            <Reveal>
-              <div className="flex flex-wrap items-end justify-between gap-4">
-                <SectionHeading eyebrow={t("newsSubtitle")} title={t("newsTitle")} />
-                <Link href="/news" className="text-sm font-semibold text-primary hover:underline">
-                  {tc("viewAll")} →
-                </Link>
-              </div>
-            </Reveal>
-            <div className="mt-8 grid gap-5 md:grid-cols-3">
-              {news.map((n, i) => {
-                const tr = n.translations[0];
-                if (!tr) return null;
-                return (
-                  <Reveal key={n.id} delay={i * 80}>
-                    <NewsCard
-                      slug={n.slug}
-                      title={tr.title}
-                      summary={tr.summary}
-                      imageUrl={n.imageUrl}
-                      date={n.publishedAt ? dateFmt.format(n.publishedAt) : ""}
-                      readMoreLabel={tc("readMore")}
-                    />
-                  </Reveal>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* DOCUMENTS: one list of scopes, schemes and financing, with the PDFs one click away */}
-      <section className="bg-band">
-        <div className="mx-auto grid max-w-[1200px] gap-8 px-4 py-16 lg:grid-cols-[1fr_2fr]">
+        <div className="mx-auto max-w-[1200px] px-4 pb-16">
           <Reveal>
-            <SectionHeading eyebrow={t("docsEyebrow")} title={t("docsTitle")} />
-            <p className="mt-3 text-ink-soft">{t("docsText")}</p>
-          </Reveal>
-          <Reveal delay={80}>
+            <h3 className="mb-4 text-lg font-bold">{t("docsTitle")}</h3>
             <ul className="card divide-y divide-line">
               {DOC_ROWS.map((r) => (
                 <li key={r.href} className="t-learn group relative flex items-start gap-4 p-5 transition-colors hover:bg-band/60 sm:items-center">
@@ -503,9 +402,74 @@ export default async function HomePage({
         </div>
       </section>
 
+      {/* TEAM PREVIEW */}
+      {staff.length > 0 && (
+        <section className="mx-auto max-w-[1200px] px-4 py-16">
+          <Reveal>
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <SectionHeading eyebrow={t("teamSubtitle")} title={t("teamTitle")} />
+              <Link href="/team" className="text-sm font-semibold text-primary hover:underline">
+                {tc("viewAll")} →
+              </Link>
+            </div>
+          </Reveal>
+          <div className="snap-row mt-8 grid grid-cols-2 gap-5 lg:grid-cols-4">
+            {staff.map((s, i) => {
+              const tr = s.translations[0];
+              if (!tr) return null;
+              return (
+                <Reveal key={s.id} delay={i * 70}>
+                  <StaffCard
+                    slug={s.slug}
+                    name={tr.name}
+                    position={tr.position}
+                    photoUrl={s.photoUrl}
+                    department={deptLabel(s.department)}
+                  />
+                </Reveal>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* LATEST NEWS */}
+      {news.length > 0 && (
+        <section className="bg-band">
+          <div className="mx-auto max-w-[1200px] px-4 py-16">
+            <Reveal>
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <SectionHeading eyebrow={t("newsSubtitle")} title={t("newsTitle")} />
+                <Link href="/news" className="text-sm font-semibold text-primary hover:underline">
+                  {tc("viewAll")} →
+                </Link>
+              </div>
+            </Reveal>
+            <div className="snap-row mt-8 grid gap-5 md:grid-cols-3">
+              {news.map((n, i) => {
+                const tr = n.translations[0];
+                if (!tr) return null;
+                return (
+                  <Reveal key={n.id} delay={i * 80}>
+                    <NewsCard
+                      slug={n.slug}
+                      title={tr.title}
+                      summary={tr.summary}
+                      imageUrl={n.imageUrl}
+                      date={n.publishedAt ? dateFmt.format(n.publishedAt) : ""}
+                      readMoreLabel={tc("readMore")}
+                    />
+                  </Reveal>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* PARTNERS: one row of logos drifting left */}
       {partners.length > 0 && (
-        <section className="border-t border-line">
+        <section>
           <div className="mx-auto max-w-[1200px] px-4 py-16">
             <Reveal>
               <div className="text-center">

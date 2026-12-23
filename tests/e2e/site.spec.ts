@@ -10,11 +10,10 @@ test.describe("homepage", () => {
   test("renders all key sections on desktop", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/uz");
-    await expect(page.locator("h1")).toContainText("ishonchli hamkoringiz");
-    await expect(page.getByText("O'ZAK.MS.0052").first()).toBeVisible();
-    await expect(page.getByText("O'ZAK.SL.0162").first()).toBeVisible();
+    await expect(page.locator("h1")).toContainText("Ishonchli sertifikatlashtirish");
+    await expect(page.locator("main").getByText("O'ZAK.MS.0052").first()).toBeVisible();
+    await expect(page.locator("main").getByText("O'ZAK.SL.0162").first()).toBeVisible();
     await expect(page.locator(".marquee-track--left")).toHaveCount(1);
-    await expect(page.locator(".marquee-track--right")).toHaveCount(1);
   });
 
   test("renders on mobile", async ({ page }) => {
@@ -24,16 +23,33 @@ test.describe("homepage", () => {
     await expect(page.getByRole("button", { name: "Menu" })).toBeVisible();
   });
 
-  test("carousel rows animate in opposite directions", async ({ page }) => {
+  test("partner logos drift", async ({ page }) => {
     await page.goto("/uz");
-    const left = page.locator(".marquee-track--left");
-    const right = page.locator(".marquee-track--right");
-    // Note: don't use scrollIntoViewIfNeeded here — the track animates
-    // continuously, so Playwright's stability wait would time out.
-    const dirLeft = await left.evaluate((el) => getComputedStyle(el).animationName);
-    const dirRight = await right.evaluate((el) => getComputedStyle(el).animationName);
-    expect(dirLeft).toContain("marquee-left");
-    expect(dirRight).toContain("marquee-right");
+    const name = await page.locator(".marquee-track--left").evaluate((el) => getComputedStyle(el).animationName);
+    expect(name).toContain("marquee-left");
+  });
+
+  test("the brand font is applied", async ({ page }) => {
+    await page.goto("/ru");
+    expect(await page.locator("h1").evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/golos/i);
+  });
+
+  test("the scope check answers while typing", async ({ page }) => {
+    await page.goto("/ru");
+    const box = page.locator("#home-scope-q");
+    await box.fill("3917");
+    await expect(page.locator(".seal")).toHaveAttribute("data-on", "true");
+    await expect(page.locator(".check-row").first()).toContainText("3917");
+    await box.fill("0101");
+    await expect(page.locator(".seal")).toHaveAttribute("data-on", "false");
+    await expect(page.locator(".hero-check")).toContainText("не найден");
+  });
+
+  test("the hero video can be paused", async ({ page }) => {
+    await page.goto("/ru");
+    await page.getByRole("button", { name: "Остановить видео" }).click();
+    await expect(page.getByRole("button", { name: "Продолжить видео" })).toBeVisible();
+    expect(await page.locator("video.is-active").evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
   });
 });
 

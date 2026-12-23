@@ -9,7 +9,7 @@ import ThemeToggle from "./ThemeToggle";
 import TashkentNow from "./TashkentNow";
 import type { Weather } from "@/lib/weather";
 import { cssTimeMs } from "@/lib/motion";
-import { ACCREDITATION, OFFER_PDF, PHONE_MAIN, PHONE_MAIN_TEL } from "@/lib/company";
+import { ACCREDITATION, OFFER_PDF } from "@/lib/company";
 
 /**
  * Main menu: four groups and Contacts. Every item keeps its own href so the admin
@@ -112,7 +112,7 @@ function NavDropdown({
     >
       <button
         type="button"
-        className={`flex items-center gap-1 whitespace-nowrap text-sm font-medium transition-colors hover:text-primary ${
+        className={`nav-link flex items-center gap-1 whitespace-nowrap py-1.5 text-sm font-medium transition-colors hover:text-primary ${
           active ? "text-primary" : "text-ink"
         }`}
         onClick={() => (open ? hide() : show())}
@@ -165,27 +165,33 @@ export default function Header({ hiddenHrefs = [], weather = null }: { hiddenHre
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   const linkCls = (href: string) =>
-    `whitespace-nowrap text-sm font-medium transition-colors hover:text-primary ${isActive(href) ? "text-primary" : "text-ink"}`;
+    `nav-link whitespace-nowrap py-1.5 text-sm font-medium transition-colors hover:text-primary ${isActive(href) ? "text-primary" : "text-ink"}`;
 
   return (
     <div className="sticky top-0 z-50">
     {/* Utility bar: contacts, theme, language and the request button */}
-    <div className="border-b border-line bg-band">
+    <div className="hidden border-b border-line bg-band lg:block">
       <div className="mx-auto flex h-11 max-w-[1320px] items-center justify-between gap-3 px-4">
-        <div className="hidden items-center gap-5 text-xs font-medium text-ink-soft md:flex">
+        <div className="flex items-center gap-5 text-xs font-medium text-ink-soft">
           <TashkentNow weather={weather} />
           <span aria-hidden="true" className="h-3 w-px bg-line" />
           <a href="tel:+998951958040" className="whitespace-nowrap transition-colors hover:text-primary">
             +998 95 195 80 40
           </a>
-          <a href="mailto:info@sqa.uz" className="transition-colors hover:text-primary">
+          <a href="mailto:info@sqa.uz" className="hidden transition-colors hover:text-primary xl:inline">
             info@sqa.uz
           </a>
+          {!hidden.has("/verify") && (
+            <Link href="/verify" className="flex items-center gap-1.5 whitespace-nowrap font-semibold text-ink transition-colors hover:text-primary">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M8 1.5l5.5 2v4c0 3.4-2.3 5.9-5.5 7-3.2-1.1-5.5-3.6-5.5-7v-4zM5.5 8l1.8 1.8L10.7 6" />
+              </svg>
+              {t("verify")}
+            </Link>
+          )}
         </div>
         <div className="ml-auto flex items-center gap-2 sm:gap-3">
-          <span className="contents max-[379px]:hidden">
-            <ThemeToggle />
-          </span>
+          <ThemeToggle />
           <LanguageSwitcher />
           <a
             href={OFFER_PDF}
@@ -216,8 +222,8 @@ export default function Header({ hiddenHrefs = [], weather = null }: { hiddenHre
     <header className="relative border-b border-line bg-paper/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-4 px-4">
         <Link href="/" className="flex items-center gap-3" aria-label={tc("companyName")}>
-          <Image src="/images/logo/logo-black.jpg" alt="" width={42} height={42} className="rounded-[2px]" priority />
-          <span className="hidden text-sm font-bold leading-tight sm:block">
+          <Image src="/images/logo/logo-black.jpg" alt="" width={48} height={48} className="rounded-[2px]" priority />
+          <span className="text-[13px] font-bold leading-tight max-sm:hidden sm:text-sm">
             Standart and Quality
             <br />
             Assessment Group
@@ -243,16 +249,7 @@ export default function Header({ hiddenHrefs = [], weather = null }: { hiddenHre
         </nav>
 
         <div className="flex items-center gap-2 lg:hidden">
-          <a
-            href={PHONE_MAIN_TEL}
-            aria-label={`${t("call")}: ${PHONE_MAIN}`}
-            className="flex h-11 items-center gap-2 rounded-card border border-primary/40 px-3 text-sm font-semibold text-primary"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
-            </svg>
-            <span className="hidden min-[400px]:inline">{PHONE_MAIN}</span>
-          </a>
+          <LanguageSwitcher />
           <button
             className="flex h-11 w-11 items-center justify-center rounded-card border border-line"
             onClick={() => setOpen((v) => !v)}
@@ -280,6 +277,9 @@ export default function Header({ hiddenHrefs = [], weather = null }: { hiddenHre
         <div className="t-acc-panel">
           <div className="t-acc-panel-inner" inert={!open}>
             <nav className="max-h-[70vh] overflow-y-auto border-t border-line bg-paper px-4 py-3" aria-label="Mobile">
+              <div className="flex justify-end pb-1">
+                <ThemeToggle />
+              </div>
               {groups.map((g) => (
                 <div key={g.key} className="py-1">
                   <p className="px-2 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wide text-ink-soft">{t(g.key)}</p>

@@ -32,12 +32,12 @@ export default async function BeyondServices({ heading = true }: { heading?: boo
           <SectionHeading eyebrow={t("eyebrow")} title={t("title")} />
         </Reveal>
       )}
-      <div className="mt-8 grid gap-5 md:grid-cols-3">
+      <div className="snap-row mt-8 grid gap-5 md:grid-cols-3">
         {items.map((it, i) => (
           <Reveal key={it.key} delay={i * 80}>
             <Link href={HREF[it.key]} className="t-learn card card-hover group flex h-full flex-col border-t-2 border-t-primary p-6">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="text-primary">
-                <path d={ICON[it.key]} />
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="draw-icon text-primary">
+                <path pathLength={1} d={ICON[it.key]} />
               </svg>
               <h3 className="mt-4 text-lg font-bold text-ink group-hover:text-primary">{it.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">{it.text}</p>

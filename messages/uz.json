@@ -12,7 +12,9 @@
     "themeDark": "Tungi rejimni yoqish",
     "themeLight": "Kunduzgi rejimni yoqish",
     "tashkent": "Toshkent",
-    "weatherLabel": "Toshkentda vaqt va ob-havo"
+    "weatherLabel": "Toshkentda vaqt va ob-havo",
+    "videoPause": "Videoni to'xtatish",
+    "videoPlay": "Videoni davom ettirish"
   },
   "nav": {
     "home": "Bosh sahifa",
@@ -49,7 +51,7 @@
   },
   "home": {
     "heroEyebrow": "O'ZAK tomonidan akkreditatsiyalangan",
-    "heroTitle": "Mahsulot sertifikatlashtirish va sinov bo'yicha ishonchli hamkoringiz",
+    "heroTitle": "Ishonchli sertifikatlashtirish",
     "heroText": "SQA Group — mahsulotlarni sertifikatlashtirish organi va akkreditatsiyalangan sinov laboratoriyalari. Biz O'zbekiston va xalqaro standartlarga muvofiqlikni xolis baholaymiz.",
     "ribbonCertBody": "Sertifikatlash organi",
     "ribbonLab": "Sinov laboratoriyasi",
@@ -112,7 +114,9 @@
     ],
     "docsEyebrow": "Hujjatlar",
     "docsTitle": "Hujjatlar va ma'lumotlar",
-    "docsText": "Akkreditatsiya sohalari, sertifikatlashtirish sxemalari va idoraning mustaqilligi haqidagi ma'lumotlar bir joyda."
+    "docsText": "Akkreditatsiya sohalari, sertifikatlashtirish sxemalari va idoraning mustaqilligi haqidagi ma'lumotlar bir joyda.",
+    "ribbonLabSlab": "S-LAB sinov laboratoriyasi",
+    "searchShowAll": "Hammasini ko'rsatish"
   },
   "about": {
     "title": "Biz haqimizda",
@@ -560,7 +564,7 @@
       {
         "key": "management",
         "title": "Menejment tizimlari",
-        "text": "Menejment tizimlarini sertifikatlashtirishga tayyorlanish va undan o'tishda yordam beramiz — ISO 9001 (sifat), ISO 14001 (ekologiya), ISO 45001 (mehnat muhofazasi), ISO 22000 (oziq-ovqat xavfsizligi): hujjatlar, ichki audit va akkreditatsiyalangan organda sertifikat olgunga qadar hamrohlik.",
+        "text": "SQA Group orqali menejment tizimi sertifikatini olish mumkin: ISO 9001 (sifat), ISO 14001 (ekologiya), ISO 45001 (mehnat muhofazasi), ISO 22000 (oziq-ovqat xavfsizligi). Biz arizani qabul qilamiz va hamkor sertifikatlashtirish organini tanlaymiz. Auditni hamkor organ o'tkazadi, sertifikatni ham u beradi.",
         "link": "So'rov yuborish"
       },
       {
