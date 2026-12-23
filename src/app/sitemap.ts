@@ -2,6 +2,10 @@ import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 import { locales } from "@/i18n/routing";
 import { languageAlternates } from "@/lib/seo";
+import { openVacancies } from "@/lib/vacancies";
+
+// hourly, like the pages: an expired vacancy leaves the sitemap by itself
+export const revalidate = 3600;
 
 const STATIC_PATHS = [
   "",
@@ -12,6 +16,7 @@ const STATIC_PATHS = [
   "/laboratories/sqa",
   "/laboratories/s-lab",
   "/team",
+  "/vacancies",
   "/structure",
   "/news",
   "/financing",
@@ -41,9 +46,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  const [staff, news] = await Promise.all([
+  const [staff, news, vacancies] = await Promise.all([
     prisma.staff.findMany({ where: { published: true }, select: { slug: true, updatedAt: true } }),
     prisma.news.findMany({ where: { status: "published" }, select: { slug: true, updatedAt: true } }),
+    prisma.vacancy.findMany({ where: openVacancies(), select: { slug: true, updatedAt: true } }),
   ]);
 
   for (const locale of locales) {
@@ -52,6 +58,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
     for (const n of news) {
       entries.push({ url: `${base}/${locale}/news/${n.slug}`, lastModified: n.updatedAt, priority: 0.6 });
+    }
+    for (const v of vacancies) {
+      entries.push({ url: `${base}/${locale}/vacancies/${v.slug}`, lastModified: v.updatedAt, priority: 0.6 });
     }
   }
 

@@ -1,7 +1,9 @@
 import { pageMetadata } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { guardPage } from "@/lib/pageSettings";
+import { Link } from "@/i18n/navigation";
+import { getDisabledPageKeys, guardPage } from "@/lib/pageSettings";
 import { prisma } from "@/lib/prisma";
+import LearnChevron from "@/components/public/LearnChevron";
 import StaffCard from "@/components/public/StaffCard";
 import Reveal from "@/components/public/Reveal";
 
@@ -24,6 +26,8 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
     orderBy: { order: "asc" },
     include: { translations: { where: { locale } } },
   });
+
+  const disabledPages = await getDisabledPageKeys();
 
   const deptLabel = (d: string) =>
     d === "laboratory" ? t("deptLaboratory") : d === "slab" ? t("deptSlab") : d === "specialists" ? t("deptSpecialists") : d === "management" ? t("deptManagement") : t("deptCertification");
@@ -70,6 +74,17 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
           </section>
         );
       })}
+
+      {!disabledPages.includes("vacancies") && (
+        <Reveal className="mt-16">
+          <Link href="/vacancies" className="t-learn card card-hover group flex flex-wrap items-center justify-between gap-x-8 gap-y-2 p-6">
+            <span className="text-xl font-bold">{t("joinTitle")}</span>
+            <span className="inline-flex items-center gap-1 font-semibold text-primary">
+              {t("joinLink")} <LearnChevron />
+            </span>
+          </Link>
+        </Reveal>
+      )}
     </div>
   );
 }

@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import AdminShell from "@/components/admin/AdminShell";
 import { adminHref, adminMessages, getAdminLocale } from "@/i18n/admin";
 import { ensurePageViewTable } from "@/lib/analytics";
+import { openVacancies } from "@/lib/vacancies";
 
 export const dynamic = "force-dynamic";
 
@@ -39,7 +40,7 @@ export default async function AdminDashboard({
   const locale = getAdminLocale(await searchParams);
   const t = adminMessages[locale];
 
-  const [staffTotal, staffPublished, newsTotal, newsPublished, partnersTotal, partnersPublished, leadCounts] =
+  const [staffTotal, staffPublished, newsTotal, newsPublished, partnersTotal, partnersPublished, leadCounts, vacanciesOpen, newResponses] =
     await Promise.all([
       prisma.staff.count(),
       prisma.staff.count({ where: { published: true } }),
@@ -48,6 +49,8 @@ export default async function AdminDashboard({
       prisma.partner.count(),
       prisma.partner.count({ where: { published: true } }),
       getLeadCounts(),
+      prisma.vacancy.count({ where: openVacancies() }),
+      prisma.vacancyResponse.count({ where: { status: "new" } }),
     ]);
   const traffic = await getWeekTraffic();
 
@@ -87,23 +90,43 @@ export default async function AdminDashboard({
           </Link>
         ))}
       </div>
-      <Link href={adminHref("/admin/analytics", locale)} className="card card-hover mt-4 flex flex-wrap items-center justify-between gap-4 bg-white p-6">
-        <div>
-          <p className="text-sm font-semibold text-ink-soft">{t.nav.analytics}</p>
-          <p className="mt-2 text-3xl font-black text-ink">
-            {traffic.views} <span className="text-base font-semibold text-ink-soft">{t.analytics.weekViews}</span>
-          </p>
-        </div>
-        <p className="text-sm text-ink-soft">
-          {traffic.visitors} {t.analytics.visitors.toLowerCase()} · <span className="font-semibold text-primary">→</span>
-        </p>
-      </Link>
+      <div className="mt-4 grid gap-4 lg:grid-cols-2">
+        {[
+          {
+            href: "/admin/vacancies",
+            label: t.nav.vacancies,
+            value: vacanciesOpen,
+            unit: t.common.published.toLowerCase(),
+            note: `${t.vacancies.freshResponses}: ${newResponses}`,
+          },
+          {
+            href: "/admin/analytics",
+            label: t.nav.analytics,
+            value: traffic.views,
+            unit: t.analytics.weekViews,
+            note: `${traffic.visitors} ${t.analytics.visitors.toLowerCase()}`,
+          },
+        ].map((c) => (
+          <Link key={c.href} href={adminHref(c.href, locale)} className="card card-hover flex flex-wrap items-center justify-between gap-4 bg-white p-6">
+            <div>
+              <p className="text-sm font-semibold text-ink-soft">{c.label}</p>
+              <p className="mt-2 text-3xl font-black text-ink">
+                {c.value} <span className="text-base font-semibold text-ink-soft">{c.unit}</span>
+              </p>
+            </div>
+            <p className="text-sm text-ink-soft">
+              {c.note} · <span className="font-semibold text-primary">→</span>
+            </p>
+          </Link>
+        ))}
+      </div>
       <div className="card mt-6 bg-white p-6">
         <h2 className="text-sm font-bold uppercase tracking-wide text-ink-soft">{t.dashboard.quickActions}</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link href={adminHref("/admin/staff/new", locale)} className="rounded-card bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-bright">{t.dashboard.addStaff}</Link>
           <Link href={adminHref("/admin/news/new", locale)} className="rounded-card bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-bright">{t.dashboard.addNews}</Link>
           <Link href={adminHref("/admin/partners/new", locale)} className="rounded-card bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-bright">{t.dashboard.addPartner}</Link>
+          <Link href={adminHref("/admin/vacancies/new", locale)} className="rounded-card bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-bright">{t.dashboard.addVacancy}</Link>
           <Link href={adminHref("/admin/leads", locale)} className="rounded-card border border-line bg-white px-4 py-2 text-sm font-semibold text-ink hover:border-primary hover:text-primary">{t.nav.applications}</Link>
         </div>
       </div>

@@ -110,6 +110,78 @@ model Lead {
 }
 
 /**
+ * An open position. Public while `published` is on and `closesAt` (if set) has not passed.
+ */
+model Vacancy {
+  id           String               @id @default(cuid())
+  slug         String               @unique
+  department   String // certification | laboratory | slab | administration
+  employment   String               @default("full") // full | part | temporary | internship
+  experience   String               @default("none") // none | one | three | five (years, at least)
+  salaryFrom   Int? // UZS a month before tax
+  salaryTo     Int?
+  closesAt     DateTime? // last moment responses are accepted; null = until unpublished
+  published    Boolean              @default(false)
+  publishedAt  DateTime? // first publication
+  translations VacancyTranslation[]
+  responses    VacancyResponse[]
+  createdAt    DateTime             @default(now())
+  updatedAt    DateTime             @updatedAt
+
+  @@index([published, publishedAt])
+}
+
+model VacancyTranslation {
+  id           String  @id @default(cuid())
+  vacancyId    String
+  locale       String // uz | ru | en
+  title        String
+  summary      String?
+  duties       String // one item per line, like the two fields below
+  requirements String
+  conditions   String
+  vacancy      Vacancy @relation(fields: [vacancyId], references: [id], onDelete: Cascade)
+
+  @@unique([vacancyId, locale])
+}
+
+/**
+ * A candidate's response. `vacancyId` is null for a general CV and after the vacancy is deleted;
+ * `vacancyTitle` keeps the Uzbek title from the moment the response was sent.
+ */
+model VacancyResponse {
+  id           String         @id @default(cuid())
+  vacancyId    String?
+  vacancyTitle String?
+  name         String
+  phone        String
+  email        String?
+  message      String?
+  status       String         @default("new") // new | processed
+  locale       String         @default("uz")
+  consentAt    DateTime // when the candidate ticked consent to personal data processing
+  createdAt    DateTime       @default(now())
+  vacancy      Vacancy?       @relation(fields: [vacancyId], references: [id], onDelete: SetNull)
+  resume       VacancyResume?
+
+  @@index([status, createdAt])
+  @@index([vacancyId])
+}
+
+/**
+ * The CV file. Kept in the database on purpose: it never sits on a public path,
+ * is deleted together with the response and is covered by the nightly dump.
+ */
+model VacancyResume {
+  responseId String          @id
+  name       String // the extension matches the checked content
+  mime       String
+  size       Int
+  data       Bytes
+  response   VacancyResponse @relation(fields: [responseId], references: [id], onDelete: Cascade)
+}
+
+/**
  * Per-page visibility toggle controlled from the admin panel.
  * A missing row means the page is enabled (default on).
  */
