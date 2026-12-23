@@ -20,6 +20,14 @@ import {
   StorageError,
   type MediaKind,
 } from "@/lib/storage";
+import {
+  closingMoment,
+  EMPLOYMENT_TYPES,
+  EXPERIENCE_LEVELS,
+  parseSalary,
+  VACANCY_DEPARTMENTS,
+  VACANCY_REQUIRED,
+} from "@/lib/vacancies";
 import { adminHref, adminMessages, getAdminLocale, type AdminLocale } from "@/i18n/admin";
 import { locales } from "@/i18n/routing";
 
@@ -47,6 +55,12 @@ const staffInput = z.object({
 const partnerInput = z.object({
   order: z.coerce.number().int().min(0).max(10_000),
   websiteUrl: z.string().trim().max(2_048).refine(isOptionalHttpUrl, "Invalid website URL"),
+});
+
+const vacancyInput = z.object({
+  department: z.enum(VACANCY_DEPARTMENTS),
+  employment: z.enum(EMPLOYMENT_TYPES),
+  experience: z.enum(EXPERIENCE_LEVELS),
 });
 
 async function requireAdmin() {
@@ -85,12 +99,12 @@ function nonEmptyTranslations(translations: Translation[], fields: readonly stri
   return translations.filter((translation) => fields.some((field) => translation[field]?.trim()));
 }
 
-function localizedPublishError(problems: string[], locale: AdminLocale) {
+function localizedPublishError(problems: string[], locale: AdminLocale, labels: Record<string, string> = {}) {
   const t = adminMessages[locale];
   const localized = problems.map((problem) =>
     problem
       .replace("missing translation", t.common.missingTranslation)
-      .replace(/: ([a-zA-Z]+) is empty$/, (_, field: string) => `: ${field} ${t.common.emptyField}`)
+      .replace(/: ([a-zA-Z]+) is empty$/, (_, field: string) => `: ${labels[field] ?? field} ${t.common.emptyField}`)
   );
   return `${t.common.fixBeforePublish}: ${localized.join("; ")}`;
 }
@@ -144,16 +158,19 @@ async function cleanupUnreferencedMedia(url: string | null | undefined) {
 
 async function uniqueSlug(
   tx: Prisma.TransactionClient,
-  entity: "news" | "staff",
+  entity: "news" | "staff" | "vacancy",
   source: string
 ): Promise<string> {
   const base = slugify(source);
   for (let attempt = 0; attempt < 10; attempt += 1) {
     const candidate = attempt === 0 ? base : `${base}-${attempt + 1}`;
+    const query = { where: { slug: candidate }, select: { id: true } };
     const existing =
       entity === "staff"
-        ? await tx.staff.findUnique({ where: { slug: candidate }, select: { id: true } })
-        : await tx.news.findUnique({ where: { slug: candidate }, select: { id: true } });
+        ? await tx.staff.findUnique(query)
+        : entity === "news"
+          ? await tx.news.findUnique(query)
+          : await tx.vacancy.findUnique(query);
     if (!existing) return candidate;
   }
   throw new Error("Unable to create a unique slug");
@@ -502,6 +519,110 @@ export async function deletePartner(formData: FormData) {
   await cleanupUnreferencedMedia(partner?.logoUrl);
   revalidatePublic();
   revalidatePath("/admin/partners");
+}
+
+/* ---------------- vacancies ---------------- */
+
+export async function saveVacancy(
+  _prev: AdminActionState | undefined,
+  formData: FormData
+): Promise<AdminActionState> {
+  await requireAdmin();
+  const adminLocale = adminLocaleFromForm(formData);
+  const t = adminMessages[adminLocale];
+  const id = String(formData.get("id") ?? "").trim();
+  const wantPublish = formData.get("published") === "on";
+  const parsed = vacancyInput.safeParse({
+    department: formData.get("department"),
+    employment: formData.get("employment"),
+    experience: formData.get("experience"),
+  });
+  if (!parsed.success) return formFailure(formData, invalidFormError(adminLocale));
+
+  const salaryFrom = parseSalary(String(formData.get("salaryFrom") ?? ""));
+  const salaryTo = parseSalary(String(formData.get("salaryTo") ?? ""));
+  if (salaryFrom === undefined || salaryTo === undefined || (salaryFrom && salaryTo && salaryFrom > salaryTo)) {
+    return formFailure(formData, t.vacancies.salaryInvalid);
+  }
+
+  const fields = [...VACANCY_REQUIRED, "summary"];
+  const translations = translationFields(formData, fields);
+  if (wantPublish) {
+    const problems = missingTranslations(translations, [...VACANCY_REQUIRED]);
+    if (problems.length) return formFailure(formData, localizedPublishError(problems, adminLocale, t.vacancies.fields));
+  }
+
+  const existing = id ? await prisma.vacancy.findUnique({ where: { id }, select: { publishedAt: true } }) : null;
+  if (id && !existing) return formFailure(formData, t.common.recordNotFound);
+
+  const data = {
+    ...parsed.data,
+    salaryFrom,
+    salaryTo,
+    closesAt: closingMoment(String(formData.get("closesAt") ?? "")),
+    published: wantPublish,
+    publishedAt: existing?.publishedAt ?? (wantPublish ? new Date() : null),
+  };
+  const translationData = nonEmptyTranslations(translations, fields).map((translation) => ({
+    locale: translation.locale,
+    title: translation.title,
+    summary: translation.summary || null,
+    duties: translation.duties,
+    requirements: translation.requirements,
+    conditions: translation.conditions,
+  }));
+
+  try {
+    await prisma.$transaction(async (tx) => {
+      if (id) {
+        await tx.vacancy.update({
+          where: { id },
+          data: { ...data, translations: { deleteMany: {}, create: translationData } },
+        });
+        return;
+      }
+      const title = (locale: string) => translations.find((translation) => translation.locale === locale)?.title;
+      await tx.vacancy.create({
+        data: {
+          ...data,
+          slug: await uniqueSlug(tx, "vacancy", title("en") || title("uz") || "vacancy"),
+          translations: { create: translationData },
+        },
+      });
+    });
+  } catch (error) {
+    logError("admin.vacancy.save_failed", error, { is_new: !id });
+    return formFailure(formData, t.common.saveFailed);
+  }
+
+  logInfo("admin.vacancy.saved", { is_new: !id, published: wantPublish });
+  revalidatePublic();
+  redirect(adminHref("/admin/vacancies", adminLocale));
+}
+
+/** Responses stay in the admin panel without the vacancy; they are deleted one by one. */
+export async function deleteVacancy(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id") ?? "");
+  if (id) await prisma.vacancy.deleteMany({ where: { id } });
+  revalidatePublic();
+}
+
+export async function setVacancyResponseStatus(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id") ?? "");
+  const status = formData.get("status") === "processed" ? "processed" : "new";
+  if (id) await prisma.vacancyResponse.updateMany({ where: { id }, data: { status } });
+  revalidatePath("/admin/vacancies", "layout");
+}
+
+/** Deletes the candidate's data together with the CV file. */
+export async function deleteVacancyResponse(formData: FormData) {
+  await requireAdmin();
+  const id = String(formData.get("id") ?? "");
+  if (id) await prisma.vacancyResponse.deleteMany({ where: { id } });
+  logInfo("admin.vacancy.response_deleted");
+  revalidatePath("/admin/vacancies", "layout");
 }
 
 /* ---------------- media ---------------- */

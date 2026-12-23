@@ -15,6 +15,7 @@ export const PAGES: PageDef[] = [
   { key: "what-we-certify", href: "/what-we-certify", navKey: "products", label: "What we certify", group: "main" },
   { key: "laboratories", href: "/laboratories", navKey: "laboratories", label: "Laboratories", group: "main" },
   { key: "team", href: "/team", navKey: "team", label: "Team", group: "main" },
+  { key: "vacancies", href: "/vacancies", navKey: "vacancies", label: "Vacancies", group: "main" },
   { key: "news", href: "/news", navKey: "news", label: "News & announcements", group: "main" },
   { key: "contacts", href: "/contacts", navKey: "contacts", label: "Contacts", group: "main" },
   { key: "apply", href: "/apply", navKey: "apply", label: "Apply", group: "more" },

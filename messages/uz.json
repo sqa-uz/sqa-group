@@ -23,6 +23,7 @@
     "products": "Nimalarni sertifikatlaymiz",
     "laboratories": "Laboratoriyalar",
     "team": "Jamoa",
+    "vacancies": "Vakansiyalar",
     "news": "Yangiliklar va e'lonlar",
     "financing": "Moliyalashtirish",
     "schemes": "Sertifikatlash sxemalari",
@@ -298,7 +299,81 @@
     "deptSpecialists": "Mutaxassislar",
     "contactTitle": "Aloqa",
     "relatedTitle": "Boshqa mutaxassislar",
-    "emptyState": "Jamoa a'zolari tez orada qo'shiladi."
+    "emptyState": "Jamoa a'zolari tez orada qo'shiladi.",
+    "joinTitle": "Biz bilan ishlashni xohlaysizmi?",
+    "joinLink": "Vakansiyalarni ko'rish"
+  },
+  "vacancies": {
+    "title": "Vakansiyalar",
+    "eyebrow": "SQA Group jamoasida ish",
+    "intro": "Sertifikatlash organi, sinov laboratoriyalari va ma'muriyatdagi bo'sh ish o'rinlari. Arizani shu saytning o'zida, ro'yxatdan o'tmasdan yuborishingiz mumkin.",
+    "all": "Barcha vakansiyalar",
+    "emptyTitle": "Hozircha bo'sh ish o'rinlari yo'q",
+    "emptyText": "Rezyumengizni oldindan yuborishingiz mumkin. Mos o'rin ochilganda uni ko'rib chiqamiz.",
+    "duties": "Vazifalar",
+    "requirements": "Talablar",
+    "conditions": "Ish sharoitlari",
+    "salary": "Maosh",
+    "salaryExact": "{from, number} so'm",
+    "salaryRange": "{from, number} – {to, number} so'm",
+    "salaryFrom": "{from, number} so'mdan",
+    "salaryTo": "{to, number} so'mgacha",
+    "salaryNone": "Suhbatda kelishiladi",
+    "salaryOpen": "Maosh kelishiladi",
+    "salaryNote": "oyiga, soliqlar ushlab qolingunga qadar",
+    "employment": "Bandlik turi",
+    "employmentTypes": {
+      "full": "To'liq bandlik",
+      "part": "Qisman bandlik",
+      "temporary": "Vaqtinchalik ish",
+      "internship": "Amaliyot"
+    },
+    "experience": "Tajriba",
+    "experienceLevels": {
+      "none": "Tajribasiz ham mumkin",
+      "one": "1 yildan",
+      "three": "3 yildan",
+      "five": "5 yildan"
+    },
+    "department": "Bo'linma",
+    "departments": {
+      "certification": "Sertifikatlash organi",
+      "laboratory": "SQA sinov laboratoriyasi",
+      "slab": "S-LAB sinov laboratoriyasi",
+      "administration": "Ma'muriyat"
+    },
+    "place": "Ish joyi",
+    "closes": "Arizalar qabulining oxirgi kuni",
+    "closesShort": "Arizalar {date} gacha",
+    "respond": "Ariza yuborish",
+    "closedTitle": "Bu vakansiya bo'yicha qabul yopilgan",
+    "closedText": "Arizalar endi qabul qilinmaydi. Boshqa vakansiyalarni ko'ring yoki umumiy rezyume yuboring.",
+    "formTitle": "Vakansiyaga ariza yuborish",
+    "formText": "Ism, telefon va o'zingiz haqingizda bir-ikki gap kifoya. Rezyumeni fayl qilib ilova qilishingiz mumkin.",
+    "generalTitle": "Mos vakansiya topmadingizmi?",
+    "generalText": "Rezyumengizni yuboring. Mos o'rin ochilganda uni ko'rib chiqamiz.",
+    "storageNote": "Rezyume kompaniyaning O'zbekistondagi serverida saqlanadi. Uni faqat SQA Groupning vakolatli xodimlari ko'radi. info@sqa.uz manziliga yozsangiz, ma'lumotlaringizni o'chiramiz.",
+    "name": "F.I.Sh.",
+    "phone": "Telefon",
+    "email": "Elektron pochta",
+    "optional": "ixtiyoriy",
+    "message": "O'zingiz va tajribangiz haqida qisqacha",
+    "resume": "Rezyume",
+    "resumePick": "Faylni tanlang yoki shu yerga olib keling",
+    "resumeHint": "PDF, DOCX, JPG yoki PNG, 5 MB gacha",
+    "resumeRemove": "Faylni olib tashlash",
+    "submit": "Yuborish",
+    "sending": "Yuborilmoqda…",
+    "success": "Arizangiz qabul qilindi",
+    "successText": "Tajribangiz mos kelsa, ko'rsatilgan telefon yoki pochta orqali siz bilan bog'lanamiz.",
+    "errors": {
+      "validation": "F.I.Sh. va telefonni tekshiring, so'ng o'zingiz haqingizda yozing yoki rezyume ilova qiling.",
+      "file-type": "Bu fayl mos kelmaydi. PDF, DOCX, JPG yoki PNG kerak.",
+      "file-size": "Fayl 5 MB dan katta. Kichikroq fayl tanlang.",
+      "rate-limit": "Juda ko'p urinish bo'ldi. Keyinroq qayta urinib ko'ring yoki bizga qo'ng'iroq qiling.",
+      "closed": "Bu vakansiya bo'yicha qabul yopilgan.",
+      "failed": "Yuborib bo'lmadi. Qayta urinib ko'ring yoki bizga qo'ng'iroq qiling."
+    }
   },
   "news": {
     "title": "Yangiliklar va e'lonlar",
@@ -705,12 +780,13 @@
   },
   "consent": {
     "label": "Murojaatimni ko'rib chiqish va men bilan bog'lanish uchun «Standart and Quality Assessment Group» MChJ shaxsga doir ma'lumotlarimga <policy>ishlov berish siyosati</policy>ga muvofiq ishlov berishiga roziman. Ma'lumotlar e'lon qilinmaydi va uchinchi shaxslarga ularning o'z maqsadlari uchun berilmaydi.",
+    "candidate": "Nomzodimni ko'rib chiqish va men bilan bog'lanish uchun «Standart and Quality Assessment Group» MChJ shaxsga doir ma'lumotlarimga <policy>ishlov berish siyosati</policy>ga muvofiq ishlov berishiga roziman. Ma'lumotlar e'lon qilinmaydi va uchinchi shaxslarga ularning o'z maqsadlari uchun berilmaydi.",
     "error": "Shaxsga doir ma'lumotlarga ishlov berishga rozilikni tasdiqlang."
   },
   "privacy": {
     "title": "Shaxsga doir ma'lumotlarga ishlov berish siyosati",
     "intro": "Ushbu siyosat sqa.uz sayti orqali olingan shaxsga doir ma'lumotlarga qanday ishlov berilishini O'zbekiston Respublikasining «Shaxsga doir ma'lumotlar to'g'risida»gi O'RQ-547-son Qonuniga muvofiq tushuntiradi.",
-    "edition": "Tahrir: 2026-yil 16-dekabr",
+    "edition": "Tahrir: 2026-yil 23-dekabr",
     "sections": [
       {
         "title": "1. Mulkdor va operator",
@@ -721,6 +797,7 @@
         "items": [
           "Ariza shaklidan: F.I.Sh., telefon, elektron pochta, tashkilot nomi, so'rov matni.",
           "Shikoyat va apellyatsiya shaklidan: yuqoridagilar, shuningdek pochta manzili, maqom, imzo uchun F.I.Sh. va murojaat mazmuni.",
+          "Vakansiyaga yuborilgan arizadan: F.I.Sh., telefon, elektron pochta, o'zingiz haqingizdagi ma'lumot va rezyume fayli.",
           "Sayt statistikasi: ochilgan sahifa, havola manbai, mamlakat, qurilma turi va kun ichida o'zgaradigan shifrlangan identifikator. IP-manzil va brauzer ma'lumotlari ochiq holda saqlanmaydi, kuzatuv cookie-fayllari ishlatilmaydi."
         ]
       },
@@ -728,6 +805,7 @@
         "title": "3. Maqsadlar",
         "items": [
           "arizani yoki murojaatni ko'rib chiqish va sizga javob berish;",
+          "vakansiyaga nomzodingizni ko'rib chiqish va siz bilan bog'lanish;",
           "shartnoma (oferta) tuzish va bajarish;",
           "sertifikatlash organi talab qiladigan murojaatlar hisobini yuritish;",
           "saytning ishlashini tahlil qilish."
@@ -739,7 +817,7 @@
       },
       {
         "title": "5. Saqlash joyi va muddati",
-        "text": "Ma'lumotlar O'zbekiston Respublikasi hududida joylashgan serverlarda saqlanadi. Ariza haqidagi bildirishnoma kompaniyaning elektron pochtasiga pochta xizmatlari orqali yetkaziladi. Ma'lumotlar ishlov berish maqsadlari va qonunchilik talab qiladigan muddat davomida saqlanadi, so'ng o'chiriladi."
+        "text": "Ma'lumotlar O'zbekiston Respublikasi hududida joylashgan serverlarda saqlanadi. Rezyume fayli va o'zingiz haqingizdagi ma'lumot elektron pochta orqali yuborilmaydi. Ariza haqidagi bildirishnoma kompaniyaning elektron pochtasiga pochta xizmatlari orqali yetkaziladi. Ma'lumotlar ishlov berish maqsadlari va qonunchilik talab qiladigan muddat davomida saqlanadi, so'ng o'chiriladi."
       },
       {
         "title": "6. Uchinchi shaxslarga berish",

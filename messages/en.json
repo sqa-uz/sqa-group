@@ -23,6 +23,7 @@
     "products": "What we certify",
     "laboratories": "Laboratories",
     "team": "Team",
+    "vacancies": "Vacancies",
     "news": "News & announcements",
     "financing": "Financing",
     "schemes": "Certification schemes",
@@ -298,7 +299,81 @@
     "deptSpecialists": "Specialists",
     "contactTitle": "Contact",
     "relatedTitle": "Other specialists",
-    "emptyState": "Team members will appear here soon."
+    "emptyState": "Team members will appear here soon.",
+    "joinTitle": "Would you like to work with us?",
+    "joinLink": "See vacancies"
+  },
+  "vacancies": {
+    "title": "Vacancies",
+    "eyebrow": "Work at SQA Group",
+    "intro": "Open positions in the certification body, the testing laboratories and the administration. You can respond right here, with no registration.",
+    "all": "All vacancies",
+    "emptyTitle": "There are no open vacancies now",
+    "emptyText": "You can send your CV in advance. We will look at it when a suitable position opens.",
+    "duties": "Duties",
+    "requirements": "Requirements",
+    "conditions": "Conditions",
+    "salary": "Salary",
+    "salaryExact": "{from, number} UZS",
+    "salaryRange": "{from, number} – {to, number} UZS",
+    "salaryFrom": "from {from, number} UZS",
+    "salaryTo": "up to {to, number} UZS",
+    "salaryNone": "Discussed at the interview",
+    "salaryOpen": "Salary negotiable",
+    "salaryNote": "per month, before tax",
+    "employment": "Employment",
+    "employmentTypes": {
+      "full": "Full-time",
+      "part": "Part-time",
+      "temporary": "Temporary",
+      "internship": "Internship"
+    },
+    "experience": "Experience",
+    "experienceLevels": {
+      "none": "No experience needed",
+      "one": "1+ year",
+      "three": "3+ years",
+      "five": "5+ years"
+    },
+    "department": "Unit",
+    "departments": {
+      "certification": "Certification body",
+      "laboratory": "SQA testing laboratory",
+      "slab": "S-LAB testing laboratory",
+      "administration": "Administration"
+    },
+    "place": "Place of work",
+    "closes": "Last day to respond",
+    "closesShort": "Respond by {date}",
+    "respond": "Respond",
+    "closedTitle": "This vacancy is closed",
+    "closedText": "Responses are no longer accepted. See the other vacancies or send a general CV.",
+    "formTitle": "Respond to this vacancy",
+    "formText": "Your name, phone and a couple of sentences about yourself are enough. You can attach a CV as a file.",
+    "generalTitle": "No suitable vacancy?",
+    "generalText": "Send your CV. We will look at it when a suitable position opens.",
+    "storageNote": "Your CV is stored on the company's server in Uzbekistan. Only authorised SQA Group staff can see it. Write to info@sqa.uz and we will delete your data.",
+    "name": "Full name",
+    "phone": "Phone",
+    "email": "Email",
+    "optional": "optional",
+    "message": "Briefly about you and your experience",
+    "resume": "CV",
+    "resumePick": "Choose a file or drop it here",
+    "resumeHint": "PDF, DOCX, JPG or PNG, up to 5 MB",
+    "resumeRemove": "Remove the file",
+    "submit": "Send",
+    "sending": "Sending…",
+    "success": "We have received your response",
+    "successText": "If your experience fits, we will contact you by the phone or email you gave.",
+    "errors": {
+      "validation": "Check your name and phone, then tell us about yourself or attach a CV.",
+      "file-type": "This file does not fit. Please use PDF, DOCX, JPG or PNG.",
+      "file-size": "The file is larger than 5 MB. Please choose a smaller one.",
+      "rate-limit": "Too many attempts. Try again later or call us.",
+      "closed": "This vacancy is already closed.",
+      "failed": "We could not send it. Try again or call us."
+    }
   },
   "news": {
     "title": "News & announcements",
@@ -705,12 +780,13 @@
   },
   "consent": {
     "label": "I consent to Standart and Quality Assessment Group LLC processing my personal data to review this request and contact me, as set out in the <policy>Personal data policy</policy>. The data is not published or passed to third parties for their own purposes.",
+    "candidate": "I consent to Standart and Quality Assessment Group LLC processing my personal data to consider me for a job and contact me, as set out in the <policy>Personal data policy</policy>. The data is not published or passed to third parties for their own purposes.",
     "error": "Please confirm your consent to personal data processing."
   },
   "privacy": {
     "title": "Personal data policy",
     "intro": "This policy explains how personal data received through sqa.uz is processed under Law No. ZRU-547 of the Republic of Uzbekistan “On Personal Data”.",
-    "edition": "Version of 16 December 2026",
+    "edition": "Version of 23 December 2026",
     "sections": [
       {
         "title": "1. Owner and operator",
@@ -721,6 +797,7 @@
         "items": [
           "From the application form: full name, phone, email, organisation and the text of the request.",
           "From the complaint and appeal form: the same, plus postal address, applicant status, name for signature and the content of the submission.",
+          "From a response to a vacancy: full name, phone, email, what you tell us about yourself and the CV file.",
           "Site statistics: the page opened, the referring source, country, device type and an encrypted identifier that changes every day. IP addresses and browser data are not stored in plain form, and no tracking cookies are used."
         ]
       },
@@ -728,6 +805,7 @@
         "title": "3. Purposes",
         "items": [
           "to review your request or submission and reply to you;",
+          "to consider you for a vacancy and contact you;",
           "to conclude and perform the contract (public offer);",
           "to keep the record of submissions a certification body is required to keep;",
           "to analyse how the site works."
@@ -739,7 +817,7 @@
       },
       {
         "title": "5. Where and how long data is stored",
-        "text": "Data is stored on servers located in the Republic of Uzbekistan. Notice of a new request reaches the company mailbox through email services. Data is kept for as long as the purposes and the law require, then deleted."
+        "text": "Data is stored on servers located in the Republic of Uzbekistan. The CV file and what you tell us about yourself are not sent by email. Notice of a new request reaches the company mailbox through email services. Data is kept for as long as the purposes and the law require, then deleted."
       },
       {
         "title": "6. Third parties",

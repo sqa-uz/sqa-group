@@ -7,6 +7,7 @@ Next.js 16 App Router + TS, Tailwind v4 (tokens in `src/app/globals.css` `@theme
 - `src/app/[locale]/…` — public pages (server components, `revalidate = 3600` where DB-backed; admin actions call `revalidatePublic()` so edits show at once)
 - `src/app/admin/…` — non-localized admin, every page checks `auth()` and is `force-dynamic`
 - `src/lib/actions.ts` — ALL mutations as server actions; every action calls `requireAdmin()`
+- `src/lib/vacancies.ts` / `vacancyResponses.ts` — vacancies and the public response form. CVs are personal data: they live in the database (`VacancyResume`), leave it only through the signed-in admin download, and are never put in `public/uploads` or in an email
 - `src/lib/publish.ts` — translation-completeness rule; enforce on the server, never only in UI
 - `messages/{uz,ru,en}.json` — static page copy. DB translations handle dynamic content (staff/news/partners)
 - Storage: `src/lib/storage.ts` — local `public/uploads` (on the VDS `/srv/sqa/app/public/uploads`, git-ignored, served by nginx at `/api/media/`); Vercel Blob only if `BLOB_READ_WRITE_TOKEN` is set

@@ -26,7 +26,8 @@ Admin: `http://localhost:3000/admin` — credentials from `.env` (`ADMIN_EMAIL` 
 ## What's inside
 
 - **Public site** (uz default, ru, en): home, about, certification body, laboratories, team (+detail), news (+detail), financing, schemes, accreditation scopes ×2, appeals (with copyable template), contacts. All content per the client's page plan.
-- **Admin CMS**: staff / news / partners CRUD with UZ-RU-EN translation tabs, image upload, ordering, search, preview links, media library, dashboard.
+- **Vacancies**: list and detail pages with a response form (CV upload), managed in the admin; an expired vacancy leaves the site by itself.
+- **Admin CMS**: staff / news / vacancies / partners CRUD with UZ-RU-EN translation tabs, image upload, ordering, search, preview links, media library, dashboard.
 - **Publishing rule** (enforced server-side): an item cannot be published until uz, ru and en translations are complete. The admin shows per-locale completeness badges.
 - **Partner carousel**: two rows, opposite directions, pause on hover, seamless loop, static grid under `prefers-reduced-motion`.
 - **Signature design element**: guilloche accreditation ribbon with real O'ZAK registry data (MS.0052 / SL.0162).

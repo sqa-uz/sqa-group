@@ -44,6 +44,7 @@ const GROUPS: NavGroup[] = [
       { href: "/about", key: "about" },
       { href: "/structure", key: "structureShort" },
       { href: "/team", key: "team" },
+      { href: "/vacancies", key: "vacancies" },
       { href: "/financing", key: "financing" },
       { href: "/news", key: "news" },
     ],
