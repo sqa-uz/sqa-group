@@ -49,6 +49,7 @@ const GROUPS: NavGroup[] = [
     key: "groupClients",
     items: [
       { href: "/apply", key: "apply" },
+      { href: "/status", key: "status" },
       { href: "/verify", key: "verify" },
       { href: "/rules", key: "rules" },
       { href: OFFER_PDF, key: "offerTitle", external: true },
