@@ -9,11 +9,15 @@ const inputCls =
   "w-full rounded-card border border-line bg-paper px-4 py-3 text-base text-ink outline-none transition-colors focus:border-primary";
 const labelCls = "mb-1.5 block text-sm font-semibold";
 
-/** Application number and the sum from the picture; the answer comes from TRIS (see lib/tris.ts). */
-export default function StatusCheck() {
+/**
+ * Application number and the sum from the picture; the answer comes from TRIS (see lib/tris.ts).
+ * `later`: the picture is asked for only when the visitor turns to the form (home page).
+ */
+export default function StatusCheck({ later = false }: { later?: boolean }) {
   const t = useTranslations("status");
   const locale = useLocale();
   const [check, setCheck] = useState<Check | null | undefined>(undefined); // undefined: still loading
+  const [open, setOpen] = useState(!later);
   const [number, setNumber] = useState("");
   const [code, setCode] = useState("");
   const [pending, setPending] = useState(false);
@@ -24,12 +28,13 @@ export default function StatusCheck() {
     setCheck(await loadCheck());
   };
   useEffect(() => {
+    if (!open) return;
     let gone = false;
     loadCheck().then((next) => !gone && setCheck(next));
     return () => {
       gone = true;
     };
-  }, []);
+  }, [open]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -57,14 +62,14 @@ export default function StatusCheck() {
 
   return (
     <>
-      <form onSubmit={submit} className="card p-5 sm:p-7">
+      <form onSubmit={submit} onFocus={() => setOpen(true)} className="card p-5 sm:p-7">
         <label className="block">
           <span className={labelCls}>{t("number")}</span>
           <input name="number" required maxLength={40} inputMode="numeric" autoComplete="off" value={number} onChange={(e) => setNumber(e.target.value)} aria-describedby="status-hint" className={inputCls} />
         </label>
         <p id="status-hint" className="mt-1.5 text-sm text-ink-soft">{t("numberHint")}</p>
 
-        {check === null ? (
+        {!open ? null : check === null ? (
           <div role="alert" className="mt-5">
             <p>{t("offline")}</p>
             {elsewhere}
@@ -88,7 +93,7 @@ export default function StatusCheck() {
           </div>
         )}
 
-        <button type="submit" disabled={!check || pending} className="btn-press mt-6 w-full rounded-card bg-primary px-8 py-3.5 text-base font-semibold text-white transition-colors hover:bg-primary-bright disabled:opacity-60 sm:w-auto">
+        <button type="submit" disabled={(open && !check) || pending} className="btn-press mt-6 w-full rounded-card bg-primary px-8 py-3.5 text-base font-semibold text-white transition-colors hover:bg-primary-bright disabled:opacity-60 sm:w-auto">
           {pending ? t("asking") : t("show")}
         </button>
         <p className="mt-4 text-sm leading-relaxed text-ink-soft">{t("privacy")}</p>

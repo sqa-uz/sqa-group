@@ -47,3 +47,14 @@ test("without TRIS it points to the official page and the phone", async ({ page 
   await expect(page.getByText("ТРИС сейчас не отвечает")).toBeVisible();
   await expect(page.getByRole("link", { name: "Проверить на сайте ТРИС" })).toHaveAttribute("href", "https://tris.uz/certificate-phase");
 });
+
+test("the home page asks TRIS only when the visitor turns to the form", async ({ page }) => {
+  let asked = 0;
+  page.on("request", (r) => r.url().startsWith("https://api.tris.uz/") && asked++);
+  await tris(page, { status: 200, json: { data: [{ name_uz: "Sinov", is_completed: false, is_current: true }] } });
+  await page.goto("/ru");
+  await expect(page.locator("#status form")).toBeVisible();
+  expect(asked).toBe(0);
+  await fill(page);
+  await expect(page.locator('#status [aria-current="step"]')).toContainText("Sinov");
+});
