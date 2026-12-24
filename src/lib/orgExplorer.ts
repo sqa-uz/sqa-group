@@ -71,10 +71,10 @@ export const NODES: Record<string, OrgNode> = {
   director: { type: "director", icon: "director" },
   partners: { type: "external", icon: "partner" },
   accounting: { type: "support", icon: "accounting", staff: 2 },
-  "lab-sqa": { type: "unit", icon: "lab", code: "O'ZAK.SL.0162", page: "/laboratories/sqa" },
-  organ: { type: "unit", icon: "organ", code: "O'ZAK.MS.0052", page: "/certification-body" },
+  "lab-sqa": { type: "unit", icon: "lab", code: "O'ZAK.SL.0162", page: "/accreditation/laboratories#sqa" },
+  organ: { type: "unit", icon: "organ", code: "O'ZAK.MS.0052", page: "/accreditation/certification" },
   quality: { type: "unit", icon: "quality" },
-  "s-lab": { type: "unit", icon: "lab", code: "O'ZAK.SL.0437", page: "/laboratories/s-lab" },
+  "s-lab": { type: "unit", icon: "lab", code: "O'ZAK.SL.0437", page: "/accreditation/laboratories#s-lab" },
   hr: { type: "support", icon: "hr", staff: 1 },
 
   // certification body (annex A of SQA.MS-N)

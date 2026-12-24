@@ -25,6 +25,7 @@ export default async function WhatWeCertifyPage({
   await guardPage("what-we-certify");
   const t = await getTranslations("products");
   const tn = await getTranslations("nav");
+  const ta = await getTranslations("accreditation");
   const names = locale === "zh" ? ((await import("@/data/certification-scope.zh.json")).default as unknown as ScopeNames) : undefined;
 
   return (
@@ -48,7 +49,7 @@ export default async function WhatWeCertifyPage({
             {tn("apply")} →
           </Link>
           <Link href="/accreditation/certification" className="rounded-card border border-white/60 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10">
-            {tn("accreditationCertification")}
+            {ta("scopeTitle")}
           </Link>
         </div>
       </div>

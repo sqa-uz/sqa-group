@@ -9,7 +9,7 @@ type Item = { key: "management" | "export" | "mark"; title: string; text: string
 const HREF: Record<Item["key"], string> = {
   management: "/apply",
   export: "/apply",
-  mark: "/schemes",
+  mark: "/accreditation/schemes",
 };
 
 const ICON: Record<Item["key"], string> = {

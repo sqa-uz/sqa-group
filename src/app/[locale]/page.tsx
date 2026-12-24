@@ -78,7 +78,7 @@ const DOC_ROWS = [
     ],
   },
   {
-    href: "/schemes",
+    href: "/accreditation/schemes",
     title: "schemesTitle",
     teaser: "schemesTeaser",
     icon: "M4 5h6v5H4zM14 14h6v5h-6zM7 10v3a2 2 0 0 0 2 2h5M14 5h6v5h-6zM17 10v4",
@@ -216,7 +216,7 @@ export default async function HomePage({
           {/* certification body: full-bleed photo with the text laid over it */}
           <Reveal className="lg:row-span-2">
             <Link
-              href="/certification-body"
+              href="/accreditation/certification"
               className="t-learn card card-hover group relative flex h-full min-h-[380px] flex-col justify-end overflow-hidden border-0 text-white"
             >
               <Image
@@ -245,8 +245,8 @@ export default async function HomePage({
 
           {/* laboratories */}
           {[
-            { title: t("lab1CardTitle"), text: t("lab1CardText"), img: PHOTO.laboratory, unit: units[1], href: "/laboratories/sqa" },
-            { title: t("lab2CardTitle"), text: t("lab2CardText"), img: PHOTO.sLab, unit: units[2], href: "/laboratories/s-lab" },
+            { title: t("lab1CardTitle"), text: t("lab1CardText"), img: PHOTO.laboratory, unit: units[1], href: "/accreditation/laboratories#sqa" },
+            { title: t("lab2CardTitle"), text: t("lab2CardText"), img: PHOTO.sLab, unit: units[2], href: "/accreditation/laboratories#s-lab" },
           ].map((c, i) => (
             <Reveal key={c.title} delay={(i + 1) * 80}>
               <Link href={c.href} className="t-learn card card-hover group grid h-full overflow-hidden sm:grid-cols-[40%_1fr]">

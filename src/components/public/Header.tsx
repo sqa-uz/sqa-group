@@ -16,26 +16,21 @@ import { ACCREDITATION, OFFER_PDF } from "@/lib/company";
  * page toggles (hiddenHrefs) can remove it. `external` items are plain links (PDF).
  */
 type NavItem = { href: string; key: string; hint?: string; external?: boolean };
-type NavGroup = { key: string; items: NavItem[]; width?: string };
+type NavGroup = { key: string; items: NavItem[] };
 
 const GROUPS: NavGroup[] = [
   {
     key: "groupServices",
-    width: "w-80",
     items: [
-      { href: "/certification-body", key: "certificationBody", hint: ACCREDITATION.body },
-      { href: "/laboratories/sqa", key: "labSqa", hint: ACCREDITATION.labSqa },
-      { href: "/laboratories/s-lab", key: "labSlab", hint: ACCREDITATION.labSlab },
-      { href: "/laboratories", key: "labsAll" },
-      { href: "/schemes", key: "schemes" },
+      { href: "/what-we-certify", key: "products" },
     ],
   },
   {
     key: "accreditation",
     items: [
-      { href: "/accreditation/certification", key: "accreditationCertification" },
-      { href: "/accreditation/laboratories", key: "accreditationLaboratories" },
-      { href: "/what-we-certify", key: "products" },
+      { href: "/accreditation/certification", key: "accreditationCertification", hint: ACCREDITATION.body },
+      { href: "/accreditation/laboratories", key: "accreditationLaboratories", hint: `${ACCREDITATION.labSqa} · ${ACCREDITATION.labSlab}` },
+      { href: "/accreditation/schemes", key: "schemes" },
     ],
   },
   {
@@ -64,19 +59,17 @@ const GROUPS: NavGroup[] = [
 
 type MenuItem = { href: string; label: string; hint?: string; external?: boolean };
 
-/** Header drop-down ("Laboratories", "Accreditation"): click to open, closes on blur, Escape or choice. */
+/** Header drop-down ("Services", "Accreditation"): click to open, closes on blur, Escape or choice. */
 function NavDropdown({
   label,
   items,
   active,
   align = "right",
-  width = "w-72",
 }: {
   label: string;
   items: MenuItem[];
   active?: boolean;
   align?: "left" | "right";
-  width?: string;
 }) {
   const [open, setOpen] = useState(false);
   // Dropdown phase for the transitions-dev menu: open → closing (plays the close) → rest.
@@ -129,7 +122,7 @@ function NavDropdown({
       </button>
       <div
         data-origin={align === "right" ? "top-right" : "top-left"}
-        className={`t-dropdown absolute ${align === "right" ? "right-0" : "left-0"} top-full mt-2 ${width} rounded-card border border-line bg-paper p-2 shadow-card${
+        className={`t-dropdown absolute ${align === "right" ? "right-0" : "left-0"} top-full mt-2 w-72 rounded-card border border-line bg-paper p-2 shadow-card${
           open ? " is-open" : closing ? " is-closing" : ""
         }`}
       >
@@ -238,7 +231,6 @@ export default function Header({ hiddenHrefs = [], weather = null }: { hiddenHre
               label={t(g.key)}
               active={g.items.some((item) => !item.external && isActive(item.href))}
               align={i < 2 ? "left" : "right"}
-              width={g.width}
               items={g.items.map((item) => ({ href: item.href, label: t(item.key), hint: item.hint, external: item.external }))}
             />
           ))}

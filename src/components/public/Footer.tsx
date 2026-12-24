@@ -7,8 +7,8 @@ import { ACCREDITATION, COMPANY, OFFER_PDF, PHONE_MAIN, PHONE_MAIN_TEL } from "@
 const NAV = [
   { href: "/about", key: "about" },
   { href: "/structure", key: "structure" },
-  { href: "/certification-body", key: "certificationBody" },
-  { href: "/laboratories", key: "laboratories" },
+  { href: "/accreditation/certification", key: "accreditationCertification" },
+  { href: "/accreditation/laboratories", key: "accreditationLaboratories" },
   { href: "/what-we-certify", key: "products" },
   { href: "/team", key: "team" },
   { href: "/vacancies", key: "vacancies" },
@@ -20,7 +20,7 @@ const NAV = [
 const DOCS = [
   { href: OFFER_PDF, key: "offerTitle", external: true },
   { href: "/rules", key: "rules" },
-  { href: "/schemes", key: "schemes" },
+  { href: "/accreditation/schemes", key: "schemes" },
   { href: "/verify", key: "verify" },
   { href: "/appeals", key: "appeals" },
   { href: "/privacy", key: "privacy" },

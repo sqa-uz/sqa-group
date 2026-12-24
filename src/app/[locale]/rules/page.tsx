@@ -54,7 +54,7 @@ export default async function RulesPage({ params }: { params: Promise<{ locale: 
         <a href={OFFER_PDF} target="_blank" rel="noopener" className="rounded-card border border-primary/40 px-4 py-2 font-semibold text-primary hover:bg-primary hover:text-white">
           {tn("offerTitle")}
         </a>
-        <Link href="/schemes" className="rounded-card border border-line px-4 py-2 font-semibold text-ink hover:border-primary hover:text-primary">
+        <Link href="/accreditation/schemes" className="rounded-card border border-line px-4 py-2 font-semibold text-ink hover:border-primary hover:text-primary">
           {tn("schemes")}
         </Link>
         <Link href="/appeals" className="rounded-card border border-line px-4 py-2 font-semibold text-ink hover:border-primary hover:text-primary">
