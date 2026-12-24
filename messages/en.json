@@ -119,68 +119,15 @@
   },
   "export": {
     "title": "Certification for export to the USA, Europe and China",
-    "text": "We help companies in Uzbekistan obtain the documents these markets ask for. You deal with us in Tashkent, and the certificate is issued by a body recognised in the importing country.",
-    "origin": "Tashkent",
-    "markets": [
-      {
-        "id": "us",
-        "name": "USA",
-        "short": "FDA, CPC, UL",
-        "docs": [
-          {
-            "name": "FDA facility registration",
-            "text": "for food producers"
-          },
-          {
-            "name": "CPC or GCC certificate",
-            "text": "for children's products and goods under CPSC rules"
-          },
-          {
-            "name": "UL or another NRTL mark",
-            "text": "for electrical equipment"
-          }
-        ]
-      },
-      {
-        "id": "eu",
-        "name": "Europe",
-        "short": "CE, EN",
-        "docs": [
-          {
-            "name": "CE marking and EU declaration of conformity",
-            "text": "for machinery, toys, building products"
-          },
-          {
-            "name": "Technical file and test reports",
-            "text": "the basis of the declaration"
-          },
-          {
-            "name": "Responsible person in the EU",
-            "text": "for consumer products"
-          }
-        ]
-      },
-      {
-        "id": "cn",
-        "name": "China",
-        "short": "CCC, GACC",
-        "docs": [
-          {
-            "name": "CCC certificate",
-            "text": "for goods on the mandatory list"
-          },
-          {
-            "name": "GACC registration",
-            "text": "for food producers"
-          },
-          {
-            "name": "Label in Chinese",
-            "text": "for packaged food"
-          }
-        ]
-      }
-    ],
-    "hint": "The set of documents depends on the product. Send us its name and HS code, and we will tell you what is needed.",
+    "text": "You deal with us in Tashkent, and the certificate is issued by a body recognised in the importing country.",
+    "places": {
+      "home": "Tashkent",
+      "us": "USA",
+      "eu": "Europe",
+      "cn": "China"
+    },
+    "help": "We help with documents and certification",
+    "hint": "Send us the product name and HS code, and we will tell you what is needed.",
     "cta": "Find out which documents you need"
   },
   "about": {
