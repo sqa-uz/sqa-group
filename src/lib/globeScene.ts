@@ -184,9 +184,9 @@ export function startGlobe(host: HTMLElement): GlobeScene {
   });
   size.observe(host);
 
-  const seen = new IntersectionObserver(([entry]) => {
+  const seen = new IntersectionObserver((entries) => {
     cancelAnimationFrame(raf);
-    if (!entry.isIntersecting || still) return;
+    if (!entries[entries.length - 1].isIntersecting || still) return; // the last one is the state now
     before = performance.now();
     raf = requestAnimationFrame(step);
   });

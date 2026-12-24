@@ -21,8 +21,8 @@ export default function ExportGlobe({ names }: { names: Record<MarketId | "home"
     if (!host) return;
     // thousands of dots take a moment to place: that waits until the visitor comes near
     const near = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return; // a busy page reports several changes at once
         near.disconnect();
         scene.current = startGlobe(host);
       },
