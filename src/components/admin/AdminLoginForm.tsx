@@ -18,7 +18,7 @@ export default function AdminLoginForm({ locale }: { locale: AdminLocale }) {
     <div className="flex min-h-screen items-center justify-center px-4">
       <div className="card w-full max-w-sm bg-white p-8">
         <div className="flex flex-col items-center">
-          <Image src="/images/logo/logo-black.jpg" alt="SQA Group" width={64} height={64} className="rounded-card" />
+          <Image src="/images/logo/logo-navy.png" alt="SQA Group" width={64} height={64} className="rounded-card" />
           <h1 className="mt-4 text-lg font-bold">{t.auth.title}</h1>
           <div className="mt-4 flex items-center rounded-card border border-line bg-paper p-0.5" role="group" aria-label="Language">
             {requiredLocales.map((nextLocale) => (

@@ -35,7 +35,7 @@ export default function AdminShell({
         {/* Two rows: nine sections in Russian do not fit beside the logo and the account. */}
         <div className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-between gap-x-4 px-4">
           <Link href={adminHref("/admin", locale)} className="flex h-12 items-center gap-2.5">
-            <Image src="/images/logo/logo-black.jpg" alt="" width={30} height={30} className="rounded-[5px]" />
+            <Image src="/images/logo/logo-navy.png" alt="" width={30} height={30} className="rounded-[5px]" />
             <span className="text-sm font-bold">SQA Admin</span>
           </Link>
           <nav className="order-last -mx-3 flex w-[calc(100%+1.5rem)] gap-1 overflow-x-auto pb-2">

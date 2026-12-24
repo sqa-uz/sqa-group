@@ -218,7 +218,7 @@ export default function Header({ hiddenHrefs = [], weather = null }: { hiddenHre
     <header className="relative border-b border-line bg-paper/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-4 px-4">
         <Link href="/" className="flex items-center gap-3" aria-label={tc("companyName")}>
-          <Image src="/images/logo/logo-black.jpg" alt="" width={48} height={48} className="rounded-[2px]" priority />
+          <Image src="/images/logo/logo-navy.png" alt="" width={48} height={48} className="rounded-[2px]" priority />
           <span className="text-[13px] font-bold leading-tight max-sm:hidden sm:text-sm">
             Standart and Quality
             <br />

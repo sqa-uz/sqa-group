@@ -63,7 +63,7 @@ export default function Footer({ hiddenHrefs = [] }: { hiddenHrefs?: string[] })
       <div className="mx-auto grid max-w-[1200px] gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <div className="flex items-center gap-3">
-            <Image src="/images/logo/logo-black.jpg" alt="" width={44} height={44} className="rounded-[2px] ring-1 ring-white/20" />
+            <Image src="/images/logo/logo-navy.png" alt="" width={44} height={44} className="rounded-[2px] ring-1 ring-white/20" />
             <span className="text-sm font-bold leading-tight text-white">
               Standart and Quality
               <br />
