@@ -571,7 +571,8 @@
     "cta": "Sertifikat kerakmi? Qo'ng'iroq qiling yoki so'rov yuboring.",
     "docsTitle": "Hujjatlar",
     "mapLink": "Xaritada ochish",
-    "stir": "STIR"
+    "stir": "STIR",
+    "noCopy": "Ushbu sayt dizayni, matnlari va kodi mualliflik huquqi bilan himoyalangan. SQA Groupning yozma ruxsatisiz ulardan nusxa olish, sayt ko'rinishini takrorlash va ularni boshqa loyihalarda, jumladan sun'iy intellekt yordamida ishlatish taqiqlanadi. Matnlardan sqa.uz saytiga havola bilan iqtibos keltirish mumkin."
   },
   "admin": {
     "loginTitle": "Administrator kirishi"

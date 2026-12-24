@@ -43,6 +43,8 @@ export async function generateMetadata({
     },
     description: t("heroText"),
     metadataBase: new URL(SITE_URL),
+    // the notice in the footer once more for programs; tdm-reservation: text and data mining rights are reserved (W3C TDMRep)
+    other: { copyright: (await getTranslations({ locale, namespace: "footer" }))("noCopy"), "tdm-reservation": "1" },
   };
 }
 

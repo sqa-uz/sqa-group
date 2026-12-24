@@ -96,9 +96,9 @@ const NEWS = [
       body: "\"Standart and Quality Assessment Group\" MChJ sertifikatlash organi O'ZAK.MS.0052 raqamli guvohnoma asosida O'z DSt ISO/IEC 17065:2015 standarti bo'yicha akkreditatsiyalangan. Guvohnoma 2027 yil 11 yanvargacha amal qiladi.\nSinov laboratoriyamiz esa O'ZAK.SL.0162 raqamli guvohnoma asosida O'z DSt ISO/IEC 17025:2019 standarti bo'yicha akkreditatsiyalangan bo'lib, guvohnoma 2027 yil 10 yanvargacha amal qiladi.\nAkkreditatsiya holatini O'zbekiston akkreditatsiya markazining rasmiy sayti akkred.uz orqali tekshirishingiz mumkin.",
     },
     ru: {
-      title: "Наши аттестаты аккредитации действуют до 2027 года",
-      summary: "Аттестаты O'ZAK органа по сертификации и испытательной лаборатории действительны.",
-      body: "Орган по сертификации ООО «Standart and Quality Assessment Group» аккредитован по стандарту O'z DSt ISO/IEC 17065:2015 на основании аттестата O'ZAK.MS.0052. Аттестат действует до 11 января 2027 года.\nИспытательная лаборатория аккредитована по стандарту O'z DSt ISO/IEC 17025:2019 на основании аттестата O'ZAK.SL.0162, который действует до 10 января 2027 года.\nСтатус аккредитации можно проверить на официальном сайте Центра аккредитации Узбекистана akkred.uz.",
+      title: "Наши свидетельства об аккредитации действуют до 2027 года",
+      summary: "Свидетельства O'ZAK органа по сертификации и испытательной лаборатории действительны.",
+      body: "Орган по сертификации ООО «Standart and Quality Assessment Group» аккредитован по стандарту O'z DSt ISO/IEC 17065:2015 на основании свидетельства O'ZAK.MS.0052. Свидетельство действует до 11 января 2027 года.\nИспытательная лаборатория аккредитована по стандарту O'z DSt ISO/IEC 17025:2019 на основании аттестата O'ZAK.SL.0162, который действует до 10 января 2027 года.\nСтатус аккредитации можно проверить на официальном сайте Центра аккредитации Узбекистана akkred.uz.",
     },
     en: {
       title: "Our accreditation certificates are valid until 2027",
