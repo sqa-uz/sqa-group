@@ -7,8 +7,8 @@ import { ACCREDITATION, COMPANY, OFFER_PDF, PHONE_MAIN, PHONE_MAIN_TEL } from "@
 const NAV = [
   { href: "/about", key: "about" },
   { href: "/structure", key: "structure" },
-  { href: "/certification-body", key: "certificationBody" },
-  { href: "/laboratories", key: "laboratories" },
+  { href: "/accreditation/certification", key: "accreditationCertification" },
+  { href: "/accreditation/laboratories", key: "accreditationLaboratories" },
   { href: "/what-we-certify", key: "products" },
   { href: "/team", key: "team" },
   { href: "/vacancies", key: "vacancies" },
@@ -20,7 +20,7 @@ const NAV = [
 const DOCS = [
   { href: OFFER_PDF, key: "offerTitle", external: true },
   { href: "/rules", key: "rules" },
-  { href: "/schemes", key: "schemes" },
+  { href: "/accreditation/schemes", key: "schemes" },
   { href: "/verify", key: "verify" },
   { href: "/appeals", key: "appeals" },
   { href: "/privacy", key: "privacy" },
@@ -51,7 +51,7 @@ export default function Footer({ hiddenHrefs = [] }: { hiddenHrefs?: string[] })
             {!hidden.has("/apply") && (
               <Link
                 href="/apply"
-                className="whitespace-nowrap rounded-card bg-white px-5 py-2.5 text-sm font-semibold text-[#2003bd] transition-colors hover:bg-[#f2f4fb]"
+                className="whitespace-nowrap rounded-card bg-white px-5 py-2.5 text-sm font-semibold text-night transition-colors hover:bg-[#f2f4fb]"
               >
                 {tn("request")} →
               </Link>

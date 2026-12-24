@@ -19,24 +19,19 @@
   "nav": {
     "home": "首页",
     "about": "关于我们",
-    "certificationBody": "认证机构",
     "products": "可认证产品",
-    "laboratories": "实验室",
     "team": "团队",
     "vacancies": "招聘职位",
     "news": "新闻与公告",
     "financing": "资金来源",
     "schemes": "认证方案",
     "accreditation": "认可资质",
-    "accreditationCertification": "认证机构认可范围",
-    "accreditationLaboratories": "实验室认可范围",
+    "accreditationCertification": "认证机构",
+    "accreditationLaboratories": "检测实验室",
     "appeals": "申诉与投诉",
     "contacts": "联系我们",
     "apply": "提交申请",
     "request": "立即咨询",
-    "labSqa": "SQA 检测实验室",
-    "labSlab": "S-LAB 检测实验室",
-    "labsAll": "全部实验室",
     "structure": "组织架构",
     "structureShort": "组织架构",
     "offer": "公开要约",
@@ -49,7 +44,8 @@
     "privacy": "个人数据政策",
     "requisites": "公司信息",
     "call": "致电我们",
-    "respond": "投递简历"
+    "respond": "投递简历",
+    "export": "出口认证"
   },
   "home": {
     "metaTitle": "SQA Group — 乌兹别克斯坦产品认证与检测",
@@ -121,6 +117,72 @@
     "ribbonLabSlab": "S-LAB 检测实验室",
     "searchShowAll": "显示全部"
   },
+  "export": {
+    "title": "出口认证：美国、欧洲和中国",
+    "text": "我们协助乌兹别克斯坦企业办理进入这些市场所需的文件。您在塔什干与我们联系，证书由进口国认可的机构签发。",
+    "origin": "塔什干",
+    "markets": [
+      {
+        "id": "us",
+        "name": "美国",
+        "short": "FDA、CPC、UL",
+        "docs": [
+          {
+            "name": "FDA 食品企业注册",
+            "text": "适用于食品企业"
+          },
+          {
+            "name": "CPC 或 GCC 证书",
+            "text": "适用于儿童用品及受 CPSC 法规监管的商品"
+          },
+          {
+            "name": "UL 或其他 NRTL 认证标志",
+            "text": "适用于电气设备"
+          }
+        ]
+      },
+      {
+        "id": "eu",
+        "name": "欧洲",
+        "short": "CE、EN",
+        "docs": [
+          {
+            "name": "CE 标志和欧盟符合性声明",
+            "text": "适用于机械、玩具和建筑产品"
+          },
+          {
+            "name": "技术文件和检测报告",
+            "text": "符合性声明的依据"
+          },
+          {
+            "name": "欧盟境内责任人",
+            "text": "适用于消费品"
+          }
+        ]
+      },
+      {
+        "id": "cn",
+        "name": "中国",
+        "short": "CCC、GACC",
+        "docs": [
+          {
+            "name": "CCC 证书",
+            "text": "适用于强制性产品认证目录内的商品"
+          },
+          {
+            "name": "海关总署（GACC）注册",
+            "text": "适用于食品生产企业"
+          },
+          {
+            "name": "中文标签",
+            "text": "适用于预包装食品"
+          }
+        ]
+      }
+    ],
+    "hint": "所需文件因商品而异。请告诉我们商品名称和HS编码，我们会说明需要哪些文件。",
+    "cta": "了解需要哪些文件"
+  },
   "about": {
     "title": "关于我们",
     "intro": "Standart and Quality Assessment Group LLC（SQA Group）是位于塔什干的合格评定公司，自2013年起开展业务，设有一个产品认证机构和两家获得认可的检测实验室。",
@@ -137,7 +199,7 @@
         "standard": "O'z DSt ISO/IEC 17065:2015",
         "text": "对乌兹别克斯坦国产产品和进口产品开展强制性和自愿性认证。",
         "valid": "证书有效期至2027年1月11日",
-        "href": "/certification-body"
+        "href": "/accreditation/certification"
       },
       {
         "title": "SQA 检测实验室",
@@ -145,7 +207,7 @@
         "standard": "O'z DSt ISO/IEC 17025:2019",
         "text": "为产品认证检测和测量样品。",
         "valid": "证书有效期至2027年1月10日",
-        "href": "/laboratories/sqa"
+        "href": "/accreditation/laboratories#sqa"
       },
       {
         "title": "S-LAB 检测实验室",
@@ -153,7 +215,7 @@
         "standard": "O'z DSt ISO/IEC 17025:2019",
         "text": "集团第二家获得认可的检测实验室。",
         "valid": "证书有效期至2031年5月11日",
-        "href": "/laboratories/s-lab"
+        "href": "/accreditation/laboratories#s-lab"
       }
     ],
     "groupsEyebrow": "认可范围",
@@ -253,41 +315,6 @@
         "text": "第二家实验室 S-LAB（O'ZAK.SL.0437）加入，认可范围涵盖188种产品，与欧洲合作伙伴开展合作"
       }
     ]
-  },
-  "certificationBody": {
-    "title": "认证机构",
-    "intro": "产品认证机构依据 O'z DSt ISO/IEC 17065:2015 开展工作，已获得认可，证书编号 O'ZAK.MS.0052。",
-    "scopeTitle": "业务范围",
-    "scopeText": "本机构对认可范围内的产品类别开展强制性和自愿性认证，工作包括审核文件、抽取样品、组织检测、合格评定和签发证书。",
-    "impartialityTitle": "公正性保证",
-    "impartialityText": "作出认证决定时不受商业、财务或其他压力影响。我们定期分析影响公正性的风险，并予以消除。",
-    "processTitle": "认证步骤",
-    "step1": "提交申请和审核文件",
-    "step2": "抽取样品和确认产品",
-    "step3": "在获得认可的实验室检测",
-    "step4": "评价结果和作出决定",
-    "step5": "签发证书",
-    "downloadScope": "下载认可范围（PDF，原文）",
-    "structureLink": "组织架构"
-  },
-  "laboratories": {
-    "title": "检测实验室",
-    "intro": "公司设有两家检测实验室，配备现代化仪器，由具备资质的专业人员开展工作。",
-    "lab1Title": "SQA 检测实验室",
-    "lab1Text": "依据 O'z DSt ISO/IEC 17025:2019 获得认可（证书编号 O'ZAK.SL.0162），对认可范围内的产品进行检测和测量。",
-    "lab1Badge": "O'ZAK.SL.0162",
-    "lab2Title": "S-LAB 检测实验室",
-    "lab2Text": "我们的第二家检测实验室，依据 O'z DSt ISO/IEC 17025:2019 获得认可（证书编号 O'ZAK.SL.0437），对其他产品类别进行检测和测量。",
-    "lab2Badge": "O'ZAK.SL.0437",
-    "downloadCert": "下载证书",
-    "equipmentTitle": "为什么选择我们的实验室",
-    "eq1": "经认可的检测方法",
-    "eq2": "测量仪器具有计量溯源性",
-    "eq3": "结果公正、准确",
-    "eq4": "短时间内出具正式检测报告",
-    "allLabs": "全部实验室",
-    "otherLab": "我们的另一家实验室",
-    "structureLink": "组织架构"
   },
   "team": {
     "title": "我们的团队",
@@ -488,16 +515,37 @@
     "sourceLetter": "乌兹别克斯坦技术监管署2026年10月5日第04-16-4581号函"
   },
   "accreditation": {
-    "certTitle": "认证机构认可范围",
-    "certIntro": "认证机构已获得认可，证书编号 O'ZAK.MS.0052。认可范围是证书不可分割的组成部分。",
-    "certText": "认可范围内产品类别的完整清单见正式证书的附件，您可以下载该文件，或在 akkred.uz 核实。",
-    "labTitle": "实验室认可范围",
-    "labIntro": "SQA 检测实验室的认可证书编号为 O'ZAK.SL.0162，S-LAB 检测实验室的认可证书编号为 O'ZAK.SL.0437。各实验室的认可范围规定了可开展的检测类型和方法。",
-    "labText": "两家实验室可采用的检测方法列于各自正式认可证书的附件。您可以在下方查看和下载两份证书，或在 akkred.uz 核实。",
+    "tabCertification": "认证机构",
+    "tabLaboratories": "检测实验室",
+    "tabSchemes": "认证方案",
+    "certTitle": "认证机构",
+    "certMeta": "认证机构及认可范围",
+    "certIntro": "产品认证机构依据 O'z DSt ISO/IEC 17065:2015 开展工作，已获得认可，证书编号 O'ZAK.MS.0052。",
+    "scopeTitle": "认可范围",
+    "scopeText": "本机构对认可范围内的产品类别开展强制性和自愿性认证，工作包括审核文件、抽取样品、组织检测、合格评定和签发证书。产品类别的完整清单见证书附件。",
+    "downloadScope": "下载认可范围（PDF，原文）",
+    "impartialityTitle": "公正性保证",
+    "impartialityText": "作出认证决定时不受商业、财务或其他压力影响。我们定期分析影响公正性的风险，并予以消除。",
+    "processTitle": "认证步骤",
+    "step1": "提交申请和审核文件",
+    "step2": "抽取样品和确认产品",
+    "step3": "在获得认可的实验室检测",
+    "step4": "评价结果和作出决定",
+    "step5": "签发证书",
+    "labTitle": "检测实验室",
+    "labMeta": "检测实验室及认可范围",
+    "labIntro": "公司设有两家检测实验室，配备现代化仪器，由具备资质的专业人员开展工作。各实验室的检测方法见其认可范围。",
     "labOneTitle": "SQA 检测实验室",
-    "labOneText": "采用认可范围内的方法检测产品样品，并根据结果出具正式检测报告。",
+    "labOneText": "采用认可范围内的方法对产品样品进行检测和测量，并根据结果出具正式检测报告。",
     "labTwoTitle": "S-LAB 检测实验室",
-    "labTwoText": "我们的第二家获得认可的检测实验室，依据 O'z DSt ISO/IEC 17025:2019 开展工作。",
+    "labTwoText": "我们的第二家获得认可的检测实验室，对其他产品类别进行检测和测量。",
+    "labScope": "认可范围（PDF，原文）",
+    "whyTitle": "为什么选择我们的实验室",
+    "why1": "经认可的检测方法",
+    "why2": "测量仪器具有计量溯源性",
+    "why3": "结果公正、准确",
+    "why4": "短时间内出具正式检测报告",
+    "structureLink": "组织架构",
     "downloadCert": "查看证书",
     "verifyTitle": "官方核实",
     "verifyText": "认可状态可在乌兹别克斯坦认可中心官方网站核实：",
@@ -591,6 +639,7 @@
     "opt1": "产品认证",
     "opt2": "实验室检测",
     "opt3": "获证后监督",
+    "opt5": "出口文件",
     "opt4": "其他／咨询",
     "message": "产品和需求说明 *",
     "submit": "提交申请",
@@ -647,9 +696,9 @@
       },
       {
         "key": "export",
-        "title": "出口欧洲",
-        "text": "为乌兹别克斯坦和中亚各国的出口商办理进入欧洲市场所需的证书和许可文件。我们与欧洲合作伙伴协作：您在塔什干与我们联系，欧洲方面的工作由我们处理。",
-        "link": "立即咨询"
+        "title": "出口美国、欧洲和中国",
+        "text": "我们协助乌兹别克斯坦和中亚各国的出口商办理证书和许可文件。您在塔什干与我们联系，证书由进口国认可的机构签发。",
+        "link": "了解需要哪些文件"
       },
       {
         "key": "mark",

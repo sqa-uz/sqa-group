@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import SuccessCheck from "./SuccessCheck";
 import ConsentCheckbox from "./ConsentCheckbox";
@@ -14,6 +14,14 @@ export default function ApplicationForm({ defaultService }: { defaultService?: s
   const tConsent = useTranslations("consent");
   const locale = useLocale();
   const [state, action, pending] = useActionState<LeadState | undefined, FormData>(submitApplication, undefined);
+  const service = useRef<HTMLSelectElement>(null);
+
+  // /apply?service=export: a link can choose the service (the page itself stays static)
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("service");
+    const option = [...(service.current?.options ?? [])].find((o) => o.value === wanted);
+    if (option) option.selected = true;
+  }, []);
 
   if (state?.ok) {
     return (
@@ -51,10 +59,11 @@ export default function ApplicationForm({ defaultService }: { defaultService?: s
 
       <label className="block">
         <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-ink-soft">{t("serviceType")}</span>
-        <select name="serviceType" required defaultValue={defaultService ?? "certification"} className={inputCls}>
+        <select ref={service} name="serviceType" required defaultValue={defaultService ?? "certification"} className={inputCls}>
           <option value="certification">{t("opt1")}</option>
           <option value="testing">{t("opt2")}</option>
           <option value="surveillance">{t("opt3")}</option>
+          <option value="export">{t("opt5")}</option>
           <option value="other">{t("opt4")}</option>
         </select>
       </label>

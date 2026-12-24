@@ -78,7 +78,7 @@ export default function VacancyForm({ vacancy, locale }: { vacancy?: VacancyData
           <p>{t.closesAtHint}</p>
         </div>
         <label className="mt-5 flex items-center gap-2">
-          <input type="checkbox" name="published" defaultChecked={published} className="h-4 w-4 accent-[#2003bd]" />
+          <input type="checkbox" name="published" defaultChecked={published} className="h-4 w-4 accent-primary" />
           <span className="text-sm font-semibold">{messages.common.showOnSite}</span>
         </label>
       </div>

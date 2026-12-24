@@ -120,7 +120,7 @@ async function notifyCompany({ title, name, phone, hasFile }: { title: string | 
     ].join("\n"),
     html: `
       <div style="font-family:Arial,sans-serif;line-height:1.55;color:#1f2937">
-        <h2 style="margin:0 0 12px;color:#2003bd">Sayt orqali ish izlovchidan yangi ariza keldi</h2>
+        <h2 style="margin:0 0 12px;color:#1a2158">Sayt orqali ish izlovchidan yangi ariza keldi</h2>
         <table style="border-collapse:collapse;width:100%;max-width:680px"><tbody>
           ${rows
             .map(

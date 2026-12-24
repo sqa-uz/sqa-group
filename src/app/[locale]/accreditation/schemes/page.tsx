@@ -4,6 +4,7 @@ import { guardPage } from "@/lib/pageSettings";
 import { Link } from "@/i18n/navigation";
 import Reveal from "@/components/public/Reveal";
 import SectionHeading from "@/components/public/SectionHeading";
+import AccreditationTabs from "@/components/public/AccreditationTabs";
 
 /**
  * Schemes of paragraph 93 of the Regulation on product certification
@@ -39,7 +40,7 @@ function schemeCode(key: string, locale: string) {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "schemes" });
-  return pageMetadata(locale, "/schemes", { title: t("title"), description: t("intro") });
+  return pageMetadata(locale, "/accreditation/schemes", { title: t("title"), description: t("intro") });
 }
 
 export default async function SchemesPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -51,7 +52,8 @@ export default async function SchemesPage({ params }: { params: Promise<{ locale
   const validity = t.raw("validity") as { title: string; text: string }[];
 
   return (
-    <div className="mx-auto max-w-[1200px] px-4 py-14">
+    <div className="mx-auto max-w-[1200px] px-4 pb-14 pt-6">
+      <AccreditationTabs active="schemes" />
       <Reveal>
         <h1 className="text-3xl font-black tracking-tight sm:text-4xl">{t("title")}</h1>
         <p className="mt-4 max-w-3xl text-lg leading-relaxed text-ink-soft">{t("intro")}</p>

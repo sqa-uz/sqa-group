@@ -19,24 +19,19 @@
   "nav": {
     "home": "Bosh sahifa",
     "about": "Biz haqimizda",
-    "certificationBody": "Sertifikatlash organi",
     "products": "Nimalarni sertifikatlaymiz",
-    "laboratories": "Laboratoriyalar",
     "team": "Jamoa",
     "vacancies": "Vakansiyalar",
     "news": "Yangiliklar va e'lonlar",
     "financing": "Moliyalashtirish",
     "schemes": "Sertifikatlash sxemalari",
     "accreditation": "Akkreditatsiya",
-    "accreditationCertification": "Sertifikatlash organi sohasi",
-    "accreditationLaboratories": "Laboratoriyalar sohasi",
+    "accreditationCertification": "Sertifikatlash organi",
+    "accreditationLaboratories": "Sinov laboratoriyalari",
     "appeals": "Shikoyat va takliflar",
     "contacts": "Aloqa",
     "apply": "Ariza berish",
     "request": "So'rov yuborish",
-    "labSqa": "SQA sinov laboratoriyasi",
-    "labSlab": "S-LAB sinov laboratoriyasi",
-    "labsAll": "Barcha laboratoriyalar",
     "structure": "Tashkiliy tuzilma",
     "structureShort": "Tuzilma",
     "offer": "Oferta",
@@ -49,7 +44,8 @@
     "privacy": "Shaxsga doir ma'lumotlar siyosati",
     "requisites": "Rekvizitlar",
     "call": "Qo'ng'iroq qilish",
-    "respond": "Rezyume yuborish"
+    "respond": "Rezyume yuborish",
+    "export": "Eksport uchun sertifikatlash"
   },
   "home": {
     "metaTitle": "SQA Group — Standart and Quality Assessment Group",
@@ -121,6 +117,72 @@
     "ribbonLabSlab": "S-LAB sinov laboratoriyasi",
     "searchShowAll": "Hammasini ko'rsatish"
   },
+  "export": {
+    "title": "AQSh, Yevropa va Xitoyga eksport uchun sertifikatlash",
+    "text": "O'zbekiston korxonalariga shu bozorlar uchun hujjat olishda yordam beramiz. Siz biz bilan Toshkentda ishlaysiz, sertifikatni esa import qiluvchi davlatda tan olingan organ beradi.",
+    "origin": "Toshkent",
+    "markets": [
+      {
+        "id": "us",
+        "name": "AQSh",
+        "short": "FDA, CPC, UL",
+        "docs": [
+          {
+            "name": "FDA ro'yxatidan o'tish",
+            "text": "oziq-ovqat korxonalari uchun"
+          },
+          {
+            "name": "CPC yoki GCC sertifikati",
+            "text": "bolalar tovarlari va CPSC qoidalariga kiradigan tovarlar uchun"
+          },
+          {
+            "name": "UL yoki boshqa NRTL laboratoriyasi belgisi",
+            "text": "elektr jihozlari uchun"
+          }
+        ]
+      },
+      {
+        "id": "eu",
+        "name": "Yevropa",
+        "short": "CE, EN",
+        "docs": [
+          {
+            "name": "CE belgisi va YeI muvofiqlik deklaratsiyasi",
+            "text": "texnika, o'yinchoqlar, qurilish materiallari uchun"
+          },
+          {
+            "name": "Texnik fayl va sinov bayonnomalari",
+            "text": "deklaratsiya shularga asoslanadi"
+          },
+          {
+            "name": "YeIdagi mas'ul shaxs",
+            "text": "iste'mol tovarlari uchun"
+          }
+        ]
+      },
+      {
+        "id": "cn",
+        "name": "Xitoy",
+        "short": "CCC, GACC",
+        "docs": [
+          {
+            "name": "CCC sertifikati",
+            "text": "majburiy ro'yxatdagi tovarlar uchun"
+          },
+          {
+            "name": "GACC ro'yxatidan o'tish",
+            "text": "oziq-ovqat ishlab chiqaruvchilar uchun"
+          },
+          {
+            "name": "Xitoy tilidagi yorliq",
+            "text": "qadoqlangan oziq-ovqat uchun"
+          }
+        ]
+      }
+    ],
+    "hint": "Hujjatlar to'plami tovarga bog'liq. Nomi va TN VED kodini yuboring, nima kerakligini aytamiz.",
+    "cta": "Qaysi hujjatlar kerakligini bilish"
+  },
   "about": {
     "title": "Biz haqimizda",
     "intro": "\"Standart and Quality Assessment Group\" MChJ (SQA Group) — 2013-yildan beri faoliyat yuritayotgan Toshkentdagi muvofiqlikni baholash kompaniyasi. Uning tarkibida mahsulotlarni sertifikatlashtirish organi va ikkita akkreditatsiyalangan sinov laboratoriyasi bor.",
@@ -137,7 +199,7 @@
         "standard": "O'z DSt ISO/IEC 17065:2015",
         "text": "Mahalliy ishlab chiqaruvchilar va import qiluvchilar mahsulotlarini majburiy va ixtiyoriy sertifikatlashtirish.",
         "valid": "Guvohnoma 11.01.2027 gacha amal qiladi",
-        "href": "/certification-body"
+        "href": "/accreditation/certification"
       },
       {
         "title": "SQA sinov laboratoriyasi",
@@ -145,7 +207,7 @@
         "standard": "O'z DSt ISO/IEC 17025:2019",
         "text": "Sertifikatlashtirish maqsadida mahsulot namunalarini sinash va o'lchash.",
         "valid": "Guvohnoma 10.01.2027 gacha amal qiladi",
-        "href": "/laboratories/sqa"
+        "href": "/accreditation/laboratories#sqa"
       },
       {
         "title": "S-LAB sinov laboratoriyasi",
@@ -153,7 +215,7 @@
         "standard": "O'z DSt ISO/IEC 17025:2019",
         "text": "Guruhning ikkinchi akkreditatsiyalangan sinov laboratoriyasi.",
         "valid": "Guvohnoma 11.05.2031 gacha amal qiladi",
-        "href": "/laboratories/s-lab"
+        "href": "/accreditation/laboratories#s-lab"
       }
     ],
     "groupsEyebrow": "Akkreditatsiya sohasi",
@@ -253,41 +315,6 @@
         "text": "Ikkinchi laboratoriya S-LAB (O'ZAK.SL.0437), 188 turdagi mahsulotni qamragan akkreditatsiya sohasi, yevropalik hamkorlar bilan hamkorlik"
       }
     ]
-  },
-  "certificationBody": {
-    "title": "Sertifikatlash organi",
-    "intro": "Mahsulotlarni sertifikatlashtirish organi O'z DSt ISO/IEC 17065:2015 talablariga muvofiq faoliyat yuritadi va O'ZAK.MS.0052 raqamli guvohnoma asosida akkreditatsiyalangan.",
-    "scopeTitle": "Faoliyat doirasi",
-    "scopeText": "Organ akkreditatsiya sohasiga kiritilgan mahsulot guruhlari bo'yicha majburiy va ixtiyoriy sertifikatlashtirishni amalga oshiradi: hujjatlarni ko'rib chiqish, namuna olish, sinovlarni tashkil etish, muvofiqlikni baholash va sertifikat berish.",
-    "impartialityTitle": "Xolislik kafolati",
-    "impartialityText": "Sertifikatlash qarorlari tijorat, moliyaviy yoki boshqa bosimlardan mustaqil ravishda qabul qilinadi. Xolislikka tahdidlar muntazam tahlil qilinadi va bartaraf etiladi.",
-    "processTitle": "Sertifikatlash bosqichlari",
-    "step1": "Ariza topshirish va hujjatlarni ko'rib chiqish",
-    "step2": "Namuna olish va identifikatsiya",
-    "step3": "Akkreditatsiyalangan laboratoriyada sinovlar",
-    "step4": "Natijalarni tahlil qilish va qaror qabul qilish",
-    "step5": "Sertifikat berish",
-    "downloadScope": "Akkreditatsiya sohasini yuklab olish (PDF)",
-    "structureLink": "Tashkiliy tuzilma"
-  },
-  "laboratories": {
-    "title": "Sinov laboratoriyalari",
-    "intro": "Idoramiz tarkibida ikkita sinov bo'linmasi faoliyat yuritadi. Laboratoriyalar zamonaviy uskunalar bilan jihozlangan va malakali mutaxassislar tomonidan boshqariladi.",
-    "lab1Title": "SQA sinov laboratoriyasi",
-    "lab1Text": "O'z DSt ISO/IEC 17025:2019 bo'yicha akkreditatsiyalangan (guvohnoma O'ZAK.SL.0162). Akkreditatsiya sohasiga kiritilgan mahsulotlar bo'yicha sinov va o'lchovlarni amalga oshiradi.",
-    "lab1Badge": "O'ZAK.SL.0162",
-    "lab2Title": "S-LAB sinov laboratoriyasi",
-    "lab2Text": "O'z DSt ISO/IEC 17025:2019 bo'yicha akkreditatsiyalangan ikkinchi sinov laboratoriyamiz (guvohnoma O'ZAK.SL.0437). Qo'shimcha mahsulot guruhlari bo'yicha sinov va o'lchovlarni amalga oshiradi.",
-    "lab2Badge": "O'ZAK.SL.0437",
-    "downloadCert": "Guvohnomani yuklab olish",
-    "equipmentTitle": "Nima uchun bizning laboratoriyalar",
-    "eq1": "Akkreditatsiyalangan sinov usullari",
-    "eq2": "Kuzatuvchanligi ta'minlangan o'lchov vositalari",
-    "eq3": "Sinov natijalarining xolisligi va aniqligi",
-    "eq4": "Qisqa muddatlarda rasmiy bayonnomalar",
-    "allLabs": "Barcha laboratoriyalar",
-    "otherLab": "Boshqa laboratoriya",
-    "structureLink": "Tashkiliy tuzilma"
   },
   "team": {
     "title": "Bizning jamoa",
@@ -488,16 +515,37 @@
     "sourceLetter": "O'zbekiston texnik jihatdan tartibga solish agentligining 05.10.2026-yildagi 04-16-4581-son xati"
   },
   "accreditation": {
-    "certTitle": "Sertifikatlash organining akkreditatsiya sohasi",
-    "certIntro": "Sertifikatlash organi O'ZAK.MS.0052 guvohnomasi bilan akkreditatsiyalangan. Akkreditatsiya sohasi guvohnomaning ajralmas qismi hisoblanadi.",
-    "certText": "Akkreditatsiya sohasiga kiritilgan mahsulot guruhlari bo'yicha to'liq ro'yxat bilan tanishish uchun rasmiy guvohnoma ilovasini yuklab oling yoki akkred.uz saytida tekshiring.",
-    "labTitle": "Sinov laboratoriyalarining akkreditatsiya sohasi",
-    "labIntro": "SQA sinov laboratoriyasi O'ZAK.SL.0162, S-LAB sinov laboratoriyasi esa O'ZAK.SL.0437 guvohnomasi bilan akkreditatsiyalangan. Har bir laboratoriyaning akkreditatsiya sohasi tegishli sinov turlari va usullarini belgilaydi.",
-    "labText": "Har ikki laboratoriyaning akkreditatsiya sohasiga kiritilgan sinov usullari rasmiy guvohnoma ilovalarida keltirilgan. Guvohnomalarni quyida ko'rishingiz va yuklab olishingiz yoki akkred.uz orqali tekshirishingiz mumkin.",
+    "tabCertification": "Sertifikatlash",
+    "tabLaboratories": "Laboratoriyalar",
+    "tabSchemes": "Sxemalar",
+    "certTitle": "Sertifikatlash organi",
+    "certMeta": "Sertifikatlash organi va akkreditatsiya sohasi",
+    "certIntro": "Mahsulotlarni sertifikatlashtirish organi O'z DSt ISO/IEC 17065:2015 talablariga muvofiq faoliyat yuritadi va O'ZAK.MS.0052 raqamli guvohnoma asosida akkreditatsiyalangan.",
+    "scopeTitle": "Akkreditatsiya sohasi",
+    "scopeText": "Organ akkreditatsiya sohasiga kiritilgan mahsulot guruhlari bo'yicha majburiy va ixtiyoriy sertifikatlashtirishni amalga oshiradi: hujjatlarni ko'rib chiqish, namuna olish, sinovlarni tashkil etish, muvofiqlikni baholash va sertifikat berish. Mahsulot guruhlarining to'liq ro'yxati guvohnoma ilovasida keltirilgan.",
+    "downloadScope": "Akkreditatsiya sohasini yuklab olish (PDF)",
+    "impartialityTitle": "Xolislik kafolati",
+    "impartialityText": "Sertifikatlash qarorlari tijorat, moliyaviy yoki boshqa bosimlardan mustaqil ravishda qabul qilinadi. Xolislikka tahdidlar muntazam tahlil qilinadi va bartaraf etiladi.",
+    "processTitle": "Sertifikatlash bosqichlari",
+    "step1": "Ariza topshirish va hujjatlarni ko'rib chiqish",
+    "step2": "Namuna olish va identifikatsiya",
+    "step3": "Akkreditatsiyalangan laboratoriyada sinovlar",
+    "step4": "Natijalarni tahlil qilish va qaror qabul qilish",
+    "step5": "Sertifikat berish",
+    "labTitle": "Sinov laboratoriyalari",
+    "labMeta": "Sinov laboratoriyalari va akkreditatsiya sohalari",
+    "labIntro": "Idoramiz tarkibida ikkita sinov bo'linmasi faoliyat yuritadi. Laboratoriyalar zamonaviy uskunalar bilan jihozlangan va malakali mutaxassislar tomonidan boshqariladi. Har bir laboratoriyaning sinov usullari uning akkreditatsiya sohasida keltirilgan.",
     "labOneTitle": "SQA sinov laboratoriyasi",
-    "labOneText": "Mahsulot namunalarini akkreditatsiya doirasidagi usullar bo'yicha sinovdan o'tkazadi va natijalar asosida rasmiy sinov bayonnomalarini taqdim etadi.",
+    "labOneText": "Mahsulot namunalarini akkreditatsiya doirasidagi usullar bo'yicha sinovdan o'tkazadi, o'lchovlarni bajaradi va natijalar asosida rasmiy sinov bayonnomalarini taqdim etadi.",
     "labTwoTitle": "S-LAB sinov laboratoriyasi",
-    "labTwoText": "O'z DSt ISO/IEC 17025:2019 talablariga muvofiq faoliyat yurituvchi ikkinchi akkreditatsiyalangan sinov laboratoriyamiz.",
+    "labTwoText": "Ikkinchi akkreditatsiyalangan sinov laboratoriyamiz. Qo'shimcha mahsulot guruhlari bo'yicha sinov va o'lchovlarni amalga oshiradi.",
+    "labScope": "Akkreditatsiya sohasi (PDF)",
+    "whyTitle": "Nima uchun bizning laboratoriyalar",
+    "why1": "Akkreditatsiyalangan sinov usullari",
+    "why2": "Kuzatuvchanligi ta'minlangan o'lchov vositalari",
+    "why3": "Sinov natijalarining xolisligi va aniqligi",
+    "why4": "Qisqa muddatlarda rasmiy bayonnomalar",
+    "structureLink": "Tashkiliy tuzilma",
     "downloadCert": "Guvohnomani ko'rish",
     "verifyTitle": "Rasmiy tekshirish",
     "verifyText": "Akkreditatsiya holatini O'zbekiston akkreditatsiya markazining rasmiy saytida tekshirishingiz mumkin:",
@@ -591,6 +639,7 @@
     "opt1": "Mahsulot sertifikatlash",
     "opt2": "Laboratoriya sinovi",
     "opt3": "Inspeksiya nazorati",
+    "opt5": "Eksport hujjatlari",
     "opt4": "Boshqa / maslahat",
     "message": "Mahsulot va so'rov tafsilotlari *",
     "submit": "Arizani yuborish",
@@ -647,9 +696,9 @@
       },
       {
         "key": "export",
-        "title": "Yevropaga eksport",
-        "text": "Yevropa bozori uchun sertifikatlar va ruxsat beruvchi hujjatlar — O'zbekiston va butun Markaziy Osiyo eksportchilari uchun. Yevropalik hamkorlarimiz bilan birga ishlaymiz: siz biz bilan Toshkentda muloqot qilasiz, Yevropa tomoni bilan ishni esa o'zimiz olib boramiz.",
-        "link": "So'rov yuborish"
+        "title": "AQSh, Yevropa va Xitoyga eksport",
+        "text": "O'zbekiston va butun Markaziy Osiyo eksportchilariga sertifikatlar va ruxsat beruvchi hujjatlarni olishda yordam beramiz. Siz biz bilan Toshkentda muloqot qilasiz, sertifikatni esa import qiluvchi davlatda tan olingan organ beradi.",
+        "link": "Qaysi hujjatlar kerak"
       },
       {
         "key": "mark",

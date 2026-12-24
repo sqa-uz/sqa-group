@@ -16,6 +16,7 @@ import SpinningCounter from "@/components/public/SpinningCounter";
 import StaggerReveal from "@/components/public/StaggerReveal";
 import LearnChevron from "@/components/public/LearnChevron";
 import BeyondServices from "@/components/public/BeyondServices";
+import ExportSection from "@/components/public/ExportSection";
 import StepsTimeline from "@/components/public/StepsTimeline";
 import { ITEMS } from "@/lib/scopeSearch";
 import { pageMetadata } from "@/lib/seo";
@@ -78,7 +79,7 @@ const DOC_ROWS = [
     ],
   },
   {
-    href: "/schemes",
+    href: "/accreditation/schemes",
     title: "schemesTitle",
     teaser: "schemesTeaser",
     icon: "M4 5h6v5H4zM14 14h6v5h-6zM7 10v3a2 2 0 0 0 2 2h5M14 5h6v5h-6zM17 10v4",
@@ -172,7 +173,7 @@ export default async function HomePage({
             </p>
             {!disabledPages.includes("apply") && (
               <div className="t-stagger-line t-stagger-line--3 mt-8">
-                <Link href="/apply" className="t-learn btn-press inline-flex h-13 items-center gap-2 rounded-card bg-white px-7 text-base font-semibold text-[#2003bd]">
+                <Link href="/apply" className="t-learn btn-press inline-flex h-13 items-center gap-2 rounded-card bg-white px-7 text-base font-semibold text-night">
                   {tn("apply")} <LearnChevron size={16} />
                 </Link>
               </div>
@@ -207,6 +208,9 @@ export default async function HomePage({
         </ul>
       </section>
 
+      {/* EXPORT: a globe with the USA, Europe and China, and the documents each market asks for */}
+      <ExportSection canApply={!disabledPages.includes("apply")} />
+
       {/* SERVICES: one large card for the certification body, two for the laboratories */}
       <section className="mx-auto max-w-[1200px] px-4 py-16">
         <Reveal>
@@ -216,7 +220,7 @@ export default async function HomePage({
           {/* certification body: full-bleed photo with the text laid over it */}
           <Reveal className="lg:row-span-2">
             <Link
-              href="/certification-body"
+              href="/accreditation/certification"
               className="t-learn card card-hover group relative flex h-full min-h-[380px] flex-col justify-end overflow-hidden border-0 text-white"
             >
               <Image
@@ -245,8 +249,8 @@ export default async function HomePage({
 
           {/* laboratories */}
           {[
-            { title: t("lab1CardTitle"), text: t("lab1CardText"), img: PHOTO.laboratory, unit: units[1], href: "/laboratories/sqa" },
-            { title: t("lab2CardTitle"), text: t("lab2CardText"), img: PHOTO.sLab, unit: units[2], href: "/laboratories/s-lab" },
+            { title: t("lab1CardTitle"), text: t("lab1CardText"), img: PHOTO.laboratory, unit: units[1], href: "/accreditation/laboratories#sqa" },
+            { title: t("lab2CardTitle"), text: t("lab2CardText"), img: PHOTO.sLab, unit: units[2], href: "/accreditation/laboratories#s-lab" },
           ].map((c, i) => (
             <Reveal key={c.title} delay={(i + 1) * 80}>
               <Link href={c.href} className="t-learn card card-hover group grid h-full overflow-hidden sm:grid-cols-[40%_1fr]">
@@ -277,9 +281,9 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* BEYOND: management systems, export to Europe, conformity mark */}
+      {/* BEYOND: management systems, conformity mark */}
       <section className="mx-auto max-w-[1200px] px-4 py-16">
-        <BeyondServices />
+        <BeyondServices without="export" />
       </section>
 
       {/* HOW CERTIFICATION WORKS: the rail fills as you scroll */}
@@ -312,7 +316,7 @@ export default async function HomePage({
                       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="draw-icon mt-0.5 shrink-0 text-primary">
                         <path pathLength={1} d={GROUP_LINKS[i]?.icon ?? ""} />
                       </svg>
-                      <span className="text-sm font-medium leading-snug text-ink">{g}</span>
+                      <span className="min-w-0 text-sm font-medium leading-snug text-ink [overflow-wrap:anywhere]">{g}</span>
                     </Link>
                   </Reveal>
                 </li>
@@ -495,7 +499,7 @@ export default async function HomePage({
       )}
 
       {/* APPLY: submit certification application via official government portals */}
-      <section className="guilloche-soft bg-primary">
+      <section className="guilloche-soft bg-night">
         <div className="mx-auto max-w-[1200px] px-4 py-16">
           <Reveal>
             <div className="text-center">

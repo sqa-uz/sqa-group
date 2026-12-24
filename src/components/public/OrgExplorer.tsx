@@ -278,7 +278,7 @@ export default function OrgExplorer({ photos = {} }: { photos?: Record<string, s
                 { transform: "none", opacity: 1 },
               ];
         flying.animate(kf, { duration: 600, easing: EASE });
-        flying.animate([{ boxShadow: "0 0 0 0 rgb(61 39 232 / .5)" }, { boxShadow: "0 0 0 14px rgb(61 39 232 / 0)" }], {
+        flying.animate([{ boxShadow: "0 0 0 0 rgb(53 66 143 / .5)" }, { boxShadow: "0 0 0 14px rgb(53 66 143 / 0)" }], {
           duration: 750,
           delay: 560,
           easing: "ease-out",

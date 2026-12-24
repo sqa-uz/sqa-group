@@ -57,11 +57,11 @@ export default function NewsForm({ news, locale }: { news?: NewsData; locale: Ad
         <h2 className="text-sm font-bold uppercase tracking-wide text-ink-soft">{t.common.settings}</h2>
         <div className="mt-4 flex flex-wrap items-center gap-6">
           <label className="flex items-center gap-2">
-            <input type="checkbox" name="publish" defaultChecked={published} className="h-4 w-4 accent-[#2003bd]" />
+            <input type="checkbox" name="publish" defaultChecked={published} className="h-4 w-4 accent-primary" />
             <span className="text-sm font-semibold">{t.common.showOnSite}</span>
           </label>
           <label className="flex items-center gap-2">
-            <input type="checkbox" name="featured" defaultChecked={featured} className="h-4 w-4 accent-[#2003bd]" />
+            <input type="checkbox" name="featured" defaultChecked={featured} className="h-4 w-4 accent-primary" />
             <span className="text-sm font-semibold">{t.news.featured}</span>
           </label>
           <label className="block">

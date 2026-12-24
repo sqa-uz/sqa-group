@@ -225,7 +225,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             </li>
           ))}
         </ol>
-        <Link href="/schemes" className="mt-6 inline-block text-sm font-semibold text-primary hover:underline">
+        <Link href="/accreditation/schemes" className="mt-6 inline-block text-sm font-semibold text-primary hover:underline">
           {tn("schemes")} →
         </Link>
 

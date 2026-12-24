@@ -19,24 +19,19 @@
   "nav": {
     "home": "Home",
     "about": "About us",
-    "certificationBody": "Certification body",
     "products": "What we certify",
-    "laboratories": "Laboratories",
     "team": "Team",
     "vacancies": "Vacancies",
     "news": "News & announcements",
     "financing": "Financing",
     "schemes": "Certification schemes",
     "accreditation": "Accreditation",
-    "accreditationCertification": "Certification body scope",
-    "accreditationLaboratories": "Laboratory scope",
+    "accreditationCertification": "Certification body",
+    "accreditationLaboratories": "Testing laboratories",
     "appeals": "Appeals & complaints",
     "contacts": "Contacts",
     "apply": "Apply",
     "request": "Send a request",
-    "labSqa": "SQA testing laboratory",
-    "labSlab": "S-LAB testing laboratory",
-    "labsAll": "All laboratories",
     "structure": "Organisational structure",
     "structureShort": "Structure",
     "offer": "Offer",
@@ -49,7 +44,8 @@
     "privacy": "Personal data policy",
     "requisites": "Company details",
     "call": "Call us",
-    "respond": "Send a CV"
+    "respond": "Send a CV",
+    "export": "Certification for export"
   },
   "home": {
     "metaTitle": "SQA Group — Standart and Quality Assessment Group",
@@ -121,6 +117,72 @@
     "ribbonLabSlab": "S-LAB testing laboratory",
     "searchShowAll": "Show all"
   },
+  "export": {
+    "title": "Certification for export to the USA, Europe and China",
+    "text": "We help companies in Uzbekistan obtain the documents these markets ask for. You deal with us in Tashkent, and the certificate is issued by a body recognised in the importing country.",
+    "origin": "Tashkent",
+    "markets": [
+      {
+        "id": "us",
+        "name": "USA",
+        "short": "FDA, CPC, UL",
+        "docs": [
+          {
+            "name": "FDA facility registration",
+            "text": "for food producers"
+          },
+          {
+            "name": "CPC or GCC certificate",
+            "text": "for children's products and goods under CPSC rules"
+          },
+          {
+            "name": "UL or another NRTL mark",
+            "text": "for electrical equipment"
+          }
+        ]
+      },
+      {
+        "id": "eu",
+        "name": "Europe",
+        "short": "CE, EN",
+        "docs": [
+          {
+            "name": "CE marking and EU declaration of conformity",
+            "text": "for machinery, toys, building products"
+          },
+          {
+            "name": "Technical file and test reports",
+            "text": "the basis of the declaration"
+          },
+          {
+            "name": "Responsible person in the EU",
+            "text": "for consumer products"
+          }
+        ]
+      },
+      {
+        "id": "cn",
+        "name": "China",
+        "short": "CCC, GACC",
+        "docs": [
+          {
+            "name": "CCC certificate",
+            "text": "for goods on the mandatory list"
+          },
+          {
+            "name": "GACC registration",
+            "text": "for food producers"
+          },
+          {
+            "name": "Label in Chinese",
+            "text": "for packaged food"
+          }
+        ]
+      }
+    ],
+    "hint": "The set of documents depends on the product. Send us its name and HS code, and we will tell you what is needed.",
+    "cta": "Find out which documents you need"
+  },
   "about": {
     "title": "About us",
     "intro": "Standart and Quality Assessment Group LLC (SQA Group) is a conformity assessment company based in Tashkent and working since 2013. It brings together a product certification body and two accredited testing laboratories.",
@@ -137,7 +199,7 @@
         "standard": "O'z DSt ISO/IEC 17065:2015",
         "text": "Mandatory and voluntary certification of products made locally and imported.",
         "valid": "Certificate valid until 11.01.2027",
-        "href": "/certification-body"
+        "href": "/accreditation/certification"
       },
       {
         "title": "SQA testing laboratory",
@@ -145,7 +207,7 @@
         "standard": "O'z DSt ISO/IEC 17025:2019",
         "text": "Testing and measurement of product samples for certification.",
         "valid": "Certificate valid until 10.01.2027",
-        "href": "/laboratories/sqa"
+        "href": "/accreditation/laboratories#sqa"
       },
       {
         "title": "S-LAB testing laboratory",
@@ -153,7 +215,7 @@
         "standard": "O'z DSt ISO/IEC 17025:2019",
         "text": "The group's second accredited testing laboratory.",
         "valid": "Certificate valid until 11.05.2031",
-        "href": "/laboratories/s-lab"
+        "href": "/accreditation/laboratories#s-lab"
       }
     ],
     "groupsEyebrow": "Accreditation scope",
@@ -253,41 +315,6 @@
         "text": "Second laboratory S-LAB (O'ZAK.SL.0437), accreditation scope of 188 product types, cooperation with European partners"
       }
     ]
-  },
-  "certificationBody": {
-    "title": "Certification body",
-    "intro": "The product certification body operates in accordance with O'z DSt ISO/IEC 17065:2015 and is accredited under certificate O'ZAK.MS.0052.",
-    "scopeTitle": "Scope of activity",
-    "scopeText": "The body carries out mandatory and voluntary certification of product groups included in its accreditation scope: document review, sampling, organisation of testing, conformity assessment and certificate issuance.",
-    "impartialityTitle": "Guarantee of impartiality",
-    "impartialityText": "Certification decisions are made independently of commercial, financial or other pressure. Threats to impartiality are regularly analysed and eliminated.",
-    "processTitle": "Certification steps",
-    "step1": "Application and document review",
-    "step2": "Sampling and identification",
-    "step3": "Testing in an accredited laboratory",
-    "step4": "Evaluation of results and decision",
-    "step5": "Certificate issuance",
-    "downloadScope": "Download accreditation scope (PDF)",
-    "structureLink": "Organisational structure"
-  },
-  "laboratories": {
-    "title": "Testing laboratories",
-    "intro": "Two testing units operate within the company. The laboratories are equipped with modern instruments and staffed by qualified specialists.",
-    "lab1Title": "SQA testing laboratory",
-    "lab1Text": "Accredited to O'z DSt ISO/IEC 17025:2019 (certificate O'ZAK.SL.0162). Performs tests and measurements for products included in the accreditation scope.",
-    "lab1Badge": "O'ZAK.SL.0162",
-    "lab2Title": "S-LAB testing laboratory",
-    "lab2Text": "Our second testing laboratory, accredited to O'z DSt ISO/IEC 17025:2019 (certificate O'ZAK.SL.0437). Performs tests and measurements across additional product groups.",
-    "lab2Badge": "O'ZAK.SL.0437",
-    "downloadCert": "Download certificate",
-    "equipmentTitle": "Why our laboratories",
-    "eq1": "Accredited testing methods",
-    "eq2": "Measuring instruments with assured traceability",
-    "eq3": "Impartial and accurate results",
-    "eq4": "Official test reports within short timeframes",
-    "allLabs": "All laboratories",
-    "otherLab": "Our other laboratory",
-    "structureLink": "Organisational structure"
   },
   "team": {
     "title": "Our team",
@@ -488,16 +515,37 @@
     "sourceLetter": "Letter of the Uzbek Agency for Technical Regulation No. 04-16-4581 of 05.10.2026"
   },
   "accreditation": {
-    "certTitle": "Certification body accreditation scope",
-    "certIntro": "The certification body is accredited under certificate O'ZAK.MS.0052. The accreditation scope is an integral part of the certificate.",
-    "certText": "The full list of product groups included in the accreditation scope is available in the annex to the official certificate — download the document or verify it at akkred.uz.",
-    "labTitle": "Laboratory accreditation scope",
-    "labIntro": "The SQA testing laboratory is accredited under certificate O'ZAK.SL.0162, while the S-LAB testing laboratory is accredited under certificate O'ZAK.SL.0437. Each laboratory's accreditation scope defines its applicable test types and methods.",
-    "labText": "The test methods covered by both laboratories are listed in the annexes to their official accreditation certificates. You can view and download both certificates below or verify them at akkred.uz.",
+    "tabCertification": "Certification",
+    "tabLaboratories": "Laboratories",
+    "tabSchemes": "Schemes",
+    "certTitle": "Certification body",
+    "certMeta": "Certification body and accreditation scope",
+    "certIntro": "The product certification body operates in accordance with O'z DSt ISO/IEC 17065:2015 and is accredited under certificate O'ZAK.MS.0052.",
+    "scopeTitle": "Accreditation scope",
+    "scopeText": "The body carries out mandatory and voluntary certification of product groups included in its accreditation scope: document review, sampling, organisation of testing, conformity assessment and certificate issuance. The full list of product groups is in the annex to the certificate.",
+    "downloadScope": "Download accreditation scope (PDF)",
+    "impartialityTitle": "Guarantee of impartiality",
+    "impartialityText": "Certification decisions are made independently of commercial, financial or other pressure. Threats to impartiality are regularly analysed and eliminated.",
+    "processTitle": "Certification steps",
+    "step1": "Application and document review",
+    "step2": "Sampling and identification",
+    "step3": "Testing in an accredited laboratory",
+    "step4": "Evaluation of results and decision",
+    "step5": "Certificate issuance",
+    "labTitle": "Testing laboratories",
+    "labMeta": "Testing laboratories and accreditation scopes",
+    "labIntro": "Two testing units operate within the company. The laboratories are equipped with modern instruments and staffed by qualified specialists. The test methods of each laboratory are listed in its accreditation scope.",
     "labOneTitle": "SQA testing laboratory",
-    "labOneText": "Tests product samples using methods covered by its accreditation and issues official test reports based on the results.",
+    "labOneText": "Tests and measures product samples using methods covered by its accreditation and issues official test reports based on the results.",
     "labTwoTitle": "S-LAB testing laboratory",
-    "labTwoText": "Our second accredited testing laboratory, operating in accordance with O'z DSt ISO/IEC 17025:2019.",
+    "labTwoText": "Our second accredited testing laboratory. Performs tests and measurements across additional product groups.",
+    "labScope": "Accreditation scope (PDF)",
+    "whyTitle": "Why our laboratories",
+    "why1": "Accredited testing methods",
+    "why2": "Measuring instruments with assured traceability",
+    "why3": "Impartial and accurate results",
+    "why4": "Official test reports within short timeframes",
+    "structureLink": "Organisational structure",
     "downloadCert": "View certificate",
     "verifyTitle": "Official verification",
     "verifyText": "Accreditation status can be verified on the official website of the Uzbek Accreditation Centre:",
@@ -591,6 +639,7 @@
     "opt1": "Product certification",
     "opt2": "Laboratory testing",
     "opt3": "Surveillance",
+    "opt5": "Documents for export",
     "opt4": "Other / consultation",
     "message": "Product and request details *",
     "submit": "Submit application",
@@ -647,9 +696,9 @@
       },
       {
         "key": "export",
-        "title": "Export to Europe",
-        "text": "Certificates and permits for the European market for exporters from Uzbekistan and across Central Asia. We work with European partners: you deal with us in Tashkent, and we handle the European side.",
-        "link": "Send a request"
+        "title": "Export to the USA, Europe and China",
+        "text": "We help exporters from Uzbekistan and across Central Asia obtain certificates and permits. You deal with us in Tashkent, and the certificate is issued by a body recognised in the importing country.",
+        "link": "Which documents are needed"
       },
       {
         "key": "mark",

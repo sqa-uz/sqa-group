@@ -25,7 +25,7 @@ Admin: `http://localhost:3000/admin` — credentials from `.env` (`ADMIN_EMAIL` 
 
 ## What's inside
 
-- **Public site** (uz default, ru, en, zh): home, about, certification body, laboratories, team (+detail), news (+detail), financing, schemes, accreditation scopes ×2, appeals (with copyable template), contacts. All content per the client's page plan.
+- **Public site** (uz default, ru, en, zh): home (with the export globe), about, accreditation (certification body, laboratories, schemes), team (+detail), news (+detail), financing, appeals (with copyable template), contacts. All content per the client's page plan.
 - **Vacancies**: list and detail pages with a response form (CV upload), managed in the admin; an expired vacancy leaves the site by itself.
 - **Admin CMS**: staff / news / vacancies / partners CRUD with UZ-RU-EN translation tabs, image upload, ordering, search, preview links, media library, dashboard.
 - **Publishing rule** (enforced server-side): an item cannot be published until uz, ru and en translations are complete. Chinese is optional: without it the page shows the English text, but a half-filled one is refused. The admin shows per-locale completeness badges.
@@ -78,6 +78,5 @@ the mail server does not accept them.
 
 ## Known follow-ups
 
-- Second laboratory: the client plan mentions two labs; only one accreditation certificate exists publicly (SL.0162). Lab #2 currently has neutral copy — update `messages/*.json` → `laboratories.lab2*` when real details arrive.
 - Social links in the footer point to platform homepages — replace with SQA's real profiles.
 - `director@sqa.uz` is a placeholder address from the client plan — confirm it exists.

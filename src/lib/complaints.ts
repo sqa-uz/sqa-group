@@ -268,7 +268,7 @@ function buildComplaintHtml(data: Record<string, string>, typeLabel: string) {
 
   return `
     <div style="font-family:Arial,sans-serif;line-height:1.55;color:#1f2937">
-      <h2 style="margin:0 0 12px;color:#2003bd">Sayt orqali yangi ${escapeHtml(typeLabel.toLowerCase())} qabul qilindi</h2>
+      <h2 style="margin:0 0 12px;color:#1a2158">Sayt orqali yangi ${escapeHtml(typeLabel.toLowerCase())} qabul qilindi</h2>
       <p>To'ldirilgan DOCX shakli ushbu xatga ilova qilingan.</p>
       <table style="border-collapse:collapse;width:100%;max-width:760px">
         <tbody>
