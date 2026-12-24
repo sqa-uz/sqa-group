@@ -197,23 +197,6 @@ export default async function HomePage({
       {/* SIGNATURE: accreditation ribbon */}
       <AccreditationRibbon />
 
-      {/* APPLICATION STATUS: asked from TRIS by the visitor's browser */}
-      {!disabledPages.includes("status") && (
-        <section id="status" className="scroll-mt-16 border-b border-line bg-band">
-          <div className="mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)] gap-6 px-4 py-12 lg:grid-cols-[1fr_minmax(0,38rem)] lg:gap-14 lg:py-16">
-            <div>
-              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight sm:text-3xl">{ts("title")}</h2>
-              <p className="mt-3 max-w-xl leading-relaxed text-ink-soft sm:text-lg">{ts("intro")}</p>
-            </div>
-            <div>
-              <NextIntlClientProvider messages={{ status: (await getMessages()).status }}>
-                <StatusCheck later />
-              </NextIntlClientProvider>
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* KEY FIGURES: count up as they scroll in */}
       <section className="border-b border-line">
         <ul className="mx-auto grid max-w-[1200px] grid-cols-2 px-4 lg:grid-cols-4">
@@ -227,6 +210,23 @@ export default async function HomePage({
           ))}
         </ul>
       </section>
+
+      {/* APPLICATION STATUS: asked from TRIS by the visitor's browser */}
+      {!disabledPages.includes("status") && (
+        <section id="status" className="scroll-mt-16 bg-band">
+          <div className="mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)] gap-6 px-4 py-12 lg:grid-cols-[1fr_minmax(0,38rem)] lg:gap-14 lg:py-16">
+            <div>
+              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight sm:text-3xl">{ts("title")}</h2>
+              <p className="mt-3 max-w-xl leading-relaxed text-ink-soft sm:text-lg">{ts("intro")}</p>
+            </div>
+            <div>
+              <NextIntlClientProvider messages={{ status: (await getMessages()).status }}>
+                <StatusCheck later />
+              </NextIntlClientProvider>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* EXPORT: a globe with the USA, Europe and China, and the documents each market asks for */}
       <ExportSection canApply={!disabledPages.includes("apply")} />
