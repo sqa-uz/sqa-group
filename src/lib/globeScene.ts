@@ -4,7 +4,9 @@ import { plainDots, webglDots } from "@/lib/globeDots";
 const FLIGHT = 2300; // ms a paper flies from Tashkent to a market
 const PAUSE = 900; // ms between two flights
 const WAVE = 1700; // ms a landing ripples through the dots
+const SPIN = 5; // degrees a second the globe turns by itself: once round in 72 s
 const TURN = 1100; // ms the globe takes to turn to the chosen market
+const LOOK = 6000; // ms it stays there before it goes on turning
 const GLOW = 350; // ms the land of the chosen market takes to light up
 const SMALL = 280; // a globe with a smaller radius (px) shows a third of the dots
 
@@ -15,10 +17,10 @@ const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2
 /**
  * Brings the globe in `host` to life: land on the first canvas, routes on the second, and the marks
  * (elements with data-mark) that follow their places. The .globe-ball element gives its size and position.
- * The globe turns only when the visitor drags it or chooses a market, and stays where it was left.
- * Papers fly while it is on screen; under reduced motion, or without WebGL, they do not.
+ * The globe turns slowly by itself. It waits while the visitor points at a plate, drags it or looks at a chosen
+ * market; `onFree` tells that the look is over. Under reduced motion, or without WebGL, it stands still.
  */
-export function startGlobe(host: HTMLElement): GlobeScene {
+export function startGlobe(host: HTMLElement, onFree: () => void): GlobeScene {
   const [land, lines] = host.querySelectorAll("canvas");
   const ball = host.querySelector<HTMLElement>(".globe-ball")!;
   const g = lines.getContext("2d")!;
@@ -45,6 +47,8 @@ export function startGlobe(host: HTMLElement): GlobeScene {
   const view = { ...HOME };
   let way: { from: View; to: View; since: number } | null = null; // the turn to a chosen market
   let drag: { x: number; y: number; turning: boolean } | null = null;
+  let [pace, wait] = [0, 0]; // share of the full speed; the clock time until which the globe waits
+  let pointed = false; // the mouse or the keyboard is on a plate
   let stale = false; // the land and the marks no longer match the view
 
   function drawLand() {
@@ -64,7 +68,7 @@ export function startGlobe(host: HTMLElement): GlobeScene {
       const [x, y, z] = turn(m, ...at);
       el.style.setProperty("--x", x.toFixed(4));
       el.style.setProperty("--y", (-y).toFixed(4));
-      el.dataset.far = String(z < 0.04);
+      el.dataset.far = String(z < 0.04 || y > 0.8); // behind the pole there is no room for a plate
     }
     stale = false;
   }
@@ -136,8 +140,19 @@ export function startGlobe(host: HTMLElement): GlobeScene {
     mark.classList.add("is-stamped");
   }
 
-  /** One frame of the turn to the chosen market and of its light. */
+  /** One frame of the globe's own turning, of the turn to the chosen market and of its light. */
   function follow(dt: number) {
+    const free = !way && !drag && !pointed && clock > wait;
+    if (free && chosen) {
+      chosen = null;
+      onFree();
+    }
+    pace += (Number(free) - pace) * (1 - Math.exp(-dt / 300)); // starts and stops softly
+    if (!way && !drag && pace > 0.002) {
+      view.lon -= (SPIN * pace * dt) / 1000;
+      view.lat += (HOME.lat - view.lat) * pace * (1 - Math.exp(-dt / 1500));
+      stale = true;
+    }
     if (way) {
       const t = ease(Math.min(1, (clock - way.since) / TURN));
       const { from, to } = way;
@@ -197,6 +212,8 @@ export function startGlobe(host: HTMLElement): GlobeScene {
     drag = { x: e.clientX, y: e.clientY, turning: false };
   };
   const move = (e: PointerEvent) => {
+    // only a real move counts: a plate that drifts under a resting mouse does not stop the globe
+    pointed = e.pointerType !== "touch" && !!(e.target as HTMLElement).closest("button");
     if (!drag) return;
     if (!e.buttons) return up(); // the button was let go where the page could not see it
     const [dx, dy] = [e.clientX - drag.x, e.clientY - drag.y];
@@ -216,16 +233,24 @@ export function startGlobe(host: HTMLElement): GlobeScene {
     drawRoutes();
   };
   const up = () => {
+    if (drag?.turning) wait = clock + 1500; // a moment to look
     drag = null;
   };
-  const events = { pointerdown: down, pointermove: move, pointerup: up, pointercancel: up } as const;
+  const leave = () => {
+    pointed = false;
+  };
+  const focus = (e: FocusEvent) => {
+    pointed = (e.target as HTMLElement).matches(":focus-visible");
+  };
+  const events = { pointerdown: down, pointermove: move, pointerup: up, pointercancel: up, pointerleave: leave, focusin: focus, focusout: leave };
   for (const [name, handler] of Object.entries(events)) host.addEventListener(name, handler as EventListener);
 
   return {
     choose(id) {
       chosen = id;
       const to = id ? MARKETS[id].view : HOME;
-      way = { from: { ...view }, to, since: clock };
+      way = id && { from: { ...view }, to, since: clock };
+      wait = id ? clock + LOOK : 0;
       if (id) flight = { id, since: clock + 300 };
       if (!still) return;
       Object.assign(view, to);

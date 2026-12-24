@@ -10,7 +10,7 @@ function spot({ lat, lon }: { lat: number; lon: number }) {
   return { "--x": x.toFixed(4), "--y": (-y).toFixed(4) } as React.CSSProperties;
 }
 
-/** Dotted globe with routes from Tashkent and a plate over each market. A plate turns the globe to its market. */
+/** Dotted globe that turns slowly, with routes from Tashkent and a plate over each market. A plate brings its market to the front. */
 export default function ExportGlobe({ names }: { names: Record<MarketId | "home", string> }) {
   const stage = useRef<HTMLDivElement>(null);
   const scene = useRef<GlobeScene>(null);
@@ -24,7 +24,7 @@ export default function ExportGlobe({ names }: { names: Record<MarketId | "home"
       (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return; // a busy page reports several changes at once
         near.disconnect();
-        scene.current = startGlobe(host);
+        scene.current = startGlobe(host, () => setActive(null));
       },
       { rootMargin: "700px" }
     );
@@ -46,7 +46,7 @@ export default function ExportGlobe({ names }: { names: Record<MarketId | "home"
       <div className="globe-ball" />
       {/* land and routes, see lib/globeScene.ts */}
       <canvas aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />
-      <canvas aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />
+      <canvas aria-hidden="true" className="globe-routes pointer-events-none absolute inset-0 h-full w-full" />
       <div data-mark="home" className="globe-mark globe-home" style={spot(TASHKENT)}>
         <i />
         <span>{names.home}</span>
