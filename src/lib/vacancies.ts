@@ -129,7 +129,7 @@ export function jobPosting({
       "@type": "Organization",
       name: "Standart and Quality Assessment Group",
       sameAs: SITE_URL,
-      logo: `${SITE_URL}/images/logo/logo-black.jpg`,
+      logo: `${SITE_URL}/images/logo/logo-navy.png`,
     },
     jobLocation: {
       "@type": "Place",

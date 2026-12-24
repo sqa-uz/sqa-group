@@ -2,7 +2,7 @@
 
 @theme {
   /* SQA brand system: one navy family, taken from the hero of the home page.
-     The bright ultramarine #2003bd lives in the logo only. */
+     The logo is #1a2158 too (it was #2003bd until 25.12.2026). */
   --color-primary: #1a2158; /* buttons, links, icons: a step above the hero, so small marks still read as blue */
   --color-primary-deep: #10153a; /* large dark panels, the same navy as the hero */
   --color-primary-bright: #35428f; /* hover */

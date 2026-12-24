@@ -17,7 +17,7 @@ Next.js 16 App Router + TS, Tailwind v4 (tokens in `src/app/globals.css` `@theme
 - Legal data: company requisites live in `src/lib/company.ts` (source: offer v1.1, section 9); accreditation numbers too
 
 ## Rules
-- Brand: one navy family taken from the hero (owner's decision, 24.12.2026). Large dark surfaces `--color-night` `#10153a`, buttons, links and icons `--color-primary` `#1a2158`, hover `--color-primary-bright` `#35428f`, band `#f2f4fb`, radius 2px (`--radius-card`). The ultramarine `#2003bd` stays in the logo only. Navy links look like text, so they carry an underline. No new colors without reason.
+- Brand: one navy family taken from the hero (owner's decision, 24.12.2026). Large dark surfaces `--color-night` `#10153a`, buttons, links and icons `--color-primary` `#1a2158`, hover `--color-primary-bright` `#35428f`, band `#f2f4fb`, radius 2px (`--radius-card`). The logo is `#1a2158` too (`public/images/logo/logo-navy.png`, owner's decision, 25.12.2026). Navy links look like text, so they carry an underline. No new colors without reason.
 - Uzbek is Latin script (modern standard), not Cyrillic.
 - Any new public content type MUST follow the translation pattern: parent row + `XxxTranslation` with `@@unique([parentId, locale])` + publish validation via `missingTranslations`.
 - Chinese (`zh`, simplified) is optional for content and is not an admin language: `requiredLocales` are uz/ru/en, and queries use `translationFor(locale)`, which falls back to English. The scope's Chinese product names (`src/data/certification-scope.zh.json`) are a reference translation; the legal name stays on every card.

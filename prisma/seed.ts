@@ -109,7 +109,7 @@ const NEWS = [
   {
     slug: "yangi-veb-sayt-ishga-tushdi",
     publishedAt: new Date("2026-03-02"),
-    image: "/images/logo/logo-black.jpg",
+    image: "/images/logo/logo-navy.png",
     uz: {
       title: "SQA Group yangi veb-sayti ishga tushdi",
       summary: "Yangilangan saytda xizmatlar, jamoa va akkreditatsiya ma'lumotlari uch tilda taqdim etilgan.",
