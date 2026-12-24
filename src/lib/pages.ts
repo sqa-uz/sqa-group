@@ -23,6 +23,7 @@ export const PAGES: PageDef[] = [
   { key: "financing", href: "/financing", navKey: "financing", label: "Financing", group: "more" },
   { key: "appeals", href: "/appeals", navKey: "appeals", label: "Appeals & complaints", group: "more" },
   { key: "rules", href: "/rules", navKey: "rules", label: "Rules for applicants", group: "more" },
+  { key: "status", href: "/status", navKey: "status", label: "Application status", group: "more" },
   { key: "verify", href: "/verify", navKey: "verify", label: "Certificate check", group: "more" },
 ];
 

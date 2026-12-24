@@ -21,6 +21,7 @@ const DOCS = [
   { href: OFFER_PDF, key: "offerTitle", external: true },
   { href: "/rules", key: "rules" },
   { href: "/accreditation/schemes", key: "schemes" },
+  { href: "/status", key: "status" },
   { href: "/verify", key: "verify" },
   { href: "/appeals", key: "appeals" },
   { href: "/privacy", key: "privacy" },

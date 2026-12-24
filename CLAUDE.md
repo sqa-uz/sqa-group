@@ -11,6 +11,7 @@ Next.js 16 App Router + TS, Tailwind v4 (tokens in `src/app/globals.css` `@theme
 - `src/lib/publish.ts` — translation-completeness rule; enforce on the server, never only in UI
 - `src/app/[locale]/accreditation/{certification,laboratories,schemes}` — one section with a shared row of tabs (`AccreditationTabs`). The old addresses (`/certification-body`, `/laboratories…`, `/schemes`) are permanent redirects in `next.config.ts`
 - `src/lib/globe.ts` (geometry, net of dots; land mask in `src/data/globe-land.ts`), `globeDots.ts` (WebGL, plain fallback), `globeScene.ts` (papers and turning: the globe turns slowly by itself and waits under a pressed or pointed plate, owner's decision, 24.12.2026) + `ExportSection`/`ExportGlobe` — the export globe on the home page
+- `src/lib/tris.ts` + `StatusCheck` — application status (`/status`): the visitor's browser asks the public TRIS check directly and the visitor solves its picture. Never solve or skip that check in code, and keep the numbers off our server
 - `messages/{uz,ru,en,zh}.json` — static page copy, the same keys in all four. DB translations handle dynamic content (staff/news/partners)
 - Storage: `src/lib/storage.ts` — local `public/uploads` (on the VDS `/srv/sqa/app/public/uploads`, git-ignored, served by nginx at `/api/media/`); Vercel Blob only if `BLOB_READ_WRITE_TOKEN` is set
 - Hosting: Arsenal VDS 95.46.96.240 (Ubuntu 24.04, PostgreSQL 18, nginx, systemd `sqa`); configs and `deploy.sh` in `deploy/`. Cloudflare in front (real IP via `CF-Connecting-IP`)
