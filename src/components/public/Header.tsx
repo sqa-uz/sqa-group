@@ -23,6 +23,7 @@ const GROUPS: NavGroup[] = [
     key: "groupServices",
     items: [
       { href: "/what-we-certify", key: "products" },
+      { href: "/#export", key: "export" },
     ],
   },
   {

@@ -44,7 +44,8 @@
     "privacy": "Shaxsga doir ma'lumotlar siyosati",
     "requisites": "Rekvizitlar",
     "call": "Qo'ng'iroq qilish",
-    "respond": "Rezyume yuborish"
+    "respond": "Rezyume yuborish",
+    "export": "Eksport uchun sertifikatlash"
   },
   "home": {
     "metaTitle": "SQA Group — Standart and Quality Assessment Group",
@@ -115,6 +116,72 @@
     "docsText": "Akkreditatsiya sohalari, sertifikatlashtirish sxemalari va idoraning mustaqilligi haqidagi ma'lumotlar bir joyda.",
     "ribbonLabSlab": "S-LAB sinov laboratoriyasi",
     "searchShowAll": "Hammasini ko'rsatish"
+  },
+  "export": {
+    "title": "AQSh, Yevropa va Xitoyga eksport uchun sertifikatlash",
+    "text": "O'zbekiston korxonalariga shu bozorlar uchun hujjat olishda yordam beramiz. Siz biz bilan Toshkentda ishlaysiz, sertifikatni esa import qiluvchi davlatda tan olingan organ beradi.",
+    "origin": "Toshkent",
+    "markets": [
+      {
+        "id": "us",
+        "name": "AQSh",
+        "short": "FDA, CPC, UL",
+        "docs": [
+          {
+            "name": "FDA ro'yxatidan o'tish",
+            "text": "oziq-ovqat korxonalari uchun"
+          },
+          {
+            "name": "CPC yoki GCC sertifikati",
+            "text": "bolalar tovarlari va CPSC qoidalariga kiradigan tovarlar uchun"
+          },
+          {
+            "name": "UL yoki boshqa NRTL laboratoriyasi belgisi",
+            "text": "elektr jihozlari uchun"
+          }
+        ]
+      },
+      {
+        "id": "eu",
+        "name": "Yevropa",
+        "short": "CE, EN",
+        "docs": [
+          {
+            "name": "CE belgisi va YeI muvofiqlik deklaratsiyasi",
+            "text": "texnika, o'yinchoqlar, qurilish materiallari uchun"
+          },
+          {
+            "name": "Texnik fayl va sinov bayonnomalari",
+            "text": "deklaratsiya shularga asoslanadi"
+          },
+          {
+            "name": "YeIdagi mas'ul shaxs",
+            "text": "iste'mol tovarlari uchun"
+          }
+        ]
+      },
+      {
+        "id": "cn",
+        "name": "Xitoy",
+        "short": "CCC, GACC",
+        "docs": [
+          {
+            "name": "CCC sertifikati",
+            "text": "majburiy ro'yxatdagi tovarlar uchun"
+          },
+          {
+            "name": "GACC ro'yxatidan o'tish",
+            "text": "oziq-ovqat ishlab chiqaruvchilar uchun"
+          },
+          {
+            "name": "Xitoy tilidagi yorliq",
+            "text": "qadoqlangan oziq-ovqat uchun"
+          }
+        ]
+      }
+    ],
+    "hint": "Hujjatlar to'plami tovarga bog'liq. Nomi va TN VED kodini yuboring, nima kerakligini aytamiz.",
+    "cta": "Qaysi hujjatlar kerakligini bilish"
   },
   "about": {
     "title": "Biz haqimizda",
@@ -572,6 +639,7 @@
     "opt1": "Mahsulot sertifikatlash",
     "opt2": "Laboratoriya sinovi",
     "opt3": "Inspeksiya nazorati",
+    "opt5": "Eksport hujjatlari",
     "opt4": "Boshqa / maslahat",
     "message": "Mahsulot va so'rov tafsilotlari *",
     "submit": "Arizani yuborish",
@@ -628,9 +696,9 @@
       },
       {
         "key": "export",
-        "title": "Yevropaga eksport",
-        "text": "Yevropa bozori uchun sertifikatlar va ruxsat beruvchi hujjatlar — O'zbekiston va butun Markaziy Osiyo eksportchilari uchun. Yevropalik hamkorlarimiz bilan birga ishlaymiz: siz biz bilan Toshkentda muloqot qilasiz, Yevropa tomoni bilan ishni esa o'zimiz olib boramiz.",
-        "link": "So'rov yuborish"
+        "title": "AQSh, Yevropa va Xitoyga eksport",
+        "text": "O'zbekiston va butun Markaziy Osiyo eksportchilariga sertifikatlar va ruxsat beruvchi hujjatlarni olishda yordam beramiz. Siz biz bilan Toshkentda muloqot qilasiz, sertifikatni esa import qiluvchi davlatda tan olingan organ beradi.",
+        "link": "Qaysi hujjatlar kerak"
       },
       {
         "key": "mark",

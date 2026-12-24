@@ -7,11 +7,12 @@ import { logError, logWarn } from "@/lib/logger";
 import { COMPANY_RECEIVER_EMAIL, sendCompanyEmail } from "@/lib/mail";
 import { checkRateLimit } from "@/lib/rate-limit";
 
-const SERVICE_TYPES = ["certification", "testing", "surveillance", "other"];
+const SERVICE_TYPES = ["certification", "testing", "surveillance", "export", "other"];
 const SERVICE_LABEL_UZ: Record<string, string> = {
   certification: "Mahsulot sertifikatlash",
   testing: "Laboratoriya sinovi",
   surveillance: "Inspeksiya nazorati",
+  export: "Eksport hujjatlari",
   other: "Boshqa / maslahat",
 };
 

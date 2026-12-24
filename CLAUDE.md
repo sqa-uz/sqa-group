@@ -10,6 +10,7 @@ Next.js 16 App Router + TS, Tailwind v4 (tokens in `src/app/globals.css` `@theme
 - `src/lib/vacancies.ts` / `vacancyResponses.ts` — vacancies and the public response form. CVs are personal data: they live in the database (`VacancyResume`), leave it only through the signed-in admin download, and are never put in `public/uploads` or in an email
 - `src/lib/publish.ts` — translation-completeness rule; enforce on the server, never only in UI
 - `src/app/[locale]/accreditation/{certification,laboratories,schemes}` — one section with a shared row of tabs (`AccreditationTabs`). The old addresses (`/certification-body`, `/laboratories…`, `/schemes`) are permanent redirects in `next.config.ts`
+- `src/lib/globe.ts` (geometry, land mask), `globeDots.ts` (WebGL, plain fallback), `globeScene.ts` (motion) + `ExportSection`/`ExportGlobe` — the export globe on the home page
 - `messages/{uz,ru,en,zh}.json` — static page copy, the same keys in all four. DB translations handle dynamic content (staff/news/partners)
 - Storage: `src/lib/storage.ts` — local `public/uploads` (on the VDS `/srv/sqa/app/public/uploads`, git-ignored, served by nginx at `/api/media/`); Vercel Blob only if `BLOB_READ_WRITE_TOKEN` is set
 - Hosting: Arsenal VDS 95.46.96.240 (Ubuntu 24.04, PostgreSQL 18, nginx, systemd `sqa`); configs and `deploy.sh` in `deploy/`. Cloudflare in front (real IP via `CF-Connecting-IP`)
@@ -21,5 +22,6 @@ Next.js 16 App Router + TS, Tailwind v4 (tokens in `src/app/globals.css` `@theme
 - Any new public content type MUST follow the translation pattern: parent row + `XxxTranslation` with `@@unique([parentId, locale])` + publish validation via `missingTranslations`.
 - Chinese (`zh`, simplified) is optional for content and is not an admin language: `requiredLocales` are uz/ru/en, and queries use `translationFor(locale)`, which falls back to English. The scope's Chinese product names (`src/data/certification-scope.zh.json`) are a reference translation; the legal name stays on every card.
 - Accreditation facts are real legal data — never invent numbers/dates. Source: O'ZAK.MS.0052 (ISO/IEC 17065:2015, until 11.01.2027), O'ZAK.SL.0162 (ISO/IEC 17025:2019, until 10.01.2027).
+- Export to the USA, the EU and China is outside the O'ZAK accreditation: write that SQA helps to obtain the documents and that a body recognised in the importing country issues them. Check every document name against the regulator's own site.
 - Quality gates before any "done": `npm run lint`, `npm run build`, `npx vitest run`, `npx playwright test`.
 - Conventional commits; one vertical slice per commit.

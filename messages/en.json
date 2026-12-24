@@ -44,7 +44,8 @@
     "privacy": "Personal data policy",
     "requisites": "Company details",
     "call": "Call us",
-    "respond": "Send a CV"
+    "respond": "Send a CV",
+    "export": "Certification for export"
   },
   "home": {
     "metaTitle": "SQA Group — Standart and Quality Assessment Group",
@@ -115,6 +116,72 @@
     "docsText": "Accreditation scopes, certification schemes and the body's independence in one place.",
     "ribbonLabSlab": "S-LAB testing laboratory",
     "searchShowAll": "Show all"
+  },
+  "export": {
+    "title": "Certification for export to the USA, Europe and China",
+    "text": "We help companies in Uzbekistan obtain the documents these markets ask for. You deal with us in Tashkent, and the certificate is issued by a body recognised in the importing country.",
+    "origin": "Tashkent",
+    "markets": [
+      {
+        "id": "us",
+        "name": "USA",
+        "short": "FDA, CPC, UL",
+        "docs": [
+          {
+            "name": "FDA facility registration",
+            "text": "for food producers"
+          },
+          {
+            "name": "CPC or GCC certificate",
+            "text": "for children's products and goods under CPSC rules"
+          },
+          {
+            "name": "UL or another NRTL mark",
+            "text": "for electrical equipment"
+          }
+        ]
+      },
+      {
+        "id": "eu",
+        "name": "Europe",
+        "short": "CE, EN",
+        "docs": [
+          {
+            "name": "CE marking and EU declaration of conformity",
+            "text": "for machinery, toys, building products"
+          },
+          {
+            "name": "Technical file and test reports",
+            "text": "the basis of the declaration"
+          },
+          {
+            "name": "Responsible person in the EU",
+            "text": "for consumer products"
+          }
+        ]
+      },
+      {
+        "id": "cn",
+        "name": "China",
+        "short": "CCC, GACC",
+        "docs": [
+          {
+            "name": "CCC certificate",
+            "text": "for goods on the mandatory list"
+          },
+          {
+            "name": "GACC registration",
+            "text": "for food producers"
+          },
+          {
+            "name": "Label in Chinese",
+            "text": "for packaged food"
+          }
+        ]
+      }
+    ],
+    "hint": "The set of documents depends on the product. Send us its name and HS code, and we will tell you what is needed.",
+    "cta": "Find out which documents you need"
   },
   "about": {
     "title": "About us",
@@ -572,6 +639,7 @@
     "opt1": "Product certification",
     "opt2": "Laboratory testing",
     "opt3": "Surveillance",
+    "opt5": "Documents for export",
     "opt4": "Other / consultation",
     "message": "Product and request details *",
     "submit": "Submit application",
@@ -628,9 +696,9 @@
       },
       {
         "key": "export",
-        "title": "Export to Europe",
-        "text": "Certificates and permits for the European market for exporters from Uzbekistan and across Central Asia. We work with European partners: you deal with us in Tashkent, and we handle the European side.",
-        "link": "Send a request"
+        "title": "Export to the USA, Europe and China",
+        "text": "We help exporters from Uzbekistan and across Central Asia obtain certificates and permits. You deal with us in Tashkent, and the certificate is issued by a body recognised in the importing country.",
+        "link": "Which documents are needed"
       },
       {
         "key": "mark",

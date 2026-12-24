@@ -8,7 +8,7 @@ type Item = { key: "management" | "export" | "mark"; title: string; text: string
 
 const HREF: Record<Item["key"], string> = {
   management: "/apply",
-  export: "/apply",
+  export: "/#export",
   mark: "/accreditation/schemes",
 };
 
@@ -21,18 +21,16 @@ const ICON: Record<Item["key"], string> = {
   mark: "M12 2l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 22l-2.4-1.8-3 .2-.9-2.9L3.2 15.8l1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2zM8.5 12.2l2.3 2.3 4.7-4.9",
 };
 
-/** Services beyond the accredited scope: management systems, export to Europe, the conformity mark. */
-export default async function BeyondServices({ heading = true }: { heading?: boolean }) {
+/** Services beyond the accredited scope. The home page leaves the export card out: it has a whole section (ExportSection). */
+export default async function BeyondServices({ without }: { without?: Item["key"] }) {
   const t = await getTranslations("beyond");
-  const items = t.raw("items") as Item[];
+  const items = (t.raw("items") as Item[]).filter((it) => it.key !== without);
   return (
     <div>
-      {heading && (
-        <Reveal>
-          <SectionHeading eyebrow={t("eyebrow")} title={t("title")} />
-        </Reveal>
-      )}
-      <div className="snap-row mt-8 grid gap-5 md:grid-cols-3">
+      <Reveal>
+        <SectionHeading eyebrow={t("eyebrow")} title={t("title")} />
+      </Reveal>
+      <div className={`snap-row mt-8 grid gap-5 ${items.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
         {items.map((it, i) => (
           <Reveal key={it.key} delay={i * 80}>
             <Link href={HREF[it.key]} className="t-learn card card-hover group flex h-full flex-col border-t-2 border-t-primary p-6">

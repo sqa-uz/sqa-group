@@ -16,6 +16,7 @@ import SpinningCounter from "@/components/public/SpinningCounter";
 import StaggerReveal from "@/components/public/StaggerReveal";
 import LearnChevron from "@/components/public/LearnChevron";
 import BeyondServices from "@/components/public/BeyondServices";
+import ExportSection from "@/components/public/ExportSection";
 import StepsTimeline from "@/components/public/StepsTimeline";
 import { ITEMS } from "@/lib/scopeSearch";
 import { pageMetadata } from "@/lib/seo";
@@ -207,6 +208,9 @@ export default async function HomePage({
         </ul>
       </section>
 
+      {/* EXPORT: a globe with the USA, Europe and China, and the documents each market asks for */}
+      <ExportSection canApply={!disabledPages.includes("apply")} />
+
       {/* SERVICES: one large card for the certification body, two for the laboratories */}
       <section className="mx-auto max-w-[1200px] px-4 py-16">
         <Reveal>
@@ -277,9 +281,9 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* BEYOND: management systems, export to Europe, conformity mark */}
+      {/* BEYOND: management systems, conformity mark */}
       <section className="mx-auto max-w-[1200px] px-4 py-16">
-        <BeyondServices />
+        <BeyondServices without="export" />
       </section>
 
       {/* HOW CERTIFICATION WORKS: the rail fills as you scroll */}
@@ -312,7 +316,7 @@ export default async function HomePage({
                       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="draw-icon mt-0.5 shrink-0 text-primary">
                         <path pathLength={1} d={GROUP_LINKS[i]?.icon ?? ""} />
                       </svg>
-                      <span className="text-sm font-medium leading-snug text-ink">{g}</span>
+                      <span className="min-w-0 text-sm font-medium leading-snug text-ink [overflow-wrap:anywhere]">{g}</span>
                     </Link>
                   </Reveal>
                 </li>
