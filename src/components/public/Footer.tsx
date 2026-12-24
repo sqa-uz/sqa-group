@@ -159,6 +159,9 @@ export default function Footer({ hiddenHrefs = [] }: { hiddenHrefs?: string[] })
             {ACCREDITATION.body} · {ACCREDITATION.labSqa} · {ACCREDITATION.labSlab}
           </span>
         </div>
+        <div className="mx-auto max-w-[1200px] px-4 pb-6">
+          <p className="max-w-3xl text-xs leading-relaxed text-white/75">{t("noCopy")}</p>
+        </div>
       </div>
 
       {/* oversized wordmark, cut by the bottom edge of the page */}

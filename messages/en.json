@@ -571,7 +571,8 @@
     "cta": "Need a certificate? Call us or send a request.",
     "docsTitle": "Documents",
     "mapLink": "Open in maps",
-    "stir": "Tax ID (STIR)"
+    "stir": "Tax ID (STIR)",
+    "noCopy": "The design, texts and code of this website are protected by copyright. Without written permission from SQA Group it is forbidden to copy them, to reproduce the look of the website or to use them in other projects, including with the help of artificial intelligence. Texts may be quoted with a link to sqa.uz."
   },
   "admin": {
     "loginTitle": "Administrator sign in"

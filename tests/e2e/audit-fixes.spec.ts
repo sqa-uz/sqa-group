@@ -37,6 +37,8 @@ test.describe("site audit fixes", () => {
     await page.goto("/ru/about");
     await expect(page.locator("#requisites")).toContainText("302714454");
     await expect(page.locator("footer")).toContainText("302714454");
+    await expect(page.locator("footer")).toContainText("Без письменного разрешения SQA Group запрещено копировать");
+    await expect(page.locator('meta[name="tdm-reservation"]')).toHaveAttribute("content", "1");
   });
 
   test("the grouped menu opens and phones have a call button in the bottom bar", async ({ page }) => {
