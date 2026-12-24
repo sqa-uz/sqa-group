@@ -172,7 +172,7 @@ export default async function HomePage({
             </p>
             {!disabledPages.includes("apply") && (
               <div className="t-stagger-line t-stagger-line--3 mt-8">
-                <Link href="/apply" className="t-learn btn-press inline-flex h-13 items-center gap-2 rounded-card bg-white px-7 text-base font-semibold text-[#2003bd]">
+                <Link href="/apply" className="t-learn btn-press inline-flex h-13 items-center gap-2 rounded-card bg-white px-7 text-base font-semibold text-night">
                   {tn("apply")} <LearnChevron size={16} />
                 </Link>
               </div>
@@ -495,7 +495,7 @@ export default async function HomePage({
       )}
 
       {/* APPLY: submit certification application via official government portals */}
-      <section className="guilloche-soft bg-primary">
+      <section className="guilloche-soft bg-night">
         <div className="mx-auto max-w-[1200px] px-4 py-16">
           <Reveal>
             <div className="text-center">

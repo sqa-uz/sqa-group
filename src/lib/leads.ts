@@ -73,7 +73,7 @@ export async function submitApplication(_prev: LeadState | undefined, formData: 
       ].join("\n"),
       html: `
       <div style="font-family:Arial,sans-serif;line-height:1.55;color:#1f2937">
-        <h2 style="margin:0 0 12px;color:#2003bd">Sayt orqali yangi ariza qabul qilindi</h2>
+        <h2 style="margin:0 0 12px;color:#1a2158">Sayt orqali yangi ariza qabul qilindi</h2>
         <p>Quyida ariza beruvchi tomonidan yuborilgan ma'lumotlar keltirilgan.</p>
         <table style="border-collapse:collapse;width:100%;max-width:680px">
           <tbody>

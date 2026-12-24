@@ -51,7 +51,7 @@ export default function Footer({ hiddenHrefs = [] }: { hiddenHrefs?: string[] })
             {!hidden.has("/apply") && (
               <Link
                 href="/apply"
-                className="whitespace-nowrap rounded-card bg-white px-5 py-2.5 text-sm font-semibold text-[#2003bd] transition-colors hover:bg-[#f2f4fb]"
+                className="whitespace-nowrap rounded-card bg-white px-5 py-2.5 text-sm font-semibold text-night transition-colors hover:bg-[#f2f4fb]"
               >
                 {tn("request")} →
               </Link>

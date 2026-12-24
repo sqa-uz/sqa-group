@@ -61,7 +61,7 @@ export default function StaffForm({ staff, locale }: { staff?: StaffData; locale
           </Select>
           <Input label={t.staff.sortOrder} name="order" type="number" min={0} max={10000} defaultValue={value("order", String(staff?.order ?? 0))} />
           <label className="flex items-end gap-2 pb-2">
-            <input type="checkbox" name="published" defaultChecked={published} className="h-4 w-4 accent-[#2003bd]" />
+            <input type="checkbox" name="published" defaultChecked={published} className="h-4 w-4 accent-primary" />
             <span className="text-sm font-semibold">{t.common.showOnSite}</span>
           </label>
           <Input label={t.staff.email} name="email" type="email" defaultValue={value("email", staff?.email ?? "")} />

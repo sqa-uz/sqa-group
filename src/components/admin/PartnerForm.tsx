@@ -46,7 +46,7 @@ export default function PartnerForm({ partner, locale }: { partner?: PartnerData
         </div>
         <div className="mt-4 flex items-center gap-6">
           <label className="flex items-center gap-2">
-            <input type="checkbox" name="published" defaultChecked={published} className="h-4 w-4 accent-[#2003bd]" />
+            <input type="checkbox" name="published" defaultChecked={published} className="h-4 w-4 accent-primary" />
             <span className="text-sm font-semibold">{t.common.showOnSite}</span>
           </label>
           <div className="flex items-center gap-4">

@@ -13,7 +13,7 @@ test.describe("site audit fixes", () => {
     for (const path of ["/ru/about", "/ru/accreditation/schemes", "/ru/what-we-certify"]) {
       await page.goto(path);
       const background = await page.locator("main .guilloche").evaluate((el) => getComputedStyle(el).backgroundColor);
-      expect(background, path).toBe("rgb(22, 2, 127)");
+      expect(background, path).toBe("rgb(16, 21, 58)");
     }
   });
 

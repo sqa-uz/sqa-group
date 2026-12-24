@@ -109,6 +109,7 @@ function NavDropdown({
         className={`nav-link flex items-center gap-1 whitespace-nowrap py-1.5 text-sm font-medium transition-colors hover:text-primary ${
           active ? "text-primary" : "text-ink"
         }`}
+        data-active={active}
         onClick={() => (open ? hide() : show())}
         aria-expanded={open}
         aria-haspopup="true"
@@ -235,7 +236,7 @@ export default function Header({ hiddenHrefs = [], weather = null }: { hiddenHre
             />
           ))}
           {!hidden.has("/contacts") && (
-            <Link href="/contacts" className={linkCls("/contacts")}>
+            <Link href="/contacts" data-active={isActive("/contacts")} className={linkCls("/contacts")}>
               {t("contacts")}
             </Link>
           )}
