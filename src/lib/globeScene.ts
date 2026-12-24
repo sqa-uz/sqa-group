@@ -4,7 +4,9 @@ import { plainDots, webglDots } from "@/lib/globeDots";
 const FLIGHT = 2300; // ms a paper flies from Tashkent to a market
 const PAUSE = 900; // ms between two flights
 const WAVE = 1700; // ms a landing ripples through the dots
-const ENTRANCE = 70; // degrees the globe turns through when the visitor scrolls to it
+const TURN = 1100; // ms the globe takes to turn to the chosen market
+const GLOW = 350; // ms the land of the chosen market takes to light up
+const SMALL = 280; // a globe with a smaller radius (px) shows a third of the dots
 
 export type GlobeScene = { choose: (id: MarketId | null) => void; stop: () => void };
 
@@ -13,14 +15,14 @@ const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2
 /**
  * Brings the globe in `host` to life: land on the first canvas, routes on the second, and the marks
  * (elements with data-mark) that follow their places. The .globe-ball element gives its size and position.
- * Runs only while the globe is on screen. Under reduced motion, or without WebGL, the globe stands still
- * and answers to choices and dragging only.
+ * The globe turns only when the visitor drags it or chooses a market, and stays where it was left.
+ * Papers fly while it is on screen; under reduced motion, or without WebGL, they do not.
  */
 export function startGlobe(host: HTMLElement): GlobeScene {
   const [land, lines] = host.querySelectorAll("canvas");
   const ball = host.querySelector<HTMLElement>(".globe-ball")!;
   const g = lines.getContext("2d")!;
-  const dots = landDots();
+  const { dots, third } = landDots();
   const light = marketLight(dots);
   const gpu = webglDots(land, dots, light);
   const paintDots = gpu ?? plainDots(land, dots, light);
@@ -39,10 +41,40 @@ export function startGlobe(host: HTMLElement): GlobeScene {
   let chosen: MarketId | null = null;
   let flight = { id: MARKET_IDS[0], since: 1500 };
   const waves: { at: Vec; since: number }[] = [];
-  const { top, bottom } = host.getBoundingClientRect();
-  const seenAtOnce = top < window.innerHeight && bottom > 0; // e.g. opened by the menu link #export
-  const view = still || seenAtOnce ? { ...HOME } : { lat: HOME.lat - 14, lon: HOME.lon + ENTRANCE };
-  const drag = { on: false, x: 0, y: 0, until: 0 };
+  const lit: Vec = [1, 1, 1];
+  const view = { ...HOME };
+  let way: { from: View; to: View; since: number } | null = null; // the turn to a chosen market
+  let drag: { x: number; y: number; turning: boolean } | null = null;
+  let stale = false; // the land and the marks no longer match the view
+
+  function drawLand() {
+    const m = rotation(view);
+    const small = r < SMALL;
+    paintDots({
+      turn: m,
+      cx: cx * dpr,
+      cy: cy * dpr,
+      r: r * dpr,
+      dot: (small ? 0.0036 : 0.002) * r * dpr,
+      count: small ? third : dots.length / 3,
+      lit,
+      waves: waves.map((w) => ({ at: w.at, t: Math.min(1, (clock - w.since) / WAVE) })),
+    });
+    for (const { el, at } of marks) {
+      const [x, y, z] = turn(m, ...at);
+      el.style.setProperty("--x", x.toFixed(4));
+      el.style.setProperty("--y", (-y).toFixed(4));
+      el.dataset.far = String(z < 0.04);
+    }
+    stale = false;
+  }
+
+  function drawRoutes() {
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, host.clientWidth, host.clientHeight);
+    const m = rotation(view);
+    for (const id of MARKET_IDS) drawRoute(id, m);
+  }
 
   function drawRoute(id: MarketId, m: number[]) {
     const line = routes[id].map((p) => turn(m, ...p));
@@ -50,7 +82,7 @@ export function startGlobe(host: HTMLElement): GlobeScene {
     const py = (p: Vec) => cy - p[1] * r;
     g.lineCap = "round";
     g.lineWidth = chosen === id ? 2 : 1.5;
-    g.strokeStyle = `rgb(255 255 255 / ${chosen === id ? 0.8 : chosen ? 0.22 : 0.45})`;
+    g.strokeStyle = `rgb(255 255 255 / ${chosen === id ? 0.9 : chosen ? 0.3 : 0.6})`;
     g.beginPath();
     line.forEach((p, i) => {
       if (hidden(p)) return;
@@ -96,34 +128,6 @@ export function startGlobe(host: HTMLElement): GlobeScene {
     g.restore();
   }
 
-  function draw() {
-    const m = rotation(view);
-    paintDots({
-      turn: m,
-      cx: cx * dpr,
-      cy: cy * dpr,
-      r: r * dpr,
-      pick: MARKET_IDS.map((id) => (chosen === id ? 0.6 : chosen ? 0 : 0.2)) as Vec,
-      waves: waves.map((w) => ({ at: w.at, t: Math.min(1, (clock - w.since) / WAVE) })),
-    });
-    g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    g.clearRect(0, 0, host.clientWidth, host.clientHeight);
-    for (const id of MARKET_IDS) drawRoute(id, m);
-    for (const { el, at } of marks) {
-      const [x, y, z] = turn(m, ...at);
-      el.style.setProperty("--x", x.toFixed(4));
-      el.style.setProperty("--y", (-y).toFixed(4));
-      el.dataset.far = String(z < 0.04);
-    }
-  }
-
-  /** Where the globe wants to face now: the resting view or the chosen market, with a slow sway. */
-  function goal(): View {
-    const to = chosen ? MARKETS[chosen].view : HOME;
-    if (still) return to;
-    return { lat: to.lat + 1.5 * Math.sin(clock / 5200), lon: to.lon + 6 * Math.sin(clock / 3900) };
-  }
-
   function arrive(id: MarketId) {
     waves.push({ at: ends[id], since: clock });
     const mark = marks.find((m) => m.at === ends[id])!.el;
@@ -132,27 +136,42 @@ export function startGlobe(host: HTMLElement): GlobeScene {
     mark.classList.add("is-stamped");
   }
 
+  /** One frame of the turn to the chosen market and of its light. */
+  function follow(dt: number) {
+    if (way) {
+      const t = ease(Math.min(1, (clock - way.since) / TURN));
+      const { from, to } = way;
+      view.lat = from.lat + (to.lat - from.lat) * t;
+      view.lon = from.lon + ((((to.lon - from.lon) % 360) + 540) % 360 - 180) * t; // the short way round
+      if (t === 1) way = null;
+      stale = true;
+    }
+    MARKET_IDS.forEach((id, i) => {
+      const goal = !chosen || chosen === id ? 1 : 0;
+      if (lit[i] === goal) return;
+      lit[i] = goal ? Math.min(1, lit[i] + dt / GLOW) : Math.max(0, lit[i] - dt / GLOW);
+      stale = true;
+    });
+  }
+
   function step(now: number) {
     const dt = Math.min(50, now - before);
     before = now;
     clock += dt;
-    if (!drag.on && clock > drag.until) {
-      const to = goal();
-      const pull = 1 - Math.exp(-dt / 480);
-      view.lat += (to.lat - view.lat) * pull;
-      view.lon += ((((to.lon - view.lon) % 360) + 540) % 360 - 180) * pull;
-    }
+    follow(dt);
+    if (waves.length) stale = true;
     if (waves.length && clock - waves[0].since > WAVE) waves.shift();
     if (clock - flight.since > FLIGHT) {
       arrive(flight.id);
       flight = { id: chosen ?? MARKET_IDS[(MARKET_IDS.indexOf(flight.id) + 1) % MARKET_IDS.length], since: clock + PAUSE };
     }
-    draw();
+    if (stale) drawLand();
+    drawRoutes();
     raf = requestAnimationFrame(step);
   }
 
   const size = new ResizeObserver(() => {
-    dpr = Math.min(2, window.devicePixelRatio || 1);
+    dpr = Math.min(3, window.devicePixelRatio || 1);
     r = ball.offsetWidth / 2;
     cx = ball.offsetLeft + r;
     cy = ball.offsetTop + r;
@@ -160,7 +179,8 @@ export function startGlobe(host: HTMLElement): GlobeScene {
       canvas.width = Math.round(host.clientWidth * dpr);
       canvas.height = Math.round(host.clientHeight * dpr);
     }
-    draw();
+    drawLand();
+    drawRoutes();
   });
   size.observe(host);
 
@@ -173,21 +193,30 @@ export function startGlobe(host: HTMLElement): GlobeScene {
   seen.observe(host);
 
   const down = (e: PointerEvent) => {
-    if (e.button || (e.target as HTMLElement).closest("button")) return;
-    Object.assign(drag, { on: true, x: e.clientX, y: e.clientY });
-    host.setPointerCapture(e.pointerId);
+    if (e.button || !e.isPrimary || (e.target as HTMLElement).closest("button")) return;
+    drag = { x: e.clientX, y: e.clientY, turning: false };
   };
   const move = (e: PointerEvent) => {
-    if (!drag.on) return;
+    if (!drag) return;
+    if (!e.buttons) return up(); // the button was let go where the page could not see it
+    const [dx, dy] = [e.clientX - drag.x, e.clientY - drag.y];
+    if (!drag.turning) {
+      // a finger that scrolls the page, or a click with a shaky hand, does not turn the globe
+      if (Math.abs(dx) < 6 && (e.pointerType === "touch" || Math.abs(dy) < 6)) return;
+      host.setPointerCapture(e.pointerId);
+      way = null;
+    }
+    drag = { x: e.clientX, y: e.clientY, turning: true };
     const degrees = 57.3 / r;
-    view.lon -= (e.clientX - drag.x) * degrees * 1.2;
-    view.lat = Math.min(80, Math.max(0, view.lat + (e.clientY - drag.y) * degrees * 0.8));
-    Object.assign(drag, { x: e.clientX, y: e.clientY });
-    if (still) draw();
+    view.lon -= dx * degrees * 1.2;
+    view.lat = Math.min(80, Math.max(0, view.lat + dy * degrees * 0.8));
+    stale = true;
+    if (!still) return;
+    drawLand();
+    drawRoutes();
   };
   const up = () => {
-    if (!drag.on) return;
-    Object.assign(drag, { on: false, until: clock + 1800 }); // a moment to look before the globe turns back
+    drag = null;
   };
   const events = { pointerdown: down, pointermove: move, pointerup: up, pointercancel: up } as const;
   for (const [name, handler] of Object.entries(events)) host.addEventListener(name, handler as EventListener);
@@ -195,11 +224,15 @@ export function startGlobe(host: HTMLElement): GlobeScene {
   return {
     choose(id) {
       chosen = id;
-      drag.until = 0;
-      if (still) {
-        Object.assign(view, goal());
-        draw();
-      } else if (id) flight = { id, since: clock + 300 };
+      const to = id ? MARKETS[id].view : HOME;
+      way = { from: { ...view }, to, since: clock };
+      if (id) flight = { id, since: clock + 300 };
+      if (!still) return;
+      Object.assign(view, to);
+      way = null;
+      MARKET_IDS.forEach((m, i) => (lit[i] = Number(!id || m === id)));
+      drawLand();
+      drawRoutes();
     },
     stop() {
       cancelAnimationFrame(raf);
