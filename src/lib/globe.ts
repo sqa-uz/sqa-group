@@ -99,13 +99,13 @@ export const hidden = ([x, y, z]: Vec) => z < 0 && x * x + y * y < 1;
  */
 export const TASHKENT = { lat: 41.3, lon: 69.2 };
 export const MARKETS = {
-  us: { lat: 40.7, lon: -74, view: { lat: 52, lon: -4 }, land: { lat: 41, lon: -94, radius: 24 } },
-  eu: { lat: 51.2, lon: 6.4, view: { lat: 50, lon: 24 }, land: { lat: 49, lon: 12, radius: 17 } },
-  cn: { lat: 39.9, lon: 116.4, view: { lat: 50, lon: 46 }, land: { lat: 35, lon: 106, radius: 20 } },
+  us: { lat: 40.7, lon: -74, view: { lat: 50, lon: -30 }, land: { lat: 41, lon: -94, radius: 24 } },
+  eu: { lat: 51.2, lon: 6.4, view: { lat: 48, lon: 34 }, land: { lat: 49, lon: 12, radius: 17 } },
+  cn: { lat: 39.9, lon: 116.4, view: { lat: 46, lon: 92 }, land: { lat: 35, lon: 106, radius: 20 } },
 } as const;
 export type MarketId = keyof typeof MARKETS;
 export const MARKET_IDS = Object.keys(MARKETS) as MarketId[];
-/** The resting view shows Tashkent and all three markets at once. */
+/** The first view shows Tashkent and all three markets at once. From this height they stay on the near side all the way round. */
 export const HOME: View = { lat: 54, lon: 21 };
 
 /**

@@ -258,7 +258,7 @@ a[class*="hover:underline"]:hover {
   --d: min(760px, 94vw); /* globe */
   --drop: 36px; /* from the text to the globe */
   position: relative;
-  height: calc(var(--d) * 0.665 + var(--drop)); /* the band below cuts off the southern edge */
+  height: calc(var(--d) * 0.69 + var(--drop)); /* the band below cuts off the southern edge */
   overflow: hidden;
   overflow: clip; /* unlike hidden, never scrolls when a mark takes the focus */
   touch-action: pan-y;
@@ -275,6 +275,8 @@ a[class*="hover:underline"]:hover {
   border-radius: 50%;
   background: #1a2158;
 }
+/* routes that pass behind the pole fade out before they reach the text above the globe */
+.globe-routes { mask-image: linear-gradient(transparent calc(var(--drop) * 0.4), #000 calc(var(--drop) + var(--d) * 0.1)); }
 /* a mark stands on its place; the scene moves --x and --y (in globe radii) as the globe turns */
 .globe-mark {
   position: absolute;
@@ -282,22 +284,25 @@ a[class*="hover:underline"]:hover {
   left: 50%;
   transform: translate(calc(var(--x) * var(--d) / 2), calc(var(--y) * var(--d) / 2));
   transition: opacity var(--duration-fast), visibility var(--duration-fast);
+  will-change: transform;
 }
 .globe-mark[data-far="true"] { opacity: 0; visibility: hidden; }
 .globe-home { pointer-events: none; }
 .globe-home i { position: absolute; top: -6px; left: -6px; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
-.globe-home span { position: absolute; top: 10px; left: 0; padding: 0 4px; background: #1a2158; font-size: 14px; font-weight: 700; line-height: 18px; white-space: nowrap; } /* the ground clears the dots under the name */
+.globe-home span { position: absolute; top: 10px; left: 0; translate: -50%; padding: 0 4px; background: #1a2158; font-size: 14px; font-weight: 700; line-height: 18px; white-space: nowrap; } /* the ground clears the dots under the name */
 /* the paper arrives: the pin is stamped like the seal in the hero check */
 .globe-pin path { stroke-dasharray: 1; }
 .is-stamped .globe-pin { animation: pin-stamp 520ms cubic-bezier(0.3, 0, 0.2, 1); }
 .is-stamped .globe-pin path { animation: draw-line 380ms var(--ease-smooth-out) 200ms backwards; }
 @keyframes pin-stamp { 0% { transform: scale(1); } 35% { transform: scale(1.45); } 70% { transform: scale(0.94); } 100% { transform: scale(1); } }
 
-/* The plate stands --out beside its place and --up above it; the pin goes back to the place itself. */
+/* The plate stands above its place; the pin goes back down to the place itself. */
+.globe-mark { --pin: 28px; --up: 24px; }
 .globe-plate {
   position: absolute;
-  right: var(--out);
+  left: 0;
   bottom: var(--up);
+  translate: -50%;
   padding: 7px 16px 9px;
   border-radius: var(--radius-card);
   background: #fff;
@@ -315,7 +320,7 @@ a[class*="hover:underline"]:hover {
 .globe-plate:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .globe-pin {
   position: absolute;
-  right: calc(-1 * var(--out) - var(--pin) / 2);
+  left: calc(50% - var(--pin) / 2);
   bottom: calc(-1 * var(--up) - var(--pin) / 2);
   display: grid;
   place-items: center;
@@ -325,27 +330,14 @@ a[class*="hover:underline"]:hover {
   background: #fff;
   color: var(--color-night);
 }
-.globe-mark { --pin: 28px; --out: -14px; --up: 24px; }
-[data-mark="us"] { --out: 20px; --up: -4px; }
-[data-mark="cn"] { --out: 20px; --up: -4px; }
-[data-mark="cn"] .globe-plate { right: auto; left: var(--out); }
-[data-mark="cn"] .globe-pin { right: auto; left: calc(-1 * var(--out) - var(--pin) / 2); }
-
-/* tablets: the outer plates stand on the globe, not beside it */
 @media (max-width: 1100px) {
   .globe-plate { padding: 6px 12px 7px; font-size: 17px; }
-  [data-mark="us"], [data-mark="cn"] { --out: calc(var(--pin) / -2); --up: 22px; }
-  [data-mark="us"] .globe-plate { right: auto; left: var(--out); }
-  [data-mark="us"] .globe-pin { right: auto; left: calc(-1 * var(--out) - var(--pin) / 2); }
-  [data-mark="cn"] .globe-plate { left: auto; right: var(--out); }
-  [data-mark="cn"] .globe-pin { left: auto; right: calc(-1 * var(--out) - var(--pin) / 2); }
 }
 @media (max-width: 767px) {
   .globe-stage { --d: 104vw; --drop: 20px; margin-inline: -1rem; } /* edge to edge */
-  .globe-mark, [data-mark="us"], [data-mark="cn"] { --pin: 22px; --out: -11px; --up: 17px; }
+  .globe-mark { --pin: 22px; --up: 17px; }
   .globe-plate { padding: 5px 10px 6px; font-size: 15px; line-height: 1.2; }
   .globe-pin svg { width: 13px; height: 13px; }
-  .globe-home span { left: auto; right: -10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .is-stamped .globe-pin, .is-stamped .globe-pin path { animation: none; }

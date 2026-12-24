@@ -35,12 +35,20 @@ describe("dotted globe", () => {
     expect(turn(m, ...vector(41.3, 90))[0]).toBeGreaterThan(0);
   });
 
-  it("keeps Tashkent and every market on the near side in every view", () => {
-    for (const view of [HOME, ...MARKET_IDS.map((id) => MARKETS[id].view)]) {
-      const m = rotation(view);
-      for (const place of [TASHKENT, ...MARKET_IDS.map((id) => MARKETS[id])]) {
-        expect(turn(m, ...vector(place.lat, place.lon))[2], JSON.stringify({ view, place })).toBeGreaterThan(0.04);
-      }
+  it("keeps Tashkent and every market on the near side all the way round", () => {
+    for (let lon = -180; lon < 180; lon += 5) {
+      const m = rotation({ lat: HOME.lat, lon });
+      for (const place of [TASHKENT, ...MARKET_IDS.map((id) => MARKETS[id])]) expect(turn(m, ...vector(place.lat, place.lon))[2]).toBeGreaterThan(0.04);
+    }
+  });
+
+  it("brings the chosen market to the front, with Tashkent in the picture", () => {
+    for (const id of MARKET_IDS) {
+      const m = rotation(MARKETS[id].view);
+      expect(turn(m, ...vector(MARKETS[id].lat, MARKETS[id].lon))[2], id).toBeGreaterThan(0.8);
+      const [, y, z] = turn(m, ...vector(TASHKENT.lat, TASHKENT.lon));
+      expect(z, id).toBeGreaterThan(0.3);
+      expect(y, id).toBeLessThan(0.8);
     }
   });
 
