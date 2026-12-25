@@ -900,7 +900,7 @@
     "code": "Rasmdagi misol javobi",
     "show": "Holatni ko'rsatish",
     "asking": "Tekshirilmoqda…",
-    "privacy": "Raqam brauzeringizdan to'g'ridan-to'g'ri TRISga yuboriladi. Biz uni olmaymiz va saqlamaymiz.",
+    "privacy": "Ma'lumotlar brauzeringizdan to'g'ridan-to'g'ri TRISga yuboriladi. Biz ularni olmaymiz va saqlamaymiz.",
     "codeError": "Rasmdagi misol javobi noto'g'ri. Yangi rasm bilan qayta urinib ko'ring.",
     "notFound": "TRIS bu arizani ko'rsatmadi. Raqamni va rasmdagi misol javobini tekshiring.",
     "offline": "TRIS hozir javob bermayapti. Keyinroq urinib ko'ring.",
@@ -910,15 +910,32 @@
     "stageDone": "bosqich o'tildi",
     "stageNow": "hozirgi bosqich",
     "stageNext": "hali oldinda",
-    "source": "Ma'lumotlar va bosqich nomlari TRISdan olingan. Arizangiz bizda bo'lsa va savolingiz bo'lsa, qo'ng'iroq qiling:"
+    "source": "Ma'lumotlar va bosqich nomlari TRISdan olingan. Arizangiz bizda bo'lsa va savolingiz bo'lsa, qo'ng'iroq qiling:",
+    "innError": "Arizachining STIR yoki JSHSHIRini tekshiring."
   },
   "certCheck": {
     "title": "Sertifikat haqiqiyligini tekshirish",
-    "intro": "Muvofiqlik sertifikatini «Yagona darcha» davlat portalida (singlewindow.uz) tekshiring.",
+    "intro": "Muvofiqlik sertifikati raqamini va arizachining STIRini kiriting. Ma'lumotlar TRIS tizimidagi davlat reyestridan olinadi.",
     "number": "Sertifikat raqami",
-    "open": "«Yagona darcha»da tekshirish",
-    "how": "Raqamdan nusxa olamiz va portalni ochamiz. U yerda «Сертификат соответствия» turini tanlang, raqamni qo'ying va rasmdagi kodni kiriting.",
-    "copied": "Raqamdan nusxa olindi, uni ochilgan sahifaga qo'ying."
+    "inn": "Arizachining STIR yoki JSHSHIRi",
+    "show": "Sertifikatni tekshirish",
+    "notFound": "Reyestrda bunday ma'lumotli sertifikat topilmadi. Raqam va STIRni tekshiring.",
+    "result": "Sertifikat № {number}",
+    "state": {
+      "active": "Amalda",
+      "cancelled": "Bekor qilingan",
+      "rejected": "Rad etilgan",
+      "changed": "O'zgartirish kiritilgan",
+      "expired": "Muddati o'tgan",
+      "unknown": "Reyestrda holati ko'rsatilmagan"
+    },
+    "from": "Ro'yxatga olingan sana",
+    "until": "Amal qilish muddati",
+    "owner": "Arizachi",
+    "body": "Sertifikatlashtirish organi",
+    "products": "Mahsulot",
+    "code": "TIF TN kodi: {code}",
+    "source": "Ma'lumotlar muvofiqlik sertifikatlari davlat reyestridan (TRIS)."
   },
   "requisites": {
     "title": "Rekvizitlar",

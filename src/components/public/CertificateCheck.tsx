@@ -1,34 +1,75 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import TrisForm, { inputCls, labelCls } from "@/components/public/TrisForm";
+import { TRIS_REGISTER_PAGE, askCertificate, type Certificate } from "@/lib/tris";
 
-/** Public search of the customs Single Window. It can be used only on its own page: it answers no other site and has its own picture code. */
-const SINGLE_WINDOW = "https://singlewindow.uz/poiskCRP/poiskCRP.jsp";
+/** Day, month, year as on the certificate itself, in Tashkent time. */
+const date = (d: Date) => new Intl.DateTimeFormat("ru-RU", { timeZone: "Asia/Tashkent" }).format(d);
 
-/** Copies the certificate number and opens the official search in a new tab; the number itself is not sent anywhere. */
-export default function CertificateCheck() {
+/** Looks a certificate of conformity up in the state register. */
+export default function CertificateCheck({ later }: { later?: boolean }) {
   const t = useTranslations("certCheck");
+  const locale = useLocale();
   const [number, setNumber] = useState("");
-  const [copied, setCopied] = useState(false);
+  const [inn, setInn] = useState("");
 
-  const copy = () => {
-    // the browser opens the page by itself; without the clipboard the visitor types the number there
-    navigator.clipboard?.writeText(number.trim()).then(() => setCopied(true), () => setCopied(false));
-  };
+  const result = (c: Certificate) => (
+    <>
+      <h2 className="text-sm font-semibold text-ink-soft">{t("result", { number: c.number })}</h2>
+      <p className="mt-1 text-2xl font-bold leading-snug">{t(`state.${c.state ?? "unknown"}`)}</p>
+      <dl className="mt-5 space-y-3 leading-snug">
+        {[
+          [t("from"), c.from && date(c.from)],
+          [t("until"), c.until && date(c.until)],
+          [t("owner"), c.owner],
+          [t("body"), c.body],
+        ].map(
+          ([name, value]) =>
+            value && (
+              <div key={name}>
+                <dt className="text-sm text-ink-soft">{name}</dt>
+                <dd className="font-semibold [overflow-wrap:anywhere]">{value}</dd>
+              </div>
+            )
+        )}
+        {c.products.length > 0 && (
+          <div>
+            <dt className="text-sm text-ink-soft">{t("products")}</dt>
+            {c.products.map((p, i) => (
+              <dd key={i} className="mt-1 max-h-48 overflow-y-auto [overflow-wrap:anywhere]">
+                {p.name}
+                {p.code && <span className="block text-sm text-ink-soft">{t("code", { code: p.code })}</span>}
+              </dd>
+            ))}
+          </div>
+        )}
+      </dl>
+      <p className="mt-6 text-sm leading-relaxed text-ink-soft">{t("source")}</p>
+    </>
+  );
 
   return (
-    <form action={SINGLE_WINDOW} target="_blank" rel="noopener noreferrer" onSubmit={copy} className="card p-5 sm:p-7">
-      <label className="block">
-        <span className="mb-1.5 block text-sm font-semibold">{t("number")}</span>
-        {/* no name: the number must not go into the address of the other site */}
-        <input required maxLength={40} autoComplete="off" value={number} onChange={(e) => setNumber(e.target.value)} className="w-full rounded-card border border-line bg-paper px-4 py-3 text-base text-ink outline-none transition-colors focus:border-primary" />
-      </label>
-      <button type="submit" className="btn-press mt-6 w-full rounded-card bg-primary px-8 py-3.5 text-base font-semibold text-white transition-colors hover:bg-primary-bright sm:w-auto">
-        {t("open")} ↗
-      </button>
-      <p className="mt-4 text-sm leading-relaxed text-ink-soft">{t("how")}</p>
-      <p aria-live="polite" className="text-sm font-semibold text-primary">{copied && <span className="mt-3 block">{t("copied")}</span>}</p>
-    </form>
+    <TrisForm
+      later={later}
+      show={t("show")}
+      notFound={t("notFound")}
+      page={TRIS_REGISTER_PAGE}
+      ask={(code, key) => askCertificate(number, inn, code, key, locale)}
+      result={result}
+      fields={
+        <div className="grid gap-5 sm:grid-cols-2">
+          <label className="block">
+            <span className={labelCls}>{t("number")}</span>
+            <input name="certificate" required maxLength={40} autoComplete="off" value={number} onChange={(e) => setNumber(e.target.value)} className={inputCls} />
+          </label>
+          <label className="block">
+            <span className={labelCls}>{t("inn")}</span>
+            <input name="inn" required maxLength={20} inputMode="numeric" autoComplete="off" value={inn} onChange={(e) => setInn(e.target.value)} className={inputCls} />
+          </label>
+        </div>
+      }
+    />
   );
 }
