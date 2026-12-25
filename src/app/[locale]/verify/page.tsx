@@ -1,4 +1,6 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import CertificateCheck from "@/components/public/CertificateCheck";
 import Reveal from "@/components/public/Reveal";
 import { guardPage } from "@/lib/pageSettings";
 import { pageMetadata } from "@/lib/seo";
@@ -18,6 +20,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ locale:
   setRequestLocale(locale);
   await guardPage("verify");
   const t = await getTranslations("verify");
+  const tcc = await getTranslations("certCheck");
   const mailto = `mailto:${COMPANY.email}?subject=${encodeURIComponent(t("askSubject"))}`;
 
   return (
@@ -26,6 +29,14 @@ export default async function VerifyPage({ params }: { params: Promise<{ locale:
         <h1 className="text-3xl font-black tracking-tight sm:text-4xl">{t("title")}</h1>
         <p className="mt-4 max-w-3xl text-lg leading-relaxed text-ink-soft">{t("intro")}</p>
       </Reveal>
+
+      <section className="mt-10">
+        <h2 className="text-xl font-bold">{tcc("title")}</h2>
+        <p className="mb-5 mt-2 leading-relaxed text-ink-soft">{tcc("intro")}</p>
+        <NextIntlClientProvider messages={{ certCheck: (await getMessages()).certCheck }}>
+          <CertificateCheck />
+        </NextIntlClientProvider>
+      </section>
 
       <div className="mt-10 grid gap-5 md:grid-cols-2">
         <Reveal>

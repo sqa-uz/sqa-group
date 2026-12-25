@@ -912,6 +912,14 @@
     "stageNext": "still ahead",
     "source": "Data and stage names come from TRIS. If your application is with us and you have a question, call:"
   },
+  "certCheck": {
+    "title": "Check that a certificate is genuine",
+    "intro": "Check a certificate of conformity on the state Single Window portal (singlewindow.uz).",
+    "number": "Certificate number",
+    "open": "Check in the Single Window",
+    "how": "We copy the number and open the portal (in Russian). There choose «Сертификат соответствия» (certificate of conformity), paste the number and enter the code from the picture.",
+    "copied": "The number is copied: paste it on the page that opened."
+  },
   "requisites": {
     "title": "Company details",
     "address": "Registered address",

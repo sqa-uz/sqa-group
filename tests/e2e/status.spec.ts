@@ -53,7 +53,7 @@ test("the home page asks TRIS only when the visitor turns to the form", async ({
   page.on("request", (r) => r.url().startsWith("https://api.tris.uz/") && asked++);
   await tris(page, { status: 200, json: { data: [{ name_uz: "Sinov", is_completed: false, is_current: true }] } });
   await page.goto("/ru");
-  await expect(page.locator("#status form")).toBeVisible();
+  await expect(page.locator("#status").getByLabel("Номер заявки")).toBeVisible();
   expect(asked).toBe(0);
   await fill(page);
   await expect(page.locator('#status [aria-current="step"]')).toContainText("Sinov");

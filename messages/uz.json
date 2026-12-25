@@ -912,6 +912,14 @@
     "stageNext": "hali oldinda",
     "source": "Ma'lumotlar va bosqich nomlari TRISdan olingan. Arizangiz bizda bo'lsa va savolingiz bo'lsa, qo'ng'iroq qiling:"
   },
+  "certCheck": {
+    "title": "Sertifikat haqiqiyligini tekshirish",
+    "intro": "Muvofiqlik sertifikatini «Yagona darcha» davlat portalida (singlewindow.uz) tekshiring.",
+    "number": "Sertifikat raqami",
+    "open": "«Yagona darcha»da tekshirish",
+    "how": "Raqamdan nusxa olamiz va portalni ochamiz. U yerda «Сертификат соответствия» turini tanlang, raqamni qo'ying va rasmdagi kodni kiriting.",
+    "copied": "Raqamdan nusxa olindi, uni ochilgan sahifaga qo'ying."
+  },
   "requisites": {
     "title": "Rekvizitlar",
     "address": "Yuridik manzil",
