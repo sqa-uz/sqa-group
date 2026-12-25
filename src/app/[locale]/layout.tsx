@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Golos_Text } from "next/font/google";
+import { golos } from "@/fonts/golos";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -14,13 +14,6 @@ import { PAGES } from "@/lib/pages";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { getTashkentWeather } from "@/lib/weather";
 import { SITE_URL } from "@/lib/seo";
-
-const golos = Golos_Text({
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  variable: "--font-golos",
-  display: "swap",
-});
 
 /** Message namespaces used by "use client" components (Header, forms, search, org chart). */
 const CLIENT_NAMESPACES = ["nav", "common", "apply", "appeals", "consent", "products", "structurePage"] as const;

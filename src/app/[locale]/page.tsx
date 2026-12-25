@@ -18,6 +18,7 @@ import StaggerReveal from "@/components/public/StaggerReveal";
 import LearnChevron from "@/components/public/LearnChevron";
 import BeyondServices from "@/components/public/BeyondServices";
 import ExportSection from "@/components/public/ExportSection";
+import CertificateCheck from "@/components/public/CertificateCheck";
 import StatusCheck from "@/components/public/StatusCheck";
 import StepsTimeline from "@/components/public/StepsTimeline";
 import { ITEMS } from "@/lib/scopeSearch";
@@ -111,6 +112,7 @@ export default async function HomePage({
   const tn = await getTranslations("nav");
   const ta = await getTranslations("about");
   const ts = await getTranslations("status");
+  const tcc = await getTranslations("certCheck");
   const staffCount = await prisma.staff.count({ where: { published: true } });
   const steps = ta.raw("steps") as { title: string; text: string }[];
   const groups = ta.raw("groups") as string[];
@@ -123,6 +125,11 @@ export default async function HomePage({
     ...(staffCount > 0 ? [{ value: staffCount, label: ta("statTeam") }] : []),
   ];
   const disabledPages = await getDisabledPageKeys();
+  const messages = await getMessages();
+  const checks = [
+    ...(disabledPages.includes("status") ? [] : [{ title: ts("title"), text: ts("intro"), form: <StatusCheck later /> }]),
+    ...(disabledPages.includes("verify") ? [] : [{ title: tcc("title"), text: tcc("intro"), form: <CertificateCheck /> }]),
+  ];
 
   const [staff, news, partners] = await Promise.all([
     prisma.staff.findMany({
@@ -211,19 +218,19 @@ export default async function HomePage({
         </ul>
       </section>
 
-      {/* APPLICATION STATUS: asked from TRIS by the visitor's browser */}
-      {!disabledPages.includes("status") && (
+      {/* CHECKS: application status from TRIS, certificate in the Single Window */}
+      {checks.length > 0 && (
         <section id="status" className="scroll-mt-16 bg-band">
-          <div className="mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)] gap-6 px-4 py-12 lg:grid-cols-[1fr_minmax(0,38rem)] lg:gap-14 lg:py-16">
-            <div>
-              <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight sm:text-3xl">{ts("title")}</h2>
-              <p className="mt-3 max-w-xl leading-relaxed text-ink-soft sm:text-lg">{ts("intro")}</p>
-            </div>
-            <div>
-              <NextIntlClientProvider messages={{ status: (await getMessages()).status }}>
-                <StatusCheck later />
-              </NextIntlClientProvider>
-            </div>
+          <div className={`mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-12 px-4 py-12 lg:py-16 ${checks.length > 1 ? "lg:grid-cols-2" : ""}`}>
+            <NextIntlClientProvider messages={{ status: messages.status, certCheck: messages.certCheck }}>
+              {checks.map((c) => (
+                <div key={c.title} className="max-w-[38rem]">
+                  <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight sm:text-3xl">{c.title}</h2>
+                  <p className="mb-6 mt-3 leading-relaxed text-ink-soft sm:text-lg lg:min-h-[3.6em]">{c.text}</p>
+                  {c.form}
+                </div>
+              ))}
+            </NextIntlClientProvider>
           </div>
         </section>
       )}

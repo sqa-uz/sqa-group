@@ -1,13 +1,6 @@
 import type { Metadata } from "next";
-import { Golos_Text } from "next/font/google";
+import { golos } from "@/fonts/golos";
 import "../globals.css";
-
-const golos = Golos_Text({
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-golos",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: { default: "SQA Admin", template: "%s · SQA Admin" },
