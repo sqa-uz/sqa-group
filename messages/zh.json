@@ -900,7 +900,7 @@
     "code": "图片算式的答案",
     "show": "查看状态",
     "asking": "查询中…",
-    "privacy": "编号由您的浏览器直接发送至 TRIS，我们不接收也不保存。",
+    "privacy": "信息由您的浏览器直接发送至 TRIS，我们不接收也不保存。",
     "codeError": "图片算式的答案不正确，请用新图片重试。",
     "notFound": "TRIS 未显示该申请，请核对编号和图片算式的答案。",
     "offline": "TRIS 暂时没有响应，请稍后再试。",
@@ -910,15 +910,32 @@
     "stageDone": "已完成",
     "stageNow": "当前阶段",
     "stageNext": "尚未开始",
-    "source": "数据和阶段名称来自 TRIS。如果您的申请由我们受理并有疑问，请致电："
+    "source": "数据和阶段名称来自 TRIS。如果您的申请由我们受理并有疑问，请致电：",
+    "innError": "请核对申请人的 STIR 或 PINFL。"
   },
   "certCheck": {
     "title": "证书真伪查询",
-    "intro": "在国家“单一窗口”门户网站（singlewindow.uz）查询合格证书。",
+    "intro": "输入合格证书编号和申请人税号（STIR），数据来自 TRIS 系统中的国家登记册。",
     "number": "证书编号",
-    "open": "前往“单一窗口”查询",
-    "how": "我们会复制编号并打开该网站（俄语）。请在网站上选择“Сертификат соответствия”（合格证书），粘贴编号并输入图片中的验证码。",
-    "copied": "编号已复制，请粘贴到打开的页面中。"
+    "inn": "申请人税号（STIR 或 PINFL）",
+    "show": "查询证书",
+    "notFound": "登记册中没有符合该信息的证书，请核对编号和税号。",
+    "result": "证书编号 {number}",
+    "state": {
+      "active": "有效",
+      "cancelled": "已注销",
+      "rejected": "已驳回",
+      "changed": "已变更",
+      "expired": "已过期",
+      "unknown": "登记册未注明状态"
+    },
+    "from": "登记日期",
+    "until": "有效期至",
+    "owner": "申请人",
+    "body": "认证机构",
+    "products": "产品",
+    "code": "HS编码：{code}",
+    "source": "数据来自国家合格证书登记册（TRIS）。"
   },
   "requisites": {
     "title": "公司信息",

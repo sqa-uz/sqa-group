@@ -21,6 +21,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ locale:
   await guardPage("verify");
   const t = await getTranslations("verify");
   const tcc = await getTranslations("certCheck");
+  const messages = await getMessages();
   const mailto = `mailto:${COMPANY.email}?subject=${encodeURIComponent(t("askSubject"))}`;
 
   return (
@@ -33,7 +34,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ locale:
       <section className="mt-10">
         <h2 className="text-xl font-bold">{tcc("title")}</h2>
         <p className="mb-5 mt-2 leading-relaxed text-ink-soft">{tcc("intro")}</p>
-        <NextIntlClientProvider messages={{ certCheck: (await getMessages()).certCheck }}>
+        <NextIntlClientProvider messages={{ certCheck: messages.certCheck, status: messages.status }}>
           <CertificateCheck />
         </NextIntlClientProvider>
       </section>

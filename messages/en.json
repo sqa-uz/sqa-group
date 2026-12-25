@@ -900,7 +900,7 @@
     "code": "Answer from the picture",
     "show": "Show status",
     "asking": "Checking…",
-    "privacy": "The number goes from your browser straight to TRIS. We neither receive nor store it.",
+    "privacy": "Your entries go from your browser straight to TRIS. We neither receive nor store them.",
     "codeError": "The answer from the picture is wrong. Try again with the new picture.",
     "notFound": "TRIS did not show this application. Check the number and the answer from the picture.",
     "offline": "TRIS is not responding right now. Please try later.",
@@ -910,15 +910,32 @@
     "stageDone": "stage completed",
     "stageNow": "current stage",
     "stageNext": "still ahead",
-    "source": "Data and stage names come from TRIS. If your application is with us and you have a question, call:"
+    "source": "Data and stage names come from TRIS. If your application is with us and you have a question, call:",
+    "innError": "Check the applicant's STIR or PINFL."
   },
   "certCheck": {
     "title": "Check that a certificate is genuine",
-    "intro": "Check a certificate of conformity on the state Single Window portal (singlewindow.uz).",
+    "intro": "Enter the number of the certificate of conformity and the applicant's tax ID (STIR). The data comes from the state register in TRIS.",
     "number": "Certificate number",
-    "open": "Check in the Single Window",
-    "how": "We copy the number and open the portal (in Russian). There choose «Сертификат соответствия» (certificate of conformity), paste the number and enter the code from the picture.",
-    "copied": "The number is copied: paste it on the page that opened."
+    "inn": "Applicant's STIR or PINFL",
+    "show": "Check certificate",
+    "notFound": "The register has no certificate with these details. Check the number and the tax ID.",
+    "result": "Certificate No. {number}",
+    "state": {
+      "active": "Valid",
+      "cancelled": "Cancelled",
+      "rejected": "Rejected",
+      "changed": "Amended",
+      "expired": "Expired",
+      "unknown": "The register gives no status"
+    },
+    "from": "Registration date",
+    "until": "Valid until",
+    "owner": "Applicant",
+    "body": "Certification body",
+    "products": "Products",
+    "code": "HS code: {code}",
+    "source": "Data from the state register of certificates of conformity (TRIS)."
   },
   "requisites": {
     "title": "Company details",

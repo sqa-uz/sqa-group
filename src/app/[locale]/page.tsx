@@ -128,7 +128,7 @@ export default async function HomePage({
   const messages = await getMessages();
   const checks = [
     ...(disabledPages.includes("status") ? [] : [{ title: ts("title"), text: ts("intro"), form: <StatusCheck later /> }]),
-    ...(disabledPages.includes("verify") ? [] : [{ title: tcc("title"), text: tcc("intro"), form: <CertificateCheck /> }]),
+    ...(disabledPages.includes("verify") ? [] : [{ title: tcc("title"), text: tcc("intro"), form: <CertificateCheck later /> }]),
   ];
 
   const [staff, news, partners] = await Promise.all([
@@ -218,7 +218,7 @@ export default async function HomePage({
         </ul>
       </section>
 
-      {/* CHECKS: application status from TRIS, certificate in the Single Window */}
+      {/* CHECKS: application status and certificate, both asked from TRIS */}
       {checks.length > 0 && (
         <section id="status" className="scroll-mt-16 bg-band">
           <div className={`mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-12 px-4 py-12 lg:py-16 ${checks.length > 1 ? "lg:grid-cols-2" : ""}`}>
@@ -226,7 +226,7 @@ export default async function HomePage({
               {checks.map((c) => (
                 <div key={c.title} className="max-w-[38rem]">
                   <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight sm:text-3xl">{c.title}</h2>
-                  <p className="mb-6 mt-3 leading-relaxed text-ink-soft sm:text-lg lg:min-h-[3.6em]">{c.text}</p>
+                  <p className="mb-6 mt-3 leading-relaxed text-ink-soft sm:text-lg lg:min-h-[4.9em]">{c.text}</p>
                   {c.form}
                 </div>
               ))}
