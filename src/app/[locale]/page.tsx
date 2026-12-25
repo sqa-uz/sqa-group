@@ -218,23 +218,6 @@ export default async function HomePage({
         </ul>
       </section>
 
-      {/* CHECKS: application status and certificate, both asked from TRIS */}
-      {checks.length > 0 && (
-        <section id="status" className="scroll-mt-16 bg-band">
-          <div className={`mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-12 px-4 py-12 lg:py-16 ${checks.length > 1 ? "lg:grid-cols-2" : ""}`}>
-            <NextIntlClientProvider messages={{ status: messages.status, certCheck: messages.certCheck }}>
-              {checks.map((c) => (
-                <div key={c.title} className="max-w-[38rem]">
-                  <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight sm:text-3xl">{c.title}</h2>
-                  <p className="mb-6 mt-3 leading-relaxed text-ink-soft sm:text-lg lg:min-h-[4.9em]">{c.text}</p>
-                  {c.form}
-                </div>
-              ))}
-            </NextIntlClientProvider>
-          </div>
-        </section>
-      )}
-
       {/* EXPORT: a globe with the USA, Europe and China, and the documents each market asks for */}
       <ExportSection canApply={!disabledPages.includes("apply")} />
 
@@ -433,6 +416,23 @@ export default async function HomePage({
           </Reveal>
         </div>
       </section>
+
+      {/* CHECKS: application status and certificate, both asked from TRIS; continues the documents above on the same band */}
+      {checks.length > 0 && (
+        <section id="status" className="scroll-mt-16 bg-band">
+          <div className={`mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-12 px-4 pb-16 ${checks.length > 1 ? "lg:grid-cols-2" : ""}`}>
+            <NextIntlClientProvider messages={{ status: messages.status, certCheck: messages.certCheck }}>
+              {checks.map((c) => (
+                <div key={c.title} className="max-w-[38rem]">
+                  <h2 className="text-balance text-2xl font-bold leading-tight tracking-tight sm:text-3xl">{c.title}</h2>
+                  <p className="mb-6 mt-3 leading-relaxed text-ink-soft sm:text-lg lg:min-h-[4.9em]">{c.text}</p>
+                  {c.form}
+                </div>
+              ))}
+            </NextIntlClientProvider>
+          </div>
+        </section>
+      )}
 
       {/* TEAM PREVIEW */}
       {staff.length > 0 && (
