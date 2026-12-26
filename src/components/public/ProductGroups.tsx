@@ -49,7 +49,7 @@ export default function ProductGroups({ title, text, groups, linkText }: { title
             </Link>
           </div>
           <div className="hidden flex-col justify-between gap-7 bg-[#1a2158] p-8 text-white lg:flex">
-            <Icon key={at} d={now.icon} className="group-draw mx-auto h-0 min-h-24 w-52 flex-1" width={0.9} />
+            <Icon key={at} d={now.icon} className="group-draw mx-auto h-0 min-h-24 w-52 grow basis-[0px]" width={0.9} />
             <div>
               <p className="min-h-[3.9rem] text-2xl font-bold leading-snug">{now.name}</p>
               <Link href="/what-we-certify" className="btn-press mt-5 inline-block rounded-card bg-white px-5 py-3 text-sm font-bold text-[#1a2158]">

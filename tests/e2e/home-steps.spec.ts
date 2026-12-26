@@ -60,6 +60,7 @@ for (const [name, width, height] of [["wide", 1280, 800], ["short", 1366, 650], 
       await expect(groups.locator("h2")).toBeInViewport({ ratio: 1 });
       await expect(groups.locator(".group-line").first()).toBeInViewport({ ratio: 1 });
       expect((await groups.locator("h2").boundingBox())!.y).toBeGreaterThan(104);
+      await expect(groups.locator("div:has(> .group-draw)")).toBeInViewport({ ratio: 1 });
     }
   });
 }
