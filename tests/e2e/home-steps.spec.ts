@@ -1,0 +1,34 @@
+import { test, expect } from "@playwright/test";
+
+for (const [name, width, height] of [["wide", 1280, 800], ["short", 1366, 650], ["phone", 390, 844]] as const) {
+  test(`scrolling opens the certification steps one by one (${name})`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/ru");
+    const track = page.locator(".steps-track");
+    await track.evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.6, behavior: "instant" }));
+    const open = page.locator('#steps button[aria-expanded="true"]');
+    await expect(open).toHaveText("Заявка");
+    const seen: string[] = [];
+    for (let i = 0; i < 60; i++) {
+      await page.evaluate(() => window.scrollBy({ top: 40, behavior: "instant" }));
+      await page.waitForTimeout(40);
+      const now = await open.innerText();
+      if (seen.at(-1) !== now) seen.push(now);
+    }
+    expect(seen).toEqual(["Заявка", "Анализ заявки", "Образцы и испытания", "Оценка производства", "Сертификат", "Периодическая оценка"]);
+    await expect(page.locator(".steps-mark")).toHaveAttribute("data-in", "true");
+    await page.locator("#steps button", { hasText: "Анализ заявки" }).click();
+    await expect(open).toHaveText("Анализ заявки");
+  });
+}
+
+test("a product group opens the scope search", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/ru");
+  const groups = page.locator("#groups");
+  await expect(groups.locator(".group-line")).toHaveCount(12);
+  await groups.getByRole("link", { name: "Мебель" }).hover();
+  await expect(groups.getByText("Мебель, в том числе для учебных заведений")).toBeVisible();
+  await groups.getByRole("link", { name: "Мебель" }).click();
+  await expect(page).toHaveURL(/what-we-certify\?q=/);
+});
