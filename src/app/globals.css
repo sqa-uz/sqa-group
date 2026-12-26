@@ -275,8 +275,8 @@ a[class*="hover:underline"]:hover {
 
 /* product groups in large type */
 .group-line { display: flex; align-items: center; gap: 0.9rem; padding: 0.35rem 0; font-size: clamp(1.625rem, 3.3vw, 2.5rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.035em; color: #6d75a3; transition: color 200ms; }
-.group-line[data-on="true"], .group-line:hover { color: var(--color-ink); }
-:root[data-theme="dark"] .group-line:not([data-on="true"], :hover) { color: #8990bd; }
+.group-line[data-on="true"] { color: var(--color-ink); }
+:root[data-theme="dark"] .group-line:not([data-on="true"]) { color: #8990bd; }
 .group-draw path { stroke-dasharray: 1; animation: draw-line 800ms var(--ease-in-out) backwards; }
 @media (max-width: 1023px) { body { padding-bottom: calc(4rem + 1px + env(safe-area-inset-bottom)); } }
 

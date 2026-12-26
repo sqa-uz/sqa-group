@@ -27,8 +27,34 @@ test("a product group opens the scope search", async ({ page }) => {
   await page.goto("/ru");
   const groups = page.locator("#groups");
   await expect(groups.locator(".group-line")).toHaveCount(12);
+  await groups.getByRole("link", { name: "Мебель" }).scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300); // scrolling picks groups too: point only once it has stopped
+  await page.mouse.move(5, 300);
   await groups.getByRole("link", { name: "Мебель" }).hover();
   await expect(groups.getByText("Мебель, в том числе для учебных заведений")).toBeVisible();
   await groups.getByRole("link", { name: "Мебель" }).click();
   await expect(page).toHaveURL(/what-we-certify\?q=/);
 });
+
+for (const [name, width, height] of [["wide", 1280, 800], ["short", 1366, 650], ["phone", 390, 844]] as const) {
+  test(`scrolling goes through all product groups (${name})`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/ru");
+    const groups = page.locator("#groups");
+    // a pointer resting over the list must not fight the scrolling
+    await page.mouse.move(120, height / 2);
+    await groups.locator("ul").evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.65, behavior: "instant" }));
+    const seen: number[] = [];
+    for (let i = 0; i < 40; i++) {
+      const now = await groups.locator(".group-line").evaluateAll((all) => all.flatMap((el, k) => (el.getAttribute("data-on") === "true" ? [k] : [])));
+      expect(now).toHaveLength(1);
+      if (seen.at(-1) !== now[0]) seen.push(now[0]);
+      if (now[0] === 11) break;
+      await page.evaluate(() => window.scrollBy({ top: 20, behavior: "instant" }));
+      await page.waitForTimeout(50);
+    }
+    expect(seen).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+    await expect(groups.locator(".group-line").last()).toBeInViewport({ ratio: 1 });
+    if (width >= 1024) expect((await groups.locator(".group-draw").boundingBox())!.y).toBeGreaterThan(104);
+  });
+}
