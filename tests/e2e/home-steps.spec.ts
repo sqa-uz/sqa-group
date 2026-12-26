@@ -43,9 +43,9 @@ for (const [name, width, height] of [["wide", 1280, 800], ["short", 1366, 650], 
     const groups = page.locator("#groups");
     // a pointer resting over the list must not fight the scrolling
     await page.mouse.move(120, height / 2);
-    await groups.locator("ul").evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.65, behavior: "instant" }));
+    await groups.evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.5, behavior: "instant" }));
     const seen: number[] = [];
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 90; i++) {
       const now = await groups.locator(".group-line").evaluateAll((all) => all.flatMap((el, k) => (el.getAttribute("data-on") === "true" ? [k] : [])));
       expect(now).toHaveLength(1);
       if (seen.at(-1) !== now[0]) seen.push(now[0]);
@@ -55,6 +55,11 @@ for (const [name, width, height] of [["wide", 1280, 800], ["short", 1366, 650], 
     }
     expect(seen).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
     await expect(groups.locator(".group-line").last()).toBeInViewport({ ratio: 1 });
-    if (width >= 1024) expect((await groups.locator(".group-draw").boundingBox())!.y).toBeGreaterThan(104);
+    // on wide screens the whole block is still in view at the last group: it has not moved
+    if (width >= 1024) {
+      await expect(groups.locator("h2")).toBeInViewport({ ratio: 1 });
+      await expect(groups.locator(".group-line").first()).toBeInViewport({ ratio: 1 });
+      expect((await groups.locator("h2").boundingBox())!.y).toBeGreaterThan(104);
+    }
   });
 }

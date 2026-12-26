@@ -311,21 +311,17 @@ export default async function HomePage({
       {/* PRODUCT GROUPS: each group opens the scope search */}
       {!disabledPages.includes("what-we-certify") && (
         <section id="groups">
-          <div className="mx-auto max-w-[1200px] px-4 py-16">
-            <Reveal>
-              <h2 className="text-[1.75rem] font-extrabold leading-tight tracking-tight lg:text-[2.5rem]">{ta("groupsTitle")}</h2>
-              <p className="mt-3 max-w-2xl text-ink-soft">{ta("groupsText")}</p>
-            </Reveal>
-            <ProductGroups
-              linkText={ta("groupsLink")}
-              groups={groups.map((name, i) => ({
-                name,
-                short: groupsShort[i] ?? name,
-                q: GROUP_LINKS[i]?.[locale === "zh" ? "zh" : "q"] ?? "",
-                icon: GROUP_LINKS[i]?.icon ?? "",
-              }))}
-            />
-          </div>
+          <ProductGroups
+            title={ta("groupsTitle")}
+            text={ta("groupsText")}
+            linkText={ta("groupsLink")}
+            groups={groups.map((name, i) => ({
+              name,
+              short: groupsShort[i] ?? name,
+              q: GROUP_LINKS[i]?.[locale === "zh" ? "zh" : "q"] ?? "",
+              icon: GROUP_LINKS[i]?.icon ?? "",
+            }))}
+          />
         </section>
       )}
 

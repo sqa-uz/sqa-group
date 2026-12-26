@@ -277,6 +277,12 @@ a[class*="hover:underline"]:hover {
 .group-line { display: flex; align-items: center; gap: 0.9rem; padding: 0.35rem 0; font-size: clamp(1.625rem, 3.3vw, 2.5rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.035em; color: #6d75a3; transition: color 200ms; }
 .group-line[data-on="true"] { color: var(--color-ink); }
 :root[data-theme="dark"] .group-line:not([data-on="true"]) { color: #8990bd; }
+/* wide screens: the block stays under the header while the groups change; the rows share the height that is left */
+@media (min-width: 1024px) and (min-height: 640px) {
+  .groups-track { height: calc(100vh - 104px + 140vh); }
+  .groups-stage { --row: clamp(28px, (100vh - 270px) / 12, 56px); position: sticky; top: 104px; min-height: calc(100vh - 104px); padding-block: 1.75rem; }
+  .group-line { height: var(--row); padding: 0; font-size: calc(var(--row) * 0.72); }
+}
 .group-draw path { stroke-dasharray: 1; animation: draw-line 800ms var(--ease-in-out) backwards; }
 @media (max-width: 1023px) { body { padding-bottom: calc(4rem + 1px + env(safe-area-inset-bottom)); } }
 
