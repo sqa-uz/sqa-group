@@ -195,10 +195,6 @@ a[class*="hover:underline"]:hover {
 .group:hover .draw-icon path { animation: draw-line-again 700ms var(--ease-in-out); }
 @keyframes draw-line-again { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
-/* a certification step pops as the rail reaches it */
-.step-dot[data-on="true"] { animation: step-pop var(--duration-slow) var(--ease-bounce); }
-@keyframes step-pop { 0% { transform: scale(0.8); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
-
 /* pressable controls sink a little under the finger */
 .btn-press { transition: transform var(--duration-quick) var(--ease-smooth-out), background-color var(--duration-quick), color var(--duration-quick), border-color var(--duration-quick); }
 .btn-press:active { transform: scale(0.97); }
@@ -244,11 +240,50 @@ a[class*="hover:underline"]:hover {
 
 .action-bar { padding-bottom: calc(0.5rem + env(safe-area-inset-bottom)); animation: bar-in var(--duration-slow) var(--ease-smooth-out) 400ms backwards; }
 @keyframes bar-in { from { transform: translateY(100%); } }
+/* certification steps: scrolling opens them one by one and fills in the file beside them */
+.steps-item { transition: background-color 250ms; }
+.steps-item[data-state="on"] { background: var(--color-paper); }
+.steps-item button { display: block; width: 100%; padding: 0.75rem 1rem; text-align: left; font-size: 1.25rem; font-weight: 700; line-height: 1.3; color: var(--color-ink-soft); cursor: pointer; transition: color 250ms; }
+.steps-item:is([data-state="on"], [data-state="done"]) button, .steps-item button:hover { color: var(--color-ink); }
+.steps-text { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 350ms var(--ease-smooth-out), visibility 350ms; }
+.steps-text > div { overflow: hidden; }
+.steps-text p { padding: 0 1rem 0.9rem; line-height: 1.55; color: var(--color-ink-soft); }
+.steps-item[data-state="on"] .steps-text { grid-template-rows: 1fr; visibility: visible; }
+.steps-sheet { position: relative; padding: 1.4rem 1.25rem 1.6rem; background: #fff; color: #10153a; transform: rotate(-1.5deg) translateY(8px); }
+.steps-sheet dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 0.75rem; margin-top: 0.9rem; }
+.steps-sheet dl > div { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
+.steps-sheet dl > div:first-child { grid-column: 1 / -1; }
+.steps-sheet dt { font-size: 0.8125rem; line-height: 1.3; color: #4a5078; }
+.steps-sheet dd { position: relative; margin-top: 2px; min-height: 28px; font-size: 1rem; font-weight: 700; line-height: 28px; }
+.steps-sheet dd::after { content: ""; position: absolute; inset: 0; background: #e6e9f5; transform-origin: right; transition: transform 550ms var(--ease-smooth-out); }
+.steps-sheet [data-in="true"] dd::after { transform: scaleX(0); }
+.steps-mark { position: absolute; right: 1rem; top: 1.1rem; padding: 5px 9px; border: 3px solid #1a2158; border-radius: 2px; background: #fff; color: #1a2158; font-size: 0.8125rem; font-weight: 800; opacity: 0; transform: rotate(-7deg) scale(1.5); transition: opacity 350ms, transform 350ms var(--ease-smooth-out); }
+.steps-mark[data-in="true"] { opacity: 1; transform: rotate(-7deg); }
+@media (min-width: 1024px) {
+  .steps-item button { font-size: 1.375rem; }
+  .steps-sheet { padding: 1.5rem 1.9rem 1.75rem; }
+  .steps-sheet dl { grid-template-columns: 1fr; gap: 0.5rem; }
+  .steps-sheet dt { font-size: 0.875rem; }
+  .steps-sheet dd { font-size: 1.0625rem; }
+  .steps-mark { top: auto; right: 1.5rem; bottom: 6rem; font-size: 1.0625rem; padding: 7px 13px; }
+}
+/* tall wide screens: the block stays under the header while the steps open */
+@media (min-width: 1024px) and (min-height: 740px) {
+  .steps-track { height: calc(100vh - 104px + 100vh); }
+  .steps-stage { position: sticky; top: 104px; min-height: calc(100vh - 104px); }
+}
+
+/* product groups in large type */
+.group-line { display: flex; align-items: center; gap: 0.9rem; padding: 0.35rem 0; font-size: clamp(1.625rem, 3.3vw, 2.5rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.035em; color: #6d75a3; transition: color 200ms; }
+.group-line[data-on="true"], .group-line:hover { color: var(--color-ink); }
+:root[data-theme="dark"] .group-line:not([data-on="true"], :hover) { color: #8990bd; }
+.group-draw path { stroke-dasharray: 1; animation: draw-line 800ms var(--ease-in-out) backwards; }
 @media (max-width: 1023px) { body { padding-bottom: calc(4rem + 1px + env(safe-area-inset-bottom)); } }
 
 @media (prefers-reduced-motion: reduce) {
   .seal[data-on="true"] .seal-ink, .seal[data-on="true"] .seal-check, .check-row, .ribbon-seal-check, .ribbon-seal-ring,
-  .reveal.is-visible .draw-icon path, .group:hover .draw-icon path, .step-dot[data-on="true"], .action-bar { animation: none; }
+  .reveal.is-visible .draw-icon path, .group:hover .draw-icon path, .group-draw path, .action-bar { animation: none; }
+  .steps-item, .steps-item button, .steps-text, .steps-sheet dd::after, .steps-mark, .group-line { transition: none; }
   .t-tilt-card { transform: none !important; transition: none !important; }
   .btn-press:active { transform: none; }
 }

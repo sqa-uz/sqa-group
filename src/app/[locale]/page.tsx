@@ -20,7 +20,8 @@ import BeyondServices from "@/components/public/BeyondServices";
 import ExportSection from "@/components/public/ExportSection";
 import CertificateCheck from "@/components/public/CertificateCheck";
 import StatusCheck from "@/components/public/StatusCheck";
-import StepsTimeline from "@/components/public/StepsTimeline";
+import StepsFile from "@/components/public/StepsFile";
+import ProductGroups from "@/components/public/ProductGroups";
 import { ITEMS } from "@/lib/scopeSearch";
 import { pageMetadata } from "@/lib/seo";
 import { intlLocale, translationFor } from "@/i18n/locale";
@@ -48,7 +49,7 @@ const PHOTO = {
 
 /** Product groups of the accreditation scope, each with a line icon and a search that finds it (the scope itself is in Russian). */
 const GROUP_LINKS: { q: string; zh: string; icon: string }[] = [
-  { q: "трубы", zh: "管", icon: "M3 9h13a5 5 0 0 1 5 5v1M3 15h11a1 1 0 0 1 1 1v5M3 7v10M21 15h-4v6" },
+  { q: "трубы", zh: "管", icon: "M5 7H19A2.4 5 0 0 1 19 17H5A2.4 5 0 0 1 5 7A2.4 5 0 0 1 5 17M5 9.5A1.2 2.5 0 0 0 5 14.5A1.2 2.5 0 0 0 5 9.5" },
   { q: "посуда", zh: "餐具", icon: "M4 11h16a8 8 0 0 1-16 0zM8 4v3M12 3v4M16 4v3M9 20h6" },
   { q: "фанера", zh: "胶合板", icon: "M3 7l9-4 9 4-9 4-9-4zM3 12l9 4 9-4M3 17l9 4 9-4" },
   { q: "бумага", zh: "纸", icon: "M6 3h9l4 4v14H6zM15 3v4h4M9 11h7M9 15h7M9 19h4" },
@@ -116,6 +117,7 @@ export default async function HomePage({
   const staffCount = await prisma.staff.count({ where: { published: true } });
   const steps = ta.raw("steps") as { title: string; text: string }[];
   const groups = ta.raw("groups") as string[];
+  const groupsShort = t.raw("groupsShort") as string[];
   const units = ta.raw("units") as { code: string; standard: string; valid: string }[];
   const chips = t.raw("searchChips") as { code: string; label: string }[];
   const stats = [
@@ -296,45 +298,33 @@ export default async function HomePage({
         <BeyondServices without="export" />
       </section>
 
-      {/* HOW CERTIFICATION WORKS: the rail fills as you scroll */}
-      <section className="bg-band">
-        <div className="mx-auto max-w-[1200px] px-4 py-16">
-          <Reveal>
-            <SectionHeading eyebrow={ta("stepsEyebrow")} title={ta("stepsTitle")} />
-          </Reveal>
-          <StepsTimeline steps={steps} />
-        </div>
+      {/* HOW CERTIFICATION WORKS: scrolling opens the steps and fills in the applicant's file */}
+      <section id="steps" className="bg-band">
+        <StepsFile
+          title={ta("stepsTitle")}
+          steps={steps}
+          rows={t.raw("caseRows") as { label: string; value: string }[]}
+          file={{ title: t("caseTitle"), note: t("caseNote"), mark: t("caseMark") }}
+        />
       </section>
 
       {/* PRODUCT GROUPS: each group opens the scope search */}
       {!disabledPages.includes("what-we-certify") && (
-        <section>
+        <section id="groups">
           <div className="mx-auto max-w-[1200px] px-4 py-16">
             <Reveal>
-              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">{ta("groupsEyebrow")}</p>
-              <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{ta("groupsTitle")}</h2>
+              <h2 className="text-[1.75rem] font-extrabold leading-tight tracking-tight lg:text-[2.5rem]">{ta("groupsTitle")}</h2>
               <p className="mt-3 max-w-2xl text-ink-soft">{ta("groupsText")}</p>
             </Reveal>
-            <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-              {groups.map((g, i) => (
-                <li key={g}>
-                  <Reveal delay={(i % 4) * 50} className="h-full">
-                    <Link
-                      href={{ pathname: "/what-we-certify", query: { q: GROUP_LINKS[i]?.[locale === "zh" ? "zh" : "q"] ?? "" } }}
-                      className="group flex h-full items-start gap-3 card card-hover p-4"
-                    >
-                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="draw-icon mt-0.5 shrink-0 text-primary">
-                        <path pathLength={1} d={GROUP_LINKS[i]?.icon ?? ""} />
-                      </svg>
-                      <span className="min-w-0 text-sm font-medium leading-snug text-ink [overflow-wrap:anywhere]">{g}</span>
-                    </Link>
-                  </Reveal>
-                </li>
-              ))}
-            </ul>
-            <Link href="/what-we-certify" className="btn-press mt-8 inline-block rounded-card border border-primary px-5 py-2.5 text-sm font-semibold text-primary hover:bg-primary hover:text-white">
-              {ta("groupsLink")} →
-            </Link>
+            <ProductGroups
+              linkText={ta("groupsLink")}
+              groups={groups.map((name, i) => ({
+                name,
+                short: groupsShort[i] ?? name,
+                q: GROUP_LINKS[i]?.[locale === "zh" ? "zh" : "q"] ?? "",
+                icon: GROUP_LINKS[i]?.icon ?? "",
+              }))}
+            />
           </div>
         </section>
       )}

@@ -116,7 +116,50 @@
     "docsTitle": "Hujjatlar va ma'lumotlar",
     "docsText": "Akkreditatsiya sohalari, sertifikatlashtirish sxemalari va idoraning mustaqilligi haqidagi ma'lumotlar bir joyda.",
     "ribbonLabSlab": "S-LAB sinov laboratoriyasi",
-    "searchShowAll": "Hammasini ko'rsatish"
+    "searchShowAll": "Hammasini ko'rsatish",
+    "caseTitle": "Ariza beruvchi hujjatlari",
+    "caseNote": "Namuna, haqiqiy hujjat emas",
+    "caseMark": "Qaror qabul qilindi",
+    "caseRows": [
+      {
+        "label": "Mahsulot",
+        "value": "Suv ta'minoti quvurlari"
+      },
+      {
+        "label": "Sertifikatlashtirish sxemasi",
+        "value": "Tanlandi"
+      },
+      {
+        "label": "Sinov bayonnomasi",
+        "value": "Olindi"
+      },
+      {
+        "label": "Ishlab chiqarish",
+        "value": "Baholandi"
+      },
+      {
+        "label": "Sertifikat",
+        "value": "Rasmiylashtirildi"
+      },
+      {
+        "label": "Davriy baholash",
+        "value": "Reja bo'yicha"
+      }
+    ],
+    "groupsShort": [
+      "Plastmassa buyumlar",
+      "Idish-tovoq",
+      "Plitalar va fanera",
+      "Qog'oz",
+      "Keramik plitka",
+      "Linoleum va tosh",
+      "Mebel",
+      "O'yinchoq va sport",
+      "Velosipedlar",
+      "Poyabzal va sumkalar",
+      "Qoplar va folga",
+      "Sham va termoslar"
+    ]
   },
   "export": {
     "title": "AQSh, Yevropa va Xitoyga eksport uchun sertifikatlash",

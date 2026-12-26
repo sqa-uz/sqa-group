@@ -116,7 +116,50 @@
     "docsTitle": "Documents and reference",
     "docsText": "Accreditation scopes, certification schemes and the body's independence in one place.",
     "ribbonLabSlab": "S-LAB testing laboratory",
-    "searchShowAll": "Show all"
+    "searchShowAll": "Show all",
+    "caseTitle": "Applicant's file",
+    "caseNote": "Example, not a real file",
+    "caseMark": "Decision made",
+    "caseRows": [
+      {
+        "label": "Product",
+        "value": "Water supply pipes"
+      },
+      {
+        "label": "Certification scheme",
+        "value": "Chosen"
+      },
+      {
+        "label": "Test report",
+        "value": "Received"
+      },
+      {
+        "label": "Production",
+        "value": "Assessed"
+      },
+      {
+        "label": "Certificate",
+        "value": "Issued"
+      },
+      {
+        "label": "Periodic assessment",
+        "value": "As planned"
+      }
+    ],
+    "groupsShort": [
+      "Plastic products",
+      "Tableware",
+      "Boards and plywood",
+      "Paper",
+      "Ceramic tiles",
+      "Linoleum and stone",
+      "Furniture",
+      "Toys and sport",
+      "Bicycles",
+      "Footwear and bags",
+      "Sacks and foil",
+      "Candles and flasks"
+    ]
   },
   "export": {
     "title": "Certification for export to the USA, Europe and China",
