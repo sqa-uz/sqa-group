@@ -1,12 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import { useScrollStep } from "@/lib/useScrollStep";
 
 type Step = { title: string; text: string };
 type Row = { label: string; value: string };
 
 /** The step at which the decision is made and the mark appears. */
 const DECISION = 4;
+
+const flow = ({ top, height }: DOMRect, vh: number) => (vh * 0.55 - top) / Math.max(height - vh * 0.3, vh * 0.5);
 
 /**
  * Certification steps beside an applicant's file. Scrolling opens the steps one by one and fills in the file.
@@ -16,30 +19,12 @@ export default function StepsFile({ title, steps, rows, file }: { title: string;
   const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLOListElement>(null);
-  const [at, setAt] = useState(0);
+  const [at, setAt] = useScrollStep(track, stage, steps.length, flow);
 
+  // room for the longest text, so opening a step never moves the page under the reader
   useEffect(() => {
-    const el = track.current;
-    const inner = stage.current;
     const ol = list.current;
-    if (!el || !inner || !ol) return;
-    let frame = 0;
-    let last = -1;
-
-    const update = () => {
-      frame = 0;
-      const { top, height } = el.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const free = height - inner.offsetHeight;
-      const p =
-        free > 1
-          ? (parseFloat(getComputedStyle(inner).top) - top) / free
-          : (vh * 0.55 - top) / Math.max(height - vh * 0.3, vh * 0.5);
-      const next = Math.max(0, Math.min(steps.length - 1, Math.floor(p * steps.length)));
-      // a step opened by hand stays open until scrolling reaches another one
-      if (next !== last) setAt((last = next));
-    };
-    // room for the longest text, so opening a step never moves the page under the reader
+    if (!ol) return;
     const measure = () => {
       let heads = 0;
       let text = 0;
@@ -49,23 +34,10 @@ export default function StepsFile({ title, steps, rows, file }: { title: string;
       }
       ol.style.minHeight = `${heads + text}px`;
     };
-    const onScroll = () => {
-      frame ||= requestAnimationFrame(update);
-    };
-    const size = new ResizeObserver(() => {
-      measure();
-      onScroll();
-    });
-    size.observe(inner);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      cancelAnimationFrame(frame);
-      size.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [steps.length]);
+    const size = new ResizeObserver(measure);
+    size.observe(ol);
+    return () => size.disconnect();
+  }, []);
 
   return (
     <div ref={track} className="steps-track">
