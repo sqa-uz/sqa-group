@@ -207,7 +207,7 @@ export default function Header({ hiddenHrefs = [], weather = null }: { hiddenHre
           {!hidden.has("/apply") && (
             <Link
               href="/apply"
-              className="whitespace-nowrap rounded-card bg-primary px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-primary-bright sm:px-4"
+              className="btn-accent whitespace-nowrap px-3 py-1.5 text-xs sm:px-4"
             >
               {t("request")}
             </Link>

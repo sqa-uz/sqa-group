@@ -11,7 +11,7 @@ import { PHONE_MAIN, PHONE_MAIN_TEL } from "@/lib/company";
 export default function MobileActionBar({ hiddenHrefs = [] }: { hiddenHrefs?: string[] }) {
   const t = useTranslations("nav");
   const forJob = usePathname().startsWith("/vacancies");
-  const applyCls = "btn-press flex h-12 flex-1 items-center justify-center rounded-card bg-primary text-sm font-semibold text-white";
+  const applyCls = "btn-press flex h-12 flex-1 items-center justify-center btn-accent text-sm";
   return (
     <div className="action-bar fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-line bg-paper p-2 lg:hidden">
       <a

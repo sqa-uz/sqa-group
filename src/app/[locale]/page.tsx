@@ -16,13 +16,14 @@ import Reveal from "@/components/public/Reveal";
 import SpinningCounter from "@/components/public/SpinningCounter";
 import StaggerReveal from "@/components/public/StaggerReveal";
 import LearnChevron from "@/components/public/LearnChevron";
-import BeyondServices from "@/components/public/BeyondServices";
+import SchemePicker, { type PickerText, type SchemeCard } from "@/components/public/SchemePicker";
 import ExportSection from "@/components/public/ExportSection";
 import CertificateCheck from "@/components/public/CertificateCheck";
 import StatusCheck from "@/components/public/StatusCheck";
 import StepsFile from "@/components/public/StepsFile";
 import ProductGroups from "@/components/public/ProductGroups";
 import { ITEMS } from "@/lib/scopeSearch";
+import { schemeCode, SCHEMES, type SchemeKey } from "@/lib/schemes";
 import { pageMetadata } from "@/lib/seo";
 import { intlLocale, translationFor } from "@/i18n/locale";
 
@@ -36,6 +37,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 const UNIQUE_CODES = new Set(ITEMS.flatMap((i) => i.codes)).size;
+
+const HEADING = "text-balance text-[1.75rem] font-extrabold leading-tight tracking-tight lg:text-[2.5rem]";
 
 /** Service photos, free under the Unsplash License (unsplash.com/license). */
 const PHOTO = {
@@ -69,14 +72,12 @@ const DOC_ROWS = [
     href: "/accreditation/certification",
     title: "accredCertTitle",
     teaser: "accredCertTeaser",
-    icon: "M6 3h9l4 4v14H6zM15 3v4h4M9 13l2 2 4-4",
     pdfs: [{ href: "/documents/sqa-certification-body-scope.pdf", label: "O'ZAK.MS.0052" }],
   },
   {
     href: "/accreditation/laboratories",
     title: "accredLabTitle",
     teaser: "accredLabTeaser",
-    icon: "M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3M7.5 14h9",
     pdfs: [
       { href: "/documents/sqa-laboratory-scope.pdf", label: "O'ZAK.SL.0162" },
       { href: "/documents/sqa-s-lab-scope.pdf", label: "O'ZAK.SL.0437" },
@@ -86,14 +87,12 @@ const DOC_ROWS = [
     href: "/accreditation/schemes",
     title: "schemesTitle",
     teaser: "schemesTeaser",
-    icon: "M4 5h6v5H4zM14 14h6v5h-6zM7 10v3a2 2 0 0 0 2 2h5M14 5h6v5h-6zM17 10v4",
     pdfs: [],
   },
   {
     href: "/financing",
     title: "financingTitle",
     teaser: "financingTeaser",
-    icon: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM14.5 9a2.5 2 0 0 0-2.5-1.5c-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.9 2.5 2-1 2-2.5 2a2.5 2 0 0 1-2.5-1.5M12 6v1.5M12 16.5V18",
     pdfs: [],
   },
 ] as const;
@@ -118,6 +117,27 @@ export default async function HomePage({
   const steps = ta.raw("steps") as { title: string; text: string }[];
   const groups = ta.raw("groups") as string[];
   const groupsShort = t.raw("groupsShort") as string[];
+  const tb = await getTranslations("beyond");
+  const tp = await getTranslations("picker");
+  const tsch = await getTranslations("schemes");
+  const validity = tsch.raw("validity") as { title: string; text: string }[];
+  const valid: Partial<Record<SchemeKey, string>> = { "1S": validity[0].text, "2S": validity[0].text, "3S": validity[1].text, "3A": validity[2].text };
+  const schemeCards: Partial<Record<SchemeKey, SchemeCard>> = {};
+  for (const s of SCHEMES) {
+    if (!["1S", "2S", "3S", "3A", "4S", "9S"].includes(s.key)) continue;
+    const until = valid[s.key];
+    schemeCards[s.key] = {
+      code: schemeCode(s.key, locale),
+      title: tsch(`schemes.${s.key}.title`),
+      text: tsch(`schemes.${s.key}.text`),
+      facts: [
+        { label: tsch("applicantLabel"), value: tsch(s.seller ? "applicantMakerOrSeller" : "applicantMaker") },
+        ...(until ? [{ label: tp("validity"), value: until }] : []),
+        { label: tsch("markLabel"), value: tsch(s.mark ? "markYes" : "markNo") },
+      ],
+      note: !s.inScope ? tp("outNote") : s.key === "1S" || s.key === "2S" ? tp("serialNote") : undefined,
+    };
+  }
   const units = ta.raw("units") as { code: string; standard: string; valid: string }[];
   const chips = t.raw("searchChips") as { code: string; label: string }[];
   const stats = [
@@ -185,7 +205,7 @@ export default async function HomePage({
             </p>
             {!disabledPages.includes("apply") && (
               <div className="t-stagger-line t-stagger-line--3 mt-8">
-                <Link href="/apply" className="t-learn btn-press inline-flex h-13 items-center gap-2 rounded-card bg-white px-7 text-base font-semibold text-night">
+                <Link href="/apply" className="t-learn btn-press btn-accent inline-flex h-13 items-center gap-2 px-7 text-base">
                   {tn("apply")} <LearnChevron size={16} />
                 </Link>
               </div>
@@ -224,9 +244,9 @@ export default async function HomePage({
       <ExportSection canApply={!disabledPages.includes("apply")} />
 
       {/* SERVICES: one large card for the certification body, two for the laboratories */}
-      <section className="mx-auto max-w-[1200px] px-4 py-16">
+      <section className="mx-auto max-w-[1200px] px-4 py-14">
         <Reveal>
-          <SectionHeading eyebrow={t("servicesSubtitle")} title={t("servicesTitle")} />
+          <h2 className={HEADING}>{t("servicesTitle")}</h2>
         </Reveal>
         <div className="mt-8 grid gap-5 lg:grid-cols-2 lg:grid-rows-2">
           {/* certification body: full-bleed photo with the text laid over it */}
@@ -247,11 +267,11 @@ export default async function HomePage({
                 ISO/IEC 17065
               </span>
               <div className="relative p-6 sm:p-8">
-                <p className="text-[11px] font-bold tracking-wide text-white/75">
+                <p className="text-sm font-semibold text-white/85">
                   {units[0]?.code} · {units[0]?.valid}
                 </p>
                 <h3 className="mt-2 text-2xl font-bold sm:text-3xl">{t("certBodyCardTitle")}</h3>
-                <p className="mt-3 max-w-md text-sm leading-relaxed text-white/85 sm:text-base">{t("certBodyCardText")}</p>
+                <p className="mt-3 max-w-md leading-relaxed text-white/90 sm:text-lg">{t("certBodyCardText")}</p>
                 <span className="mt-5 inline-flex items-center gap-1 rounded-card bg-white px-4 py-2 text-sm font-semibold text-primary">
                   {tc("readMore")} <LearnChevron />
                 </span>
@@ -265,13 +285,13 @@ export default async function HomePage({
             { title: t("lab2CardTitle"), text: t("lab2CardText"), img: PHOTO.sLab, unit: units[2], href: "/accreditation/laboratories#s-lab" },
           ].map((c, i) => (
             <Reveal key={c.title} delay={(i + 1) * 80}>
-              <Link href={c.href} className="t-learn card card-hover group grid h-full overflow-hidden sm:grid-cols-[40%_1fr]">
+              <Link href={c.href} className="t-learn card card-hover group grid h-full overflow-hidden sm:grid-cols-[44%_1fr]">
                 <div className="relative aspect-[16/9] overflow-hidden sm:aspect-auto sm:min-h-[200px]">
                   <Image
                     src={c.img}
                     alt={c.title}
                     fill
-                    sizes="(max-width: 640px) 100vw, 240px"
+                    sizes="(max-width: 640px) 100vw, 260px"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <span className="absolute left-3 top-3 rounded-[2px] bg-white px-2 py-0.5 text-[10px] font-bold tracking-wide text-primary">
@@ -279,10 +299,10 @@ export default async function HomePage({
                   </span>
                 </div>
                 <div className="flex flex-col p-5">
-                  <p className="text-[11px] font-bold tracking-wide text-ink-soft">{c.unit?.code}</p>
-                  <h3 className="mt-1.5 text-balance text-lg font-bold text-ink group-hover:text-primary">{c.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{c.text}</p>
-                  <p className="mt-3 text-xs font-semibold text-primary">{c.unit?.valid}</p>
+                  <p className="text-sm font-semibold text-ink-soft">{c.unit?.code}</p>
+                  <h3 className="mt-1.5 text-balance text-xl font-bold leading-snug text-ink group-hover:text-primary">{c.title}</h3>
+                  <p className="mt-2 leading-relaxed text-ink-soft">{c.text}</p>
+                  <p className="mt-3 text-sm font-semibold text-primary">{c.unit?.valid}</p>
                   <span className="mt-auto inline-flex items-center gap-1 pt-3 text-sm font-semibold text-primary">
                     {tc("readMore")} <LearnChevron />
                   </span>
@@ -293,9 +313,40 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* BEYOND: management systems, conformity mark */}
-      <section className="mx-auto max-w-[1200px] px-4 py-16">
-        <BeyondServices without="export" />
+      {/* SCHEME PICKER: two questions and the scheme that follows from them */}
+      {!disabledPages.includes("schemes") && (
+        <section id="scheme" className="scroll-mt-16 bg-band">
+          <div className="mx-auto max-w-[1200px] px-4 py-14">
+            <h2 className={HEADING}>{tp("title")}</h2>
+            <p className="mt-3 max-w-2xl text-ink-soft sm:text-lg">{tp("text")}</p>
+            <SchemePicker text={messages.picker as unknown as PickerText} cards={schemeCards} canApply={!disabledPages.includes("apply")} />
+          </div>
+        </section>
+      )}
+
+      {/* BEYOND: management systems and the conformity mark, beside a photo of our own laboratory */}
+      <section>
+        <div className="mx-auto grid max-w-[1200px] gap-8 px-4 py-14 lg:grid-cols-2 lg:gap-14">
+          <Reveal className="h-full">
+            <div className="relative aspect-[3/2] h-full w-full overflow-hidden lg:aspect-auto">
+              <Image src="/images/office/ball-test.webp" alt={tc("officePhotoAlt")} fill quality={85} sizes="(max-width: 1024px) 100vw, 570px" className="object-cover" />
+            </div>
+          </Reveal>
+          <Reveal delay={80}>
+            <h2 className={HEADING}>{tb("title")}</h2>
+            {(tb.raw("items") as { key: string; title: string; text: string; link: string }[])
+              .filter((it) => it.key !== "export")
+              .map((it) => (
+                <div key={it.key} className="mt-6">
+                  <h3 className="text-xl font-bold">{it.title}</h3>
+                  <p className="mt-1.5 leading-relaxed text-ink-soft">{it.text}</p>
+                  <Link href={it.key === "mark" ? "/accreditation/schemes" : "/apply"} className="t-learn mt-2 inline-flex items-center gap-1 font-semibold text-primary hover:underline">
+                    {it.link} <LearnChevron />
+                  </Link>
+                </div>
+              ))}
+          </Reveal>
+        </div>
       </section>
 
       {/* HOW CERTIFICATION WORKS: scrolling opens the steps and fills in the applicant's file */}
@@ -327,10 +378,10 @@ export default async function HomePage({
 
       {/* CERTIFICATES: tilt like a hologram under the pointer; scopes, schemes and financing below */}
       <section className="bg-band">
-        <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-4 py-16 lg:grid-cols-[1fr_1.5fr]">
+        <div className="mx-auto grid max-w-[1200px] items-center gap-10 px-4 py-14 lg:grid-cols-[1fr_1.7fr]">
         <Reveal>
-          <SectionHeading eyebrow={t("certificatesSubtitle")} title={t("certificatesTitle")} />
-          <p className="mt-3 text-ink-soft">{t("certificatesText")}</p>
+          <h2 className={HEADING}>{t("certificatesTitle")}</h2>
+          <p className="mt-4 leading-relaxed text-ink-soft sm:text-lg">{t("certificatesText")}</p>
           <a href="https://akkred.uz" target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-sm font-semibold text-primary hover:underline">
             akkred.uz ↗
           </a>
@@ -346,7 +397,7 @@ export default async function HomePage({
               <a href={c.href} target="_blank" rel="noopener noreferrer" className="card block overflow-hidden">
                 <figure>
                   <div className="relative aspect-[3/4] bg-white">
-                    <Image src={c.src} alt={c.caption} fill sizes="(max-width: 1024px) 33vw, 240px" className="object-contain p-2" />
+                    <Image src={c.src} alt={c.caption} fill sizes="(max-width: 1024px) 33vw, 260px" className="object-contain p-2" />
                   </div>
                   <figcaption className="border-t border-line px-2 py-2 text-center text-[10px] font-bold tracking-wide text-ink-soft sm:text-xs">
                     {c.caption}
@@ -360,42 +411,35 @@ export default async function HomePage({
         </div>
         <div className="mx-auto max-w-[1200px] px-4 pb-16">
           <Reveal>
-            <h3 className="mb-4 text-lg font-bold">{t("docsTitle")}</h3>
-            <ul className="card divide-y divide-line">
+            <h3 className="mb-5 text-2xl font-bold tracking-tight sm:text-3xl">{t("docsTitle")}</h3>
+            <ul className="grid gap-4 md:grid-cols-2">
               {DOC_ROWS.map((r) => (
-                <li key={r.href} className="t-learn group relative flex items-start gap-4 p-5 transition-colors hover:bg-band/60 sm:items-center">
-                  <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-card bg-band text-primary transition-colors group-hover:bg-primary group-hover:text-white">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                      <path d={r.icon} />
-                    </svg>
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <Link href={r.href} className="font-bold text-ink after:absolute after:inset-0 group-hover:text-primary">
-                      {t(r.title)}
-                    </Link>
-                    <p className="mt-0.5 text-sm text-ink-soft">{t(r.teaser)}</p>
-                    {r.pdfs.length > 0 && (
-                      <div className="mt-2.5 flex flex-wrap gap-2">
-                        {r.pdfs.map((f) => (
-                          <a
-                            key={f.href}
-                            href={f.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="relative z-10 inline-flex items-center gap-1.5 rounded-[2px] border border-line bg-paper px-2 py-1 text-[11px] font-bold tracking-wide text-ink-soft transition-colors hover:border-primary hover:text-primary"
-                          >
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                              <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
-                            </svg>
-                            PDF · {f.label}
-                          </a>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                  <span className="hidden text-ink-soft group-hover:text-primary sm:block">
-                    <LearnChevron size={18} />
-                  </span>
+                <li key={r.href} className="t-learn card card-hover group relative flex flex-col p-6 sm:p-7">
+                  <Link href={r.href} className="flex items-start justify-between gap-4 text-xl font-bold leading-snug text-ink after:absolute after:inset-0 group-hover:text-primary">
+                    {t(r.title)}
+                    <span className="mt-1 shrink-0 text-primary">
+                      <LearnChevron size={20} />
+                    </span>
+                  </Link>
+                  <p className="mt-2 leading-relaxed text-ink-soft">{t(r.teaser)}</p>
+                  {r.pdfs.length > 0 && (
+                    <div className="mt-auto flex flex-wrap gap-2.5 pt-4">
+                      {r.pdfs.map((f) => (
+                        <a
+                          key={f.href}
+                          href={f.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="relative z-10 inline-flex min-h-10 items-center gap-2 rounded-card bg-band px-3.5 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-white"
+                        >
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+                          </svg>
+                          PDF, {f.label}
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </li>
               ))}
             </ul>

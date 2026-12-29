@@ -7,7 +7,6 @@ import TranslationTabs from "./TranslationTabs";
 import SubmitButton from "./SubmitButton";
 import { Input, Textarea, Select } from "./Field";
 import { adminMessages, type AdminLocale } from "@/i18n/admin";
-import { isLocalMediaUrl } from "@/lib/media-url";
 import FileUploadButton from "./FileUploadButton";
 
 type StaffData = {
@@ -78,7 +77,7 @@ export default function StaffForm({ staff, locale }: { staff?: StaffData; locale
             noFileLabel={t.common.noFileSelected}
           />
           {staff?.photoUrl && (
-            <Image src={staff.photoUrl} alt="" width={56} height={70} unoptimized={isLocalMediaUrl(staff.photoUrl)} className="rounded-card border border-line object-cover object-top" />
+            <Image src={staff.photoUrl} alt="" width={56} height={70} quality={85} className="rounded-card border border-line object-cover object-top" />
           )}
         </div>
       </div>

@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import { isLocalMediaUrl } from "@/lib/media-url";
 import LearnChevron from "./LearnChevron";
 
 export default function NewsCard({
@@ -28,7 +27,7 @@ export default function NewsCard({
             src={imageUrl}
             alt={title}
             fill
-            unoptimized={isLocalMediaUrl(imageUrl)}
+            quality={85}
             sizes="(max-width: 768px) 100vw, 33vw"
             className="object-cover transition-transform duration-300 group-hover:scale-[1.04]"
           />

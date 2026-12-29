@@ -1,11 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  /* SQA brand system: one navy family, taken from the hero of the home page.
-     The logo is #1a2158 too (it was #2003bd until 25.12.2026). */
+  /* SQA brand system: one navy family from the hero of the home page and the logo, and orange for the one main action
+     (owner's decision, 29.12.2026: no bright blue). */
   --color-primary: #1a2158; /* buttons, links, icons: a step above the hero, so small marks still read as blue */
   --color-primary-deep: #10153a; /* large dark panels, the same navy as the hero */
   --color-primary-bright: #35428f; /* hover */
+  --color-accent: #ff8a1c; /* "Apply" only; navy text on it, never white: white fails contrast */
+  --color-accent-bright: #ffa246;
   --color-ink: #10153a;
   --color-ink-soft: #4a5072;
   --color-band: #f2f4fb;
@@ -240,6 +242,17 @@ a[class*="hover:underline"]:hover {
 
 .action-bar { padding-bottom: calc(0.5rem + env(safe-area-inset-bottom)); animation: bar-in var(--duration-slow) var(--ease-smooth-out) 400ms backwards; }
 @keyframes bar-in { from { transform: translateY(100%); } }
+/* the main action, "Apply": the only orange on the page */
+.btn-accent { border-radius: var(--radius-card); background: var(--color-accent); color: #10153a; font-weight: 700; transition: background-color var(--duration-quick); }
+.btn-accent:hover { background: var(--color-accent-bright); }
+
+/* scheme picker: a choice is a plain row with a real radio button */
+.picker-choice { display: flex; align-items: flex-start; gap: 0.75rem; min-height: 3.25rem; padding: 0.85rem 1rem; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-paper); line-height: 1.4; cursor: pointer; transition: border-color var(--duration-quick); }
+.picker-choice:hover { border-color: var(--color-primary); }
+.picker-choice:has(:checked) { border-color: var(--color-primary); box-shadow: inset 0 0 0 1px var(--color-primary); font-weight: 600; }
+.picker-choice:has(:focus-visible) { outline: 2px solid var(--color-primary-bright); outline-offset: 2px; }
+.picker-choice input { flex: none; width: 1.15rem; height: 1.15rem; margin-top: 0.12rem; accent-color: var(--color-primary); outline: none; }
+
 /* certification steps: scrolling opens them one by one and fills in the file beside them */
 .steps-item { transition: background-color 120ms; }
 .steps-item[data-state="on"] { background: var(--color-paper); }
