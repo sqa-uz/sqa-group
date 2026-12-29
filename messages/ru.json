@@ -46,7 +46,9 @@
     "requisites": "Реквизиты",
     "call": "Позвонить",
     "respond": "Отправить резюме",
-    "export": "Сертификация для экспорта"
+    "export": "Сертификация для экспорта",
+    "statusFull": "Статус заявки на сертификацию",
+    "verifyFull": "Проверка подлинности сертификата"
   },
   "home": {
     "metaTitle": "SQA Group — Standart and Quality Assessment Group",

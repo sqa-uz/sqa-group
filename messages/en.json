@@ -46,7 +46,9 @@
     "requisites": "Company details",
     "call": "Call us",
     "respond": "Send a CV",
-    "export": "Certification for export"
+    "export": "Certification for export",
+    "statusFull": "Certification application status",
+    "verifyFull": "Check that a certificate is genuine"
   },
   "home": {
     "metaTitle": "SQA Group — Standart and Quality Assessment Group",

@@ -45,3 +45,13 @@ test("the home page asks TRIS only when the visitor turns to the form", async ({
   await fill(page);
   await expect(page.locator('#status [aria-current="step"]')).toContainText("Sinov");
 });
+
+test("both checks are in the Services menu", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/ru");
+  const nav = page.locator("header");
+  await nav.getByRole("button", { name: "Услуги" }).click();
+  await expect(nav.getByRole("link", { name: "Проверка подлинности сертификата" })).toHaveAttribute("href", "/ru/verify");
+  await nav.getByRole("link", { name: "Статус заявки на сертификацию" }).click();
+  await expect(page).toHaveURL(/\/ru\/status$/);
+});
