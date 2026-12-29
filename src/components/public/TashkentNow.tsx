@@ -33,7 +33,8 @@ export default function TashkentNow({ weather }: { weather: Weather | null }) {
       <span>{t("tashkent")}</span>
       <span className="tabular-nums font-semibold text-ink">{time}</span>
       {weather && kind && (
-        <>
+        // just above the phone layout the row has no room for the weather
+        <span className="flex items-center gap-2 max-[1139px]:hidden">
           <span aria-hidden="true">·</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d={ICONS[kind]} />
@@ -42,7 +43,7 @@ export default function TashkentNow({ weather }: { weather: Weather | null }) {
             {weather.temp > 0 ? "+" : ""}
             {weather.temp}°C
           </span>
-        </>
+        </span>
       )}
     </span>
   );
