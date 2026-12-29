@@ -46,7 +46,9 @@
     "requisites": "Rekvizitlar",
     "call": "Qo'ng'iroq qilish",
     "respond": "Rezyume yuborish",
-    "export": "Eksport uchun sertifikatlash"
+    "export": "Eksport uchun sertifikatlash",
+    "statusFull": "Sertifikatlash arizasining holati",
+    "verifyFull": "Sertifikat haqiqiyligini tekshirish"
   },
   "home": {
     "metaTitle": "SQA Group — Standart and Quality Assessment Group",

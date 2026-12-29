@@ -46,7 +46,9 @@
     "requisites": "公司信息",
     "call": "致电我们",
     "respond": "投递简历",
-    "export": "出口认证"
+    "export": "出口认证",
+    "statusFull": "认证申请状态查询",
+    "verifyFull": "证书真伪查询"
   },
   "home": {
     "metaTitle": "SQA Group — 乌兹别克斯坦产品认证与检测",
