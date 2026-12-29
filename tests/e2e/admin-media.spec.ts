@@ -126,7 +126,7 @@ test("replaces a partner logo through the admin and renders it publicly", async 
   // visible public asset instead of landing outside the viewport mid-animation.
   await page.addStyleTag({ content: ".marquee-track { animation: none !important; transform: none !important; }" });
   const uploadedLogo = page.getByAltText(`E2E hamkor ${e2eSuffix}`).first();
-  await expect(uploadedLogo).toHaveAttribute("src", partner.logoUrl);
+  await expect(uploadedLogo).toHaveAttribute("src", new RegExp(encodeURIComponent(partner.logoUrl)));
   const response = await page.request.get(partner.logoUrl);
   expect(response.ok()).toBe(true);
   expect(response.headers()["content-type"]).toContain("image/png");

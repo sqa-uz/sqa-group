@@ -994,5 +994,29 @@
     "director": "Direktor",
     "phones": "Telefon",
     "addressValue": "Toshkent sh., Chilonzor tumani, Zarkand ko'chasi, 1-berk ko'chasi, 11-uy"
+  },
+  "picker": {
+    "title": "Sizga qaysi sxema mos keladi",
+    "text": "Bir-ikkita savolga javob bering, biz sxema va uning shartlarini ko'rsatamiz.",
+    "question": "Nimani sertifikatlashtirish kerak?",
+    "supplies": {
+      "serial": "Seriyali mahsulotni",
+      "batch": "Mahsulotlar to'pini",
+      "contract": "Bitta tashqi savdo shartnomasi bo'yicha bir necha yetkazib berishni",
+      "single": "Bitta buyumni"
+    },
+    "second": {
+      "serial": "Ishlab chiqaruvchida menejment tizimi sertifikati bormi?",
+      "single": "Buyum O'zbekistondagi korxonani jihozlash uchun kerakmi?"
+    },
+    "yes": "Ha",
+    "no": "Yo'q",
+    "result": "Sizga mos sxema",
+    "validity": "Sertifikat muddati",
+    "serialNote": "Agar mahsulotni sinovlar bilan to'liq tekshirib bo'lmasa yoki uning modifikatsiyalari rejalashtirilgan bo'lsa, 5S–8S sxemalari qo'llanadi. Ular bizning akkreditatsiya sohamizda yo'q.",
+    "outNote": "3A sxemasi bizning akkreditatsiya sohamizda yo'q. Bizga yozing, qanday yo'l tutishni aytamiz.",
+    "confirm": "Bu dastlabki javob. Sxemani sertifikatlashtirish organi arizani tahlil qilishda tasdiqlaydi.",
+    "all": "Barcha sxemalar",
+    "apply": "Ariza berish"
   }
 }

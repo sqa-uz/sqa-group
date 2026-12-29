@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { Link } from "@/i18n/navigation";
-import { isLocalMediaUrl } from "@/lib/media-url";
 import { useSearchText } from "@/lib/useSearchText";
 import LearnChevron from "./LearnChevron";
 import NewsCard from "./NewsCard";
@@ -52,7 +51,7 @@ export default function NewsBrowser({ items, labels }: { items: NewsItem[]; labe
                 alt={lead.title}
                 fill
                 priority
-                unoptimized={isLocalMediaUrl(lead.imageUrl)}
+                quality={85}
                 sizes="(max-width: 1024px) 100vw, 640px"
                 className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />

@@ -45,7 +45,7 @@ export default async function WhatWeCertifyPage({
         <h2 className="text-lg font-bold">{t("ctaTitle")}</h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/85">{t("ctaText")}</p>
         <div className="mt-4 flex flex-wrap gap-3">
-          <Link href="/apply" className="rounded-card bg-white px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-band">
+          <Link href="/apply" className="btn-accent px-5 py-2.5 text-sm">
             {tn("apply")} →
           </Link>
           <Link href="/accreditation/certification" className="rounded-card border border-white/60 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10">

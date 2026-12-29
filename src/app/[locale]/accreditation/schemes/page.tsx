@@ -5,37 +5,12 @@ import { Link } from "@/i18n/navigation";
 import Reveal from "@/components/public/Reveal";
 import SectionHeading from "@/components/public/SectionHeading";
 import AccreditationTabs from "@/components/public/AccreditationTabs";
-
-/**
- * Schemes of paragraph 93 of the Regulation on product certification
- * (Annex 2 to Cabinet of Ministers Resolution No. 502 of 14.08.2024, as amended by No. 472 of 07.09.2026).
- * `mark`: the scheme requires the conformity mark. `inScope`: listed in our accreditation scope O'ZAK.MS.0052.
- * `seller`: a seller (importer) may also apply, not only the manufacturer.
- */
-const SCHEMES = [
-  { key: "1S", mark: true, inScope: true, seller: false },
-  { key: "2S", mark: true, inScope: true, seller: false },
-  { key: "3S", mark: true, inScope: true, seller: true },
-  { key: "3A", mark: true, inScope: false, seller: true },
-  { key: "4S", mark: false, inScope: true, seller: true },
-  { key: "5S", mark: true, inScope: false, seller: false },
-  { key: "6S", mark: true, inScope: false, seller: false },
-  { key: "7S", mark: true, inScope: false, seller: false },
-  { key: "8S", mark: true, inScope: false, seller: false },
-  { key: "9S", mark: false, inScope: true, seller: true },
-] as const;
+import { schemeCode, SCHEMES } from "@/lib/schemes";
 
 const SOURCES = [
   { key: "source502", href: "https://lex.uz/docs/-7080176" },
   { key: "source318", href: "https://lex.uz/docs/-337769" },
 ] as const;
-
-/** Scheme codes as written in each language: 1С (Cyrillic) in Russian, 1S in Uzbek, 1C in English. */
-function schemeCode(key: string, locale: string) {
-  if (key === "3A") return locale === "ru" ? "3А" : "3A";
-  const n = key.slice(0, -1);
-  return n + (locale === "ru" ? "С" : locale === "uz" ? "S" : "C");
-}
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -134,7 +109,7 @@ export default async function SchemesPage({ params }: { params: Promise<{ locale
           <h2 className="text-lg font-bold">{t("noteTitle")}</h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/85">{t("noteText")}</p>
           <div className="mt-4 flex flex-wrap gap-3">
-            <Link href="/apply" className="inline-block rounded-card bg-white px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-band">
+            <Link href="/apply" className="btn-accent inline-block px-5 py-2.5 text-sm">
               {tn("request")} →
             </Link>
             <Link href="/what-we-certify" className="rounded-card border border-white/60 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10">

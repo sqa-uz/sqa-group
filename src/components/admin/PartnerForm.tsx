@@ -7,7 +7,6 @@ import TranslationTabs from "./TranslationTabs";
 import SubmitButton from "./SubmitButton";
 import { Input } from "./Field";
 import { adminMessages, type AdminLocale } from "@/i18n/admin";
-import { isLocalMediaUrl } from "@/lib/media-url";
 import FileUploadButton from "./FileUploadButton";
 
 type PartnerData = {
@@ -59,7 +58,7 @@ export default function PartnerForm({ partner, locale }: { partner?: PartnerData
               noFileLabel={t.common.noFileSelected}
             />
             {partner?.logoUrl && (
-              <Image src={partner.logoUrl} alt="" width={100} height={48} unoptimized={isLocalMediaUrl(partner.logoUrl)} className="max-h-12 w-auto rounded-card border border-line object-contain p-1" />
+              <Image src={partner.logoUrl} alt="" width={100} height={48} quality={85} className="max-h-12 w-auto rounded-card border border-line object-contain p-1" />
             )}
           </div>
         </div>

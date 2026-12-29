@@ -5,7 +5,6 @@ import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { certificateDate } from "@/i18n/locale";
-import { isLocalMediaUrl } from "@/lib/media-url";
 import {
   FACTS,
   NODES,
@@ -495,7 +494,7 @@ export default function OrgExplorer({ photos = {} }: { photos?: Record<string, s
                         alt=""
                         fill
                         sizes={`${size * 2}px`}
-                        unoptimized={isLocalMediaUrl(photo)}
+                        quality={85}
                         className="object-cover object-top"
                       />
                     ) : (

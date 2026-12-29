@@ -24,7 +24,7 @@ export default async function ExportSection({ canApply = true }: { canApply?: bo
           {canApply && (
             <Link
               href={{ pathname: "/apply", query: { service: "export" } }}
-              className="t-learn btn-press inline-flex min-h-13 items-center gap-2 rounded-card bg-primary px-4 py-2.5 text-[15px] font-semibold sm:px-6 sm:text-base text-white hover:bg-primary-bright lg:shrink-0"
+              className="t-learn btn-press btn-accent inline-flex min-h-13 items-center gap-2 px-4 py-2.5 text-[15px] sm:px-6 sm:text-base lg:shrink-0"
             >
               {t("cta")} <LearnChevron size={16} />
             </Link>

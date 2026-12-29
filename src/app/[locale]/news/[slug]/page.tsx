@@ -6,7 +6,6 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { prisma } from "@/lib/prisma";
-import { isLocalMediaUrl } from "@/lib/media-url";
 import { articleHeadings, parseArticle, readingMinutes } from "@/lib/article";
 import ArticleBody from "@/components/public/ArticleBody";
 import { ArticleToc, ReadingProgress, ShareButtons } from "@/components/public/ArticleTools";
@@ -113,7 +112,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ loc
       {article.imageUrl && (
         <Reveal delay={80}>
           <figure className="card mx-auto mt-9 max-w-5xl overflow-hidden">
-            <Image src={article.imageUrl} alt={tr.title} width={1600} height={900} sizes="(max-width: 1100px) 100vw, 1024px" unoptimized={isLocalMediaUrl(article.imageUrl)} className="max-h-[560px] w-full object-cover" priority />
+            <Image src={article.imageUrl} alt={tr.title} width={1600} height={900} sizes="(max-width: 1100px) 100vw, 1024px" quality={85} className="max-h-[560px] w-full object-cover" priority />
           </figure>
         </Reveal>
       )}

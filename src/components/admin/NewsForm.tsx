@@ -8,7 +8,6 @@ import SubmitButton from "./SubmitButton";
 import { Input, Textarea } from "./Field";
 import ArticleEditor from "./ArticleEditor";
 import { adminMessages, type AdminLocale } from "@/i18n/admin";
-import { isLocalMediaUrl } from "@/lib/media-url";
 import FileUploadButton from "./FileUploadButton";
 
 type NewsData = {
@@ -84,7 +83,7 @@ export default function NewsForm({ news, locale }: { news?: NewsData; locale: Ad
               noFileLabel={t.common.noFileSelected}
             />
             {news?.imageUrl && (
-              <Image src={news.imageUrl} alt="" width={96} height={54} unoptimized={isLocalMediaUrl(news.imageUrl)} className="rounded-card border border-line object-cover" />
+              <Image src={news.imageUrl} alt="" width={96} height={54} quality={85} className="rounded-card border border-line object-cover" />
             )}
           </div>
         </div>

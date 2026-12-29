@@ -31,6 +31,9 @@ const nextConfig: NextConfig = {
     serverActions: { bodySizeLimit: "6mb" },
   },
   images: {
+    // Uploads are resized and sent as WebP too. Their names never repeat, so a resized copy can stay for a month.
+    qualities: [75, 85],
+    minimumCacheTTL: 2592000,
     remotePatterns: [
       { protocol: "https", hostname: "res.cloudinary.com" }, // Legacy URLs remain renderable.
       { protocol: "https", hostname: "**.public.blob.vercel-storage.com" },

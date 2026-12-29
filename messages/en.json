@@ -994,5 +994,29 @@
     "director": "Director",
     "phones": "Phone",
     "addressValue": "11 Zarkand 1st dead-end street, Chilanzar district, Tashkent 100043"
+  },
+  "picker": {
+    "title": "Which scheme suits you",
+    "text": "Answer one or two questions and we will show the scheme and its terms.",
+    "question": "What needs to be certified?",
+    "supplies": {
+      "serial": "Serial products",
+      "batch": "A consignment",
+      "contract": "Several deliveries under one foreign trade contract",
+      "single": "A single item"
+    },
+    "second": {
+      "serial": "Does the manufacturer hold a management system certificate?",
+      "single": "Is the item meant to equip an enterprise in Uzbekistan?"
+    },
+    "yes": "Yes",
+    "no": "No",
+    "result": "Your scheme is",
+    "validity": "Certificate validity",
+    "serialNote": "If the products cannot be fully verified by testing, or you plan modifications, schemes 5C–8C apply. They are not in our accreditation scope.",
+    "outNote": "Scheme 3A is not in our accreditation scope. Write to us and we will advise what to do.",
+    "confirm": "This is a preliminary answer. The certification body confirms the scheme when it reviews the application.",
+    "all": "All schemes",
+    "apply": "Apply"
   }
 }

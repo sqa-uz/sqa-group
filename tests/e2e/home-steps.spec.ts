@@ -17,6 +17,8 @@ for (const [name, width, height] of [["wide", 1280, 800], ["short", 1366, 650], 
     }
     expect(seen).toEqual(["Заявка", "Анализ заявки", "Образцы и испытания", "Оценка производства", "Сертификат", "Периодическая оценка"]);
     await expect(page.locator(".steps-mark")).toHaveAttribute("data-in", "true");
+    await page.locator("#steps button", { hasText: "Анализ заявки" }).scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300); // scrolling opens steps too: click only once it has stopped
     await page.locator("#steps button", { hasText: "Анализ заявки" }).click();
     await expect(open).toHaveText("Анализ заявки");
   });
