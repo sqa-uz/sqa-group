@@ -4,7 +4,7 @@ for (const [name, width, height] of [["wide", 1280, 800], ["short", 1366, 650], 
   test(`scrolling opens the certification steps one by one (${name})`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto("/ru");
-    const track = page.locator(".steps-track");
+    const track = page.locator(".steps-block");
     await track.evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.6, behavior: "instant" }));
     const open = page.locator('#steps button[aria-expanded="true"]');
     await expect(open).toHaveText("Заявка");
@@ -43,7 +43,7 @@ for (const [name, width, height] of [["wide", 1280, 800], ["short", 1366, 650], 
     const groups = page.locator("#groups");
     // a pointer resting over the list must not fight the scrolling
     await page.mouse.move(120, height / 2);
-    await groups.evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.5, behavior: "instant" }));
+    await groups.locator("ul").evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight * 0.65, behavior: "instant" }));
     const seen: number[] = [];
     for (let i = 0; i < 90; i++) {
       const now = await groups.locator(".group-line").evaluateAll((all) => all.flatMap((el, k) => (el.getAttribute("data-on") === "true" ? [k] : [])));
@@ -55,12 +55,21 @@ for (const [name, width, height] of [["wide", 1280, 800], ["short", 1366, 650], 
     }
     expect(seen).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
     await expect(groups.locator(".group-line").last()).toBeInViewport({ ratio: 1 });
-    // on wide screens the whole block is still in view at the last group: it has not moved
-    if (width >= 1024) {
-      await expect(groups.locator("h2")).toBeInViewport({ ratio: 1 });
-      await expect(groups.locator(".group-line").first()).toBeInViewport({ ratio: 1 });
-      expect((await groups.locator("h2").boundingBox())!.y).toBeGreaterThan(104);
-      await expect(groups.locator("div:has(> .group-draw)")).toBeInViewport({ ratio: 1 });
-    }
+    await expect(groups.locator(".group-line").last()).toBeInViewport({ ratio: 1 });
+    if (width >= 1024) expect((await groups.locator(".group-icon").boundingBox())!.y).toBeGreaterThan(104);
   });
 }
+
+test("the page never stops at the steps or the groups", async ({ page }) => {
+  await page.setViewportSize({ width: 1470, height: 801 });
+  await page.goto("/ru");
+  for (const id of ["#steps", "#groups"]) {
+    const box = (await page.locator(id).boundingBox())!;
+    expect(box.height).toBeLessThan(1000);
+    const heading = page.locator(`${id} h2`);
+    await page.locator(id).evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 300, behavior: "instant" }));
+    const before = (await heading.boundingBox())!.y;
+    await page.evaluate(() => window.scrollBy({ top: 250, behavior: "instant" }));
+    expect(Math.round(before - (await heading.boundingBox())!.y)).toBe(250);
+  }
+});
