@@ -51,11 +51,11 @@ export default function ProductGroups({ title, text, groups, linkText }: { title
             {linkText}
           </Link>
         </div>
-        <div className="sticky top-32 hidden min-h-[470px] flex-col justify-between gap-7 bg-[#2003bd] p-9 text-white lg:flex">
+        <div className="sticky top-32 hidden min-h-[470px] flex-col justify-between gap-7 bg-[#1a2158] p-9 text-white lg:flex">
           <Icon d={now.icon} className="group-icon mx-auto my-4 h-52 w-52" width={0.9} />
           <div>
             <p className="min-h-[3.9rem] text-2xl font-bold leading-snug">{now.name}</p>
-            <Link href="/what-we-certify" className="btn-press mt-5 inline-block rounded-card bg-white px-5 py-3 text-sm font-bold text-[#2003bd]">
+            <Link href="/what-we-certify" className="btn-press mt-5 inline-block rounded-card bg-white px-5 py-3 text-sm font-bold text-[#1a2158]">
               {linkText}
             </Link>
           </div>

@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  /* SQA brand system: ultramarine for links, buttons and icons, orange for the one main action, navy for large dark
-     surfaces and the logo (owner's decision, 29.12.2026; from 24.12 to 29.12.2026 everything was navy). */
-  --color-primary: #2003bd;
+  /* SQA brand system: one navy family from the hero of the home page and the logo, and orange for the one main action
+     (owner's decision, 29.12.2026: no bright blue). */
+  --color-primary: #1a2158; /* buttons, links, icons: a step above the hero, so small marks still read as blue */
   --color-primary-deep: #10153a; /* large dark panels, the same navy as the hero */
-  --color-primary-bright: #3d27e8; /* hover */
+  --color-primary-bright: #35428f; /* hover */
   --color-accent: #ff8a1c; /* "Apply" only; navy text on it, never white: white fails contrast */
   --color-accent-bright: #ffa246;
   --color-ink: #10153a;
@@ -22,7 +22,7 @@
   --radius-card: 2px; /* near-square corners throughout */
 
   --shadow-card: 0 1px 2px rgb(16 21 58 / 0.06), 0 4px 12px rgb(16 21 58 / 0.06);
-  --shadow-card-hover: 0 2px 4px rgb(32 3 189 / 0.08), 0 12px 28px rgb(32 3 189 / 0.14);
+  --shadow-card-hover: 0 2px 4px rgb(16 21 58 / 0.08), 0 12px 28px rgb(16 21 58 / 0.14);
 }
 
 :root {
@@ -68,27 +68,27 @@ body {
 
 /* ---------- dark theme: chosen with the toggle in the top bar ---------- */
 :root[data-theme="dark"] {
-  --color-primary: #6a57ff; /* still carries white button text at AA contrast */
-  --color-primary-bright: #7f6fff;
+  --color-primary: #4c5cb8; /* the navy lifted until buttons stand out on the dark page; white text on it passes AA */
+  --color-primary-bright: #5a6bc8;
   --color-ink: #e8eaf6;
   --color-ink-soft: #a4a9cd;
   --color-band: #12163a;
   --color-band-deep: #181d48;
   --color-line: #282d5a;
   --color-paper: #0c0f28;
-  --color-accent-text: #ab9fff; /* the same blue lightened for text on dark surfaces */
+  --color-accent-text: #b7c1f7; /* the same blue lightened for text on dark surfaces */
   --shadow-card: 0 1px 2px rgb(0 0 0 / 0.35), 0 4px 12px rgb(0 0 0 / 0.25);
-  --shadow-card-hover: 0 2px 4px rgb(0 0 0 / 0.4), 0 12px 28px rgb(106 87 255 / 0.22);
+  --shadow-card-hover: 0 2px 4px rgb(0 0 0 / 0.4), 0 12px 28px rgb(90 107 200 / 0.22);
 }
-/* Blue text needs the lighter shade on dark surfaces; on white buttons it stays ultramarine in both themes. */
+/* Blue text needs the lighter shade on dark surfaces; on white buttons it stays navy in both themes. */
 :root[data-theme="dark"] :is(.text-primary, .eyebrow):not([class*="bg-white"]) {
   color: var(--color-accent-text);
 }
 .bg-white.text-primary {
-  color: #2003bd;
+  color: var(--color-night);
 }
 
-/* ---------- links: underlined, so colour alone does not mark them ---------- */
+/* ---------- links: navy is as dark as the text, so colour alone cannot mark them ---------- */
 a[class*="hover:underline"] {
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
