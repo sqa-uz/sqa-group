@@ -1,4 +1,3 @@
-import SnowDrift from "@/components/public/SnowDrift";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -38,8 +37,7 @@ export default function Footer({ hiddenHrefs = [] }: { hiddenHrefs?: string[] })
 
   return (
     // Fixed brand palette in both themes: navy lit from the corners, guilloche lines and a drifting glow (globals.css).
-    <footer className="footer-art relative text-white">
-      <SnowDrift />
+    <footer className="footer-art text-white">
       {/* call-to-action row */}
       <div className="border-b border-white/10">
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-4 py-8">

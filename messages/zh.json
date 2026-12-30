@@ -162,7 +162,26 @@
       "袋类与铝箔",
       "蜡烛与保温瓶"
     ],
-    "newYear": "{year}年新年快乐！"
+    "newYear": "{year}年新年快乐！",
+    "bauble": {
+      "title": "{year}年：经受住了测试",
+      "text": "我们检测产品，让您放心使用。新年前夕，我们把一颗圣诞彩球放到了实验室的压力机下。",
+      "start": "测试彩球",
+      "again": "再测一次",
+      "sheet": "新年测试报告",
+      "joke": "仅为玩笑，并非SQA Group文件",
+      "mark": "通过",
+      "unit": "N",
+      "picture": "试验压力机挤压彩球，彩球完好无损",
+      "sample": "样品",
+      "sampleValue": "圣诞彩球",
+      "load": "载荷",
+      "loadValue": "{year}牛顿",
+      "shine": "光泽",
+      "shineValue": "保持完好",
+      "mood": "心情",
+      "moodValue": "高于标准"
+    }
   },
   "export": {
     "title": "出口认证：美国、欧洲和中国",

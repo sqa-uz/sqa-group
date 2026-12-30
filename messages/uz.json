@@ -162,7 +162,26 @@
       "Qoplar va folga",
       "Sham va termoslar"
     ],
-    "newYear": "Yangi {year}-yil muborak!"
+    "newYear": "Yangi {year}-yil muborak!",
+    "bauble": {
+      "title": "{year}-yil sinovdan o'tdi",
+      "text": "Biz mahsulotlarni sinaymiz, toki siz ularga ishona olasiz. Yangi yil oldidan laboratoriyamiz pressiga archa sharini qo'ydik.",
+      "start": "Sharni sinash",
+      "again": "Yana sinash",
+      "sheet": "Yangi yil sinovi bayonnomasi",
+      "joke": "Hazil, SQA Group hujjati emas",
+      "mark": "Bardosh berdi",
+      "unit": "N",
+      "picture": "Sinov pressi archa sharini siqadi, shar butun qoladi",
+      "sample": "Namuna",
+      "sampleValue": "Archa shari",
+      "load": "Yuklama",
+      "loadValue": "{year} nyuton",
+      "shine": "Yaltirashi",
+      "shineValue": "Saqlandi",
+      "mood": "Kayfiyat",
+      "moodValue": "Me'yordan yuqori"
+    }
   },
   "export": {
     "title": "AQSh, Yevropa va Xitoyga eksport uchun sertifikatlash",

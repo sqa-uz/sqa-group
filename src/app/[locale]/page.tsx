@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { prisma } from "@/lib/prisma";
 import { getDisabledPageKeys } from "@/lib/pageSettings";
 import AccreditationRibbon from "@/components/public/AccreditationRibbon";
+import BaubleTest from "@/components/public/BaubleTest";
 import HeroVideo from "@/components/public/HeroVideo";
 import HeroCheck from "@/components/public/HeroCheck";
 import Tilt from "@/components/public/Tilt";
@@ -197,18 +198,20 @@ export default async function HomePage({
             "/videos/hero-safety.mp4",
             "/videos/hero-office.mp4",
           ]}
-          festive={greetYear !== null}
         />
         <div className="relative mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)] items-center gap-10 px-4 pb-20 pt-12 sm:pt-16 lg:grid-cols-[1fr_minmax(0,30rem)] lg:gap-14 lg:py-20">
           <StaggerReveal className="hero-copy" stagger="var(--duration-micro)">
             {greetYear !== null && (
-              <p className="t-stagger-line t-stagger-line--1 mb-4 text-lg font-semibold text-[#ffe9c7] sm:text-xl">
-                <span className="flex items-center gap-2.5">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5M3.5 10.6l3.4-.9-.9-3.4M20.5 13.4l-3.4.9.9 3.4M20.5 10.6l-3.4-.9.9-3.4M3.5 13.4l3.4.9-.9 3.4" />
+              <p className="t-stagger-line t-stagger-line--1 mb-4 text-lg font-semibold sm:text-xl">
+                <a href="#new-year" className="inline-flex min-h-8 items-center gap-2.5 text-[#ffe9c7] hover:text-white">
+                  <svg width="24" height="28" viewBox="0 0 24 28" fill="none" aria-hidden="true">
+                    <path d="M12 6V3.5a2 2 0 1 1 2 2" stroke="#ffe9c7" strokeWidth="1.5" strokeLinecap="round" />
+                    <rect x="9" y="5.5" width="6" height="3.5" rx=".8" fill="#ffe9c7" />
+                    <circle cx="12" cy="18" r="9.5" fill="#ff8a1c" />
+                    <path d="M3 16.5q2.25-4 4.5 0t4.5 0 4.5 0 4.5 0M3 19.5q2.25 4 4.5 0t4.5 0 4.5 0 4.5 0" stroke="#1a2158" strokeWidth="1.6" />
                   </svg>
                   {t("newYear", { year: String(greetYear) })}
-                </span>
+                </a>
               </p>
             )}
             <h1 className="t-stagger-line t-stagger-line--1 text-balance text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.5rem]">
@@ -239,6 +242,27 @@ export default async function HomePage({
 
       {/* SIGNATURE: accreditation ribbon */}
       <AccreditationRibbon />
+
+      {/* NEW YEAR (20 December to 10 January): our own press tests a bauble */}
+      {greetYear !== null && (
+        <section id="new-year" className="scroll-mt-28 overflow-hidden bg-primary-deep text-white">
+          <BaubleTest
+            year={greetYear}
+            text={{
+              title: t("bauble.title", { year: String(greetYear) }),
+              text: t("bauble.text"),
+              start: t("bauble.start"),
+              again: t("bauble.again"),
+              sheet: t("bauble.sheet"),
+              joke: t("bauble.joke"),
+              mark: t("bauble.mark"),
+              unit: t("bauble.unit"),
+              picture: t("bauble.picture"),
+            }}
+            rows={["sample", "load", "shine", "mood"].map((k) => ({ label: t(`bauble.${k}`), value: t(`bauble.${k}Value`, { year: String(greetYear) }) }))}
+          />
+        </section>
+      )}
 
       {/* KEY FIGURES: count up as they scroll in */}
       <section className="border-b border-line">
