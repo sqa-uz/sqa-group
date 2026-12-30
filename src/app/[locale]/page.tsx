@@ -23,6 +23,7 @@ import StatusCheck from "@/components/public/StatusCheck";
 import StepsFile from "@/components/public/StepsFile";
 import ProductGroups from "@/components/public/ProductGroups";
 import { ITEMS } from "@/lib/scopeSearch";
+import { newYear } from "@/lib/newYear";
 import { schemeCode, SCHEMES, type SchemeKey } from "@/lib/schemes";
 import { pageMetadata } from "@/lib/seo";
 import { intlLocale, translationFor } from "@/i18n/locale";
@@ -117,6 +118,8 @@ export default async function HomePage({
   const steps = ta.raw("steps") as { title: string; text: string }[];
   const groups = ta.raw("groups") as string[];
   const groupsShort = t.raw("groupsShort") as string[];
+  // the page is rebuilt every hour, so the season starts and ends by itself
+  const greetYear = newYear(new Date());
   const tb = await getTranslations("beyond");
   const tp = await getTranslations("picker");
   const tsch = await getTranslations("schemes");
@@ -194,9 +197,20 @@ export default async function HomePage({
             "/videos/hero-safety.mp4",
             "/videos/hero-office.mp4",
           ]}
+          festive={greetYear !== null}
         />
         <div className="relative mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)] items-center gap-10 px-4 pb-20 pt-12 sm:pt-16 lg:grid-cols-[1fr_minmax(0,30rem)] lg:gap-14 lg:py-20">
           <StaggerReveal className="hero-copy" stagger="var(--duration-micro)">
+            {greetYear !== null && (
+              <p className="t-stagger-line t-stagger-line--1 mb-4 text-lg font-semibold text-[#ffe9c7] sm:text-xl">
+                <span className="flex items-center gap-2.5">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5M3.5 10.6l3.4-.9-.9-3.4M20.5 13.4l-3.4.9.9 3.4M20.5 10.6l-3.4-.9.9-3.4M3.5 13.4l3.4.9-.9 3.4" />
+                  </svg>
+                  {t("newYear", { year: String(greetYear) })}
+                </span>
+              </p>
+            )}
             <h1 className="t-stagger-line t-stagger-line--1 text-balance text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.5rem]">
               {t("heroTitle")}
             </h1>
