@@ -2,13 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import Winter from "@/components/public/Winter";
 
 /**
  * Background footage for the home hero. Clips play in the given order and
  * cross-fade into each other; a single clip simply loops. The visitor can pause
  * it (WCAG 2.2.2), and it stops by itself while the hero is off screen.
+ * `festive` adds the New Year snow and lamps; the same button pauses them.
  */
-export default function HeroVideo({ sources }: { sources: string[] }) {
+export default function HeroVideo({ sources, festive = false }: { sources: string[]; festive?: boolean }) {
   const t = useTranslations("common");
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
   const root = useRef<HTMLDivElement>(null);
@@ -58,6 +60,7 @@ export default function HeroVideo({ sources }: { sources: string[] }) {
           />
         ))}
         <div className="hero-shade" />
+        {festive && <Winter paused={paused} />}
       </div>
       <button
         type="button"

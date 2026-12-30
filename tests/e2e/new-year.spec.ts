@@ -1,29 +1,31 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import { newYear } from "../../src/lib/newYear";
 
 const year = newYear(new Date());
+const shot = (page: Page) => page.getByTestId("winter").evaluate((c: HTMLCanvasElement) => c.toDataURL());
 
-test("the press tests the bauble up to the number of the year, once by itself and again on request", async ({ page }) => {
+test("the New Year snow follows the calendar and pauses with the footage", async ({ page }) => {
   await page.goto("/ru");
-  const box = page.locator("#new-year");
-  await expect(box).toHaveCount(year ? 1 : 0);
+  await expect(page.getByTestId("winter")).toHaveCount(year ? 1 : 0);
   if (!year) return;
-  await page.getByRole("link", { name: `С Новым ${year} годом!` }).click();
-  await expect(box.locator(".steps-mark")).toHaveAttribute("data-in", "true", { timeout: 15000 });
-  await expect(box.getByTestId("load")).toHaveText(String(year));
-  await box.getByRole("button", { name: "Испытать ещё раз" }).click();
-  await expect(box.locator(".steps-mark")).toHaveAttribute("data-in", "false");
-  await expect(box.locator(".steps-mark")).toHaveAttribute("data-in", "true", { timeout: 15000 });
+  await expect(page.getByText(`С Новым ${year} годом!`)).toBeVisible();
+  await page.waitForTimeout(1500);
+  const first = await shot(page);
+  await page.waitForTimeout(300);
+  expect(await shot(page)).not.toBe(first);
+  await page.locator(".hero-pause").click();
+  await page.waitForTimeout(100);
+  const stopped = await shot(page);
+  await page.waitForTimeout(300);
+  expect(await shot(page)).toBe(stopped);
 });
 
-test("under reduced motion the test waits for the button and shows the result at once", async ({ page }) => {
+test("the snow stands still under reduced motion", async ({ page }) => {
   test.skip(!year, "out of season");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/ru");
-  const box = page.locator("#new-year");
-  await box.scrollIntoViewIfNeeded();
-  await expect(box.locator(".steps-mark")).toHaveAttribute("data-in", "false");
-  await box.getByRole("button", { name: "Испытать шар" }).click();
-  await expect(box.getByTestId("load")).toHaveText(String(year));
-  await expect(box.locator(".steps-mark")).toHaveAttribute("data-in", "true");
+  await page.waitForTimeout(2000);
+  const first = await shot(page);
+  await page.waitForTimeout(300);
+  expect(await shot(page)).toBe(first);
 });

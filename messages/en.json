@@ -162,26 +162,7 @@
       "Sacks and foil",
       "Candles and flasks"
     ],
-    "newYear": "Happy New Year {year}!",
-    "bauble": {
-      "title": "{year}: tested, and it holds",
-      "text": "We test products so that you can rely on them. For the New Year we put a Christmas bauble under the press of our laboratory.",
-      "start": "Test the bauble",
-      "again": "Test again",
-      "sheet": "New Year test report",
-      "joke": "A joke, not an SQA Group document",
-      "mark": "It holds",
-      "unit": "N",
-      "picture": "A testing press squeezes a Christmas bauble, and the bauble stays whole",
-      "sample": "Sample",
-      "sampleValue": "Christmas bauble",
-      "load": "Load",
-      "loadValue": "{year} newtons",
-      "shine": "Shine",
-      "shineValue": "Kept",
-      "mood": "Mood",
-      "moodValue": "Above the norm"
-    }
+    "newYear": "Happy New Year {year}!"
   },
   "export": {
     "title": "Certification for export to the USA, Europe and China",

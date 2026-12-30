@@ -111,7 +111,7 @@ export default function HeroCheck({
         : t("countFound", { count: items.length, total: scope!.ITEMS.length });
 
   return (
-    <div className="hero-check rounded-card bg-paper p-5 text-ink sm:p-6" onPointerEnter={load}>
+    <div data-ledge="13" className="hero-check rounded-card bg-paper p-5 text-ink sm:p-6" onPointerEnter={load}>
       <div className="flex items-start justify-between gap-4">
         <h2 className="text-xl font-bold leading-snug tracking-tight sm:text-2xl">{t("homeTitle")}</h2>
         <Seal on={hit} />
