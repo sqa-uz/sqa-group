@@ -161,7 +161,8 @@
       "Poyabzal va sumkalar",
       "Qoplar va folga",
       "Sham va termoslar"
-    ]
+    ],
+    "newYear": "Yangi {year}-yil muborak!"
   },
   "export": {
     "title": "AQSh, Yevropa va Xitoyga eksport uchun sertifikatlash",

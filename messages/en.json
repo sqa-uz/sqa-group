@@ -161,7 +161,8 @@
       "Footwear and bags",
       "Sacks and foil",
       "Candles and flasks"
-    ]
+    ],
+    "newYear": "Happy New Year {year}!"
   },
   "export": {
     "title": "Certification for export to the USA, Europe and China",

@@ -23,6 +23,7 @@ import StatusCheck from "@/components/public/StatusCheck";
 import StepsFile from "@/components/public/StepsFile";
 import ProductGroups from "@/components/public/ProductGroups";
 import { ITEMS } from "@/lib/scopeSearch";
+import { newYear } from "@/lib/newYear";
 import { schemeCode, SCHEMES, type SchemeKey } from "@/lib/schemes";
 import { pageMetadata } from "@/lib/seo";
 import { intlLocale, translationFor } from "@/i18n/locale";
@@ -117,6 +118,8 @@ export default async function HomePage({
   const steps = ta.raw("steps") as { title: string; text: string }[];
   const groups = ta.raw("groups") as string[];
   const groupsShort = t.raw("groupsShort") as string[];
+  // the page is rebuilt every hour, so the season starts and ends by itself
+  const greetYear = newYear(new Date());
   const tb = await getTranslations("beyond");
   const tp = await getTranslations("picker");
   const tsch = await getTranslations("schemes");
@@ -194,9 +197,11 @@ export default async function HomePage({
             "/videos/hero-safety.mp4",
             "/videos/hero-office.mp4",
           ]}
+          festive={greetYear !== null}
         />
         <div className="relative mx-auto grid max-w-[1200px] grid-cols-[minmax(0,1fr)] items-center gap-10 px-4 pb-20 pt-12 sm:pt-16 lg:grid-cols-[1fr_minmax(0,30rem)] lg:gap-14 lg:py-20">
           <StaggerReveal className="hero-copy" stagger="var(--duration-micro)">
+            {greetYear !== null && <p className="t-stagger-line t-stagger-line--1 mb-4 text-lg font-semibold text-[#ffe3b8] sm:text-xl">{t("newYear", { year: String(greetYear) })}</p>}
             <h1 className="t-stagger-line t-stagger-line--1 text-balance text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.5rem]">
               {t("heroTitle")}
             </h1>
@@ -205,7 +210,7 @@ export default async function HomePage({
             </p>
             {!disabledPages.includes("apply") && (
               <div className="t-stagger-line t-stagger-line--3 mt-8">
-                <Link href="/apply" className="t-learn btn-press btn-accent inline-flex h-13 items-center gap-2 px-7 text-base">
+                <Link href="/apply" data-ledge="7" className="t-learn btn-press btn-accent inline-flex h-13 items-center gap-2 px-7 text-base">
                   {tn("apply")} <LearnChevron size={16} />
                 </Link>
               </div>
