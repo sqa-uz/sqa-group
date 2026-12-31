@@ -23,10 +23,11 @@ function dot(size: number, stops: [number, string][]) {
 }
 
 /**
- * New Year weather of the hero: snow with depth, a string of warm lamps under the menu, and snow that settles on the
- * search card and the button (`data-ledge`). Stands still while paused, off screen and under reduced motion.
+ * New Year weather: snow with depth, a string of warm lamps under the menu, and snow that settles on `data-ledge`
+ * elements of the same section. Stands still while paused, off screen and under reduced motion.
+ * `behind`: only snow, over the whole window and behind the content of the page, blue-grey to be seen on white.
  */
-export default function Winter({ paused }: { paused: boolean }) {
+export default function Winter({ paused, behind = false }: { paused: boolean; behind?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const still = useRef(paused);
   const wake = useRef<() => void>(() => {});
@@ -46,6 +47,19 @@ export default function Winter({ paused }: { paused: boolean }) {
     const glow = dot(128, [[0, "rgb(255 196 110 / 0.75)"], [0.18, "rgb(255 170 80 / 0.32)"], [0.5, "rgb(255 150 60 / 0.09)"], [1, "rgb(255 140 50 / 0)"]]);
     const crystals = new Image();
     crystals.src = CRYSTALS;
+    let ice: CanvasImageSource = crystals;
+    const tint = (picture: CanvasImageSource, width: number, height: number) => {
+      const c = document.createElement("canvas");
+      c.width = width;
+      c.height = height;
+      const g = c.getContext("2d")!;
+      g.drawImage(picture, 0, 0);
+      g.globalCompositeOperation = "source-in";
+      g.fillStyle = "#b9c4e6";
+      g.fillRect(0, 0, width, height);
+      return c;
+    };
+    const flake = behind ? tint(soft, 64, 64) : soft;
 
     let flakes: Flake[] = [];
     let wires: Path2D[] = [];
@@ -118,7 +132,7 @@ export default function Winter({ paused }: { paused: boolean }) {
         const faint = x > words.left && x < words.right && f.y > words.top && f.y < words.bottom ? 0.22 : 1;
         if (f.kind < 0 || !crystals.complete || !crystals.naturalWidth) {
           ctx.globalAlpha = (0.35 + f.z) * faint;
-          ctx.drawImage(soft, x - f.size, f.y - f.size, f.size * 2, f.size * 2);
+          ctx.drawImage(flake, x - f.size, f.y - f.size, f.size * 2, f.size * 2);
           continue;
         }
         // a crystal tumbles: it is seen flat, then almost edge-on
@@ -127,7 +141,7 @@ export default function Winter({ paused }: { paused: boolean }) {
         const s = Math.sin(f.turn) * dpr;
         ctx.setTransform(c, s, -s * lean, c * lean, x * dpr, f.y * dpr);
         ctx.globalAlpha = 0.92 * faint;
-        ctx.drawImage(crystals, f.kind * CELL, 0, CELL, CELL, -f.size, -f.size, f.size * 2, f.size * 2);
+        ctx.drawImage(ice, f.kind * CELL, 0, CELL, CELL, -f.size, -f.size, f.size * 2, f.size * 2);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
       ledges.forEach(drawHeap);
@@ -220,15 +234,18 @@ export default function Winter({ paused }: { paused: boolean }) {
         return { left: r.left, right: r.right, top: r.top, heap, max };
       });
       if (wide) {
-        hang();
-        flakes = Array.from({ length: Math.round(Math.min(170, Math.max(55, (w * h) / 6200))) }, () => make());
+        if (!behind) hang();
+        flakes = Array.from({ length: Math.round(behind ? Math.min(90, (w * h) / 11000) : Math.min(170, Math.max(35, (w * h) / 6200))) }, () => make());
       }
       draw();
       run();
     };
     const size = new ResizeObserver(measure);
     size.observe(el);
-    crystals.onload = () => draw();
+    crystals.onload = () => {
+      if (behind) ice = tint(crystals, crystals.naturalWidth, crystals.naturalHeight);
+      draw();
+    };
     // the words slide in when the page opens, so the ledges are measured once more after that
     const later = setTimeout(measure, 1200);
     const seen = new IntersectionObserver((all) => {
@@ -247,7 +264,14 @@ export default function Winter({ paused }: { paused: boolean }) {
       calm.removeEventListener("change", onCalm);
       wake.current = () => {};
     };
-  }, []);
+  }, [behind]);
 
-  return <canvas ref={canvas} data-testid="winter" className="pointer-events-none absolute inset-0 h-full w-full" />;
+  return (
+    <canvas
+      ref={canvas}
+      aria-hidden="true"
+      data-testid={behind ? "snow" : "winter"}
+      className={`pointer-events-none inset-0 h-full w-full print:hidden ${behind ? "fixed -z-10" : "absolute"}`}
+    />
+  );
 }

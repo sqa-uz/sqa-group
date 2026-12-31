@@ -14,7 +14,9 @@
     "tashkent": "Tashkent",
     "weatherLabel": "Time and weather in Tashkent",
     "videoPause": "Pause video",
-    "videoPlay": "Resume video"
+    "videoPlay": "Resume video",
+    "snowPause": "Pause the snow",
+    "snowPlay": "Resume the snow"
   },
   "nav": {
     "home": "Home",

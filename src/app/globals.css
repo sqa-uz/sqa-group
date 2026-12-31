@@ -246,6 +246,20 @@ a[class*="hover:underline"]:hover {
 .btn-accent { border-radius: var(--radius-card); background: var(--color-accent); color: #10153a; font-weight: 700; transition: background-color var(--duration-quick); }
 .btn-accent:hover { background: var(--color-accent-bright); }
 
+/* grounds made of the materials we certify (public/images/materials, CC0 textures of Poly Haven and ambientCG):
+   calm under the words, open beside them */
+.material { position: relative; isolation: isolate; background: var(--color-paper); }
+.material::after { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--color-paper) var(--veil, 30%), transparent); }
+.material-photo { z-index: -2; object-fit: cover; }
+.material-stack .material-photo { opacity: 0; transition: opacity 450ms var(--ease-smooth-out); }
+.material-stack .material-photo[data-on="true"] { opacity: 1; }
+#groups { --veil: 82%; }
+.material .group-line:not([data-on="true"]), .material p.text-ink-soft { color: color-mix(in srgb, var(--color-ink) 78%, var(--color-paper)); }
+@media (min-width: 1024px) {
+  #groups::after { background: linear-gradient(90deg, color-mix(in srgb, var(--color-paper) 93%, transparent) 50%, transparent 74%); }
+}
+:root[data-theme="dark"] .material { --veil: 86%; }
+
 /* scheme picker: a choice is a plain row with a real radio button */
 .picker-choice { display: flex; align-items: flex-start; gap: 0.75rem; min-height: 3.25rem; padding: 0.85rem 1rem; border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-paper); line-height: 1.4; cursor: pointer; transition: border-color var(--duration-quick); }
 .picker-choice:hover { border-color: var(--color-primary); }
@@ -289,7 +303,7 @@ a[class*="hover:underline"]:hover {
 @media (prefers-reduced-motion: reduce) {
   .seal[data-on="true"] .seal-ink, .seal[data-on="true"] .seal-check, .check-row, .ribbon-seal-check, .ribbon-seal-ring,
   .reveal.is-visible .draw-icon path, .group:hover .draw-icon path, .action-bar { animation: none; }
-  .steps-item, .steps-item button, .steps-text, .steps-sheet dd::after, .steps-mark { transition: none; }
+  .steps-item, .steps-item button, .steps-text, .steps-sheet dd::after, .steps-mark, .material-photo { transition: none !important; }
   .t-tilt-card { transform: none !important; transition: none !important; }
   .btn-press:active { transform: none; }
 }

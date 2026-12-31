@@ -14,7 +14,9 @@
     "tashkent": "塔什干",
     "weatherLabel": "塔什干当前时间和天气",
     "videoPause": "暂停视频",
-    "videoPlay": "继续播放视频"
+    "videoPlay": "继续播放视频",
+    "snowPause": "暂停飘雪",
+    "snowPlay": "继续飘雪"
   },
   "nav": {
     "home": "首页",
