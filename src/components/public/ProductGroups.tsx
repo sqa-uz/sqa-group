@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { useScrollStep } from "@/lib/useScrollStep";
 
-type Group = { q: string; icon: string; short: string; name: string };
+type Group = { q: string; icon: string; short: string; name: string; material: string };
 
 // from the list's top at 60% of the window to its end at 75%, while the panel beside it is in full view
 const flow = ({ top, height }: DOMRect, vh: number) => {
@@ -15,17 +16,29 @@ const flow = ({ top, height }: DOMRect, vh: number) => {
 
 /**
  * Product groups in large type. Scrolling goes through them one by one, and the panel beside them draws the current
- * one; pointing at a group picks it.
+ * one; pointing at a group picks it. The ground of the section is a photo of the material the current group is made of.
  */
 export default function ProductGroups({ title, text, groups, linkText }: { title: string; text: string; groups: Group[]; linkText: string }) {
   const list = useRef<HTMLUListElement>(null);
   const [at, setAt] = useScrollStep(list, groups.length, flow);
   const now = groups[at];
+  const [near, setNear] = useState(false);
+
+  // the photos are fetched only when the visitor comes close to the section
+  useEffect(() => {
+    const seen = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: "600px" });
+    if (list.current) seen.observe(list.current);
+    return () => seen.disconnect();
+  }, []);
 
   return (
-    <div className="mx-auto max-w-[1200px] px-4 py-14">
+    <>
+    <div aria-hidden="true" className="material-stack">
+      {near && groups.map((g, i) => <Image key={g.name} src={`/images/materials/${g.material}.webp`} alt="" fill loading="eager" sizes="100vw" data-on={i === at} className="material-photo" />)}
+    </div>
+    <div className="relative mx-auto max-w-[1200px] px-4 py-14">
       <h2 className="text-[1.75rem] font-extrabold leading-tight tracking-tight lg:text-[2.5rem]">{title}</h2>
-      <p className="mt-2 text-ink-soft">{text}</p>
+      <p className="mt-2 text-ink-soft lg:max-w-[30rem]">{text}</p>
       <div className="mt-7 grid items-start gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div>
           <ul ref={list}>
@@ -62,6 +75,7 @@ export default function ProductGroups({ title, text, groups, linkText }: { title
         </div>
       </div>
     </div>
+    </>
   );
 }
 

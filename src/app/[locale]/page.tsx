@@ -51,20 +51,20 @@ const PHOTO = {
   sLab: "https://images.unsplash.com/photo-1758101755915-462eddc23f57?auto=format&fit=crop&w=1200&q=80",
 };
 
-/** Product groups of the accreditation scope, each with a line icon and a search that finds it (the scope itself is in Russian). */
-const GROUP_LINKS: { q: string; zh: string; icon: string }[] = [
-  { q: "трубы", zh: "管", icon: "M5 7H19A2.4 5 0 0 1 19 17H5A2.4 5 0 0 1 5 7A2.4 5 0 0 1 5 17M5 9.5A1.2 2.5 0 0 0 5 14.5A1.2 2.5 0 0 0 5 9.5" },
-  { q: "посуда", zh: "餐具", icon: "M4 11h16a8 8 0 0 1-16 0zM8 4v3M12 3v4M16 4v3M9 20h6" },
-  { q: "фанера", zh: "胶合板", icon: "M3 7l9-4 9 4-9 4-9-4zM3 12l9 4 9-4M3 17l9 4 9-4" },
-  { q: "бумага", zh: "纸", icon: "M6 3h9l4 4v14H6zM15 3v4h4M9 11h7M9 15h7M9 19h4" },
-  { q: "плитки", zh: "陶瓷砖", icon: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" },
-  { q: "линолеум", zh: "卷材地板", icon: "M4 6a3 3 0 0 1 6 0v12a3 3 0 0 1-6 0zM7 3h13v15H10" },
-  { q: "мебель", zh: "家具", icon: "M6 3v10h12V3M5 13h14v3H5zM6 16v5M18 16v5" },
-  { q: "спортивн", zh: "体育", icon: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.6 9h16.8M3.6 15h16.8M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" },
-  { q: "велосипеды", zh: "自行车", icon: "M6 18a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM18 18a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM6 14.5l4-7h5l3 7M10 7.5h-2M12 14.5l3-7" },
-  { q: "обувь", zh: "鞋", icon: "M3 17V8h5l2 4 6 1.5a4 4 0 0 1 4 3.5v1H3zM3 20h18" },
-  { q: "упаковка", zh: "包装", icon: "M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8" },
-  { q: "термосы", zh: "保温瓶", icon: "M9 3h6v3H9zM8 6h8l1 3v11a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V9z M7 11h10" },
+/** Product groups of the accreditation scope, each with its material (public/images/materials), a line icon and a search that finds it (the scope itself is in Russian). */
+const GROUP_LINKS: { q: string; zh: string; material: string; icon: string }[] = [
+  { q: "трубы", zh: "管", material: "plastic", icon: "M5 7H19A2.4 5 0 0 1 19 17H5A2.4 5 0 0 1 5 7A2.4 5 0 0 1 5 17M5 9.5A1.2 2.5 0 0 0 5 14.5A1.2 2.5 0 0 0 5 9.5" },
+  { q: "посуда", zh: "餐具", material: "enamel", icon: "M4 11h16a8 8 0 0 1-16 0zM8 4v3M12 3v4M16 4v3M9 20h6" },
+  { q: "фанера", zh: "胶合板", material: "board", icon: "M3 7l9-4 9 4-9 4-9-4zM3 12l9 4 9-4M3 17l9 4 9-4" },
+  { q: "бумага", zh: "纸", material: "paper", icon: "M6 3h9l4 4v14H6zM15 3v4h4M9 11h7M9 15h7M9 19h4" },
+  { q: "плитки", zh: "陶瓷砖", material: "tile", icon: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" },
+  { q: "линолеум", zh: "卷材地板", material: "linoleum", icon: "M4 6a3 3 0 0 1 6 0v12a3 3 0 0 1-6 0zM7 3h13v15H10" },
+  { q: "мебель", zh: "家具", material: "wood", icon: "M6 3v10h12V3M5 13h14v3H5zM6 16v5M18 16v5" },
+  { q: "спортивн", zh: "体育", material: "track", icon: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.6 9h16.8M3.6 15h16.8M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" },
+  { q: "велосипеды", zh: "自行车", material: "paint", icon: "M6 18a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM18 18a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM6 14.5l4-7h5l3 7M10 7.5h-2M12 14.5l3-7" },
+  { q: "обувь", zh: "鞋", material: "leather", icon: "M3 17V8h5l2 4 6 1.5a4 4 0 0 1 4 3.5v1H3zM3 20h18" },
+  { q: "упаковка", zh: "包装", material: "cardboard", icon: "M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8" },
+  { q: "термосы", zh: "保温瓶", material: "steel", icon: "M9 3h6v3H9zM8 6h8l1 3v11a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V9z M7 11h10" },
 ];
 
 /** Reference pages, each with its PDF where the page is built around one. */
@@ -320,7 +320,8 @@ export default async function HomePage({
 
       {/* SCHEME PICKER: two questions and the scheme that follows from them */}
       {!disabledPages.includes("schemes") && (
-        <section id="scheme" className="scroll-mt-16 bg-band">
+        <section id="scheme" className="material scroll-mt-16">
+          <Image src="/images/materials/maple.webp" alt="" fill sizes="100vw" className="material-photo" />
           <div className="mx-auto max-w-[1200px] px-4 py-14">
             <h2 className={HEADING}>{tp("title")}</h2>
             <p className="mt-3 max-w-2xl text-ink-soft sm:text-lg">{tp("text")}</p>
@@ -366,7 +367,7 @@ export default async function HomePage({
 
       {/* PRODUCT GROUPS: each group opens the scope search */}
       {!disabledPages.includes("what-we-certify") && (
-        <section id="groups">
+        <section id="groups" className="material">
           <ProductGroups
             title={ta("groupsTitle")}
             text={ta("groupsText")}
@@ -376,6 +377,7 @@ export default async function HomePage({
               short: groupsShort[i] ?? name,
               q: GROUP_LINKS[i]?.[locale === "zh" ? "zh" : "q"] ?? "",
               icon: GROUP_LINKS[i]?.icon ?? "",
+              material: GROUP_LINKS[i]?.material ?? "paper",
             }))}
           />
         </section>

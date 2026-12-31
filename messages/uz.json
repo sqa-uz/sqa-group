@@ -14,7 +14,9 @@
     "tashkent": "Toshkent",
     "weatherLabel": "Toshkentda vaqt va ob-havo",
     "videoPause": "Videoni to'xtatish",
-    "videoPlay": "Videoni davom ettirish"
+    "videoPlay": "Videoni davom ettirish",
+    "snowPause": "Qorni to'xtatish",
+    "snowPlay": "Qorni davom ettirish"
   },
   "nav": {
     "home": "Bosh sahifa",
