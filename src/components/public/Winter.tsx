@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 const CRYSTALS = "/images/snow.webp";
 const CELL = 128;
 
-type Flake = { x: number; y: number; z: number; size: number; kind: number; turn: number; spin: number; tilt: number; flip: number; phase: number };
+type Flake = { x: number; y: number; z: number; size: number; kind: number; turn: number; spin: number; white: number; tilt: number; flip: number; phase: number };
 type Lamp = { x: number; y: number; phase: number; pace: number; size: number };
 type Ledge = { left: number; right: number; top: number; heap: Float32Array; max: number };
 
@@ -22,12 +22,16 @@ function dot(size: number, stops: [number, string][]) {
   return c;
 }
 
+/** Blocks that are navy in both themes: snow is white over them. */
+const NAVY = ["bg-night", "footer-art", "bg-[#1a2158]"];
+
 /**
- * New Year weather: snow with depth, a string of warm lamps under the menu, and snow that settles on `data-ledge`
- * elements of the same section. Stands still while paused, off screen and under reduced motion.
- * `behind`: only snow, over the whole window and behind the content of the page, blue-grey to be seen on white.
+ * New Year weather, in two kinds. `snow`: one sheet of falling snow over the whole window, white over navy blocks and
+ * blue-grey over light ones. Without it: a string of warm lamps on top of the section and snow that slowly gathers on
+ * its `data-ledge` elements. Stands still while paused, off screen and under reduced motion; the sheet of snow then goes
+ * away, so that no flake stays on the words.
  */
-export default function Winter({ paused, behind = false }: { paused: boolean; behind?: boolean }) {
+export default function Winter({ paused, snow = false }: { paused: boolean; snow?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const still = useRef(paused);
   const wake = useRef<() => void>(() => {});
@@ -47,7 +51,6 @@ export default function Winter({ paused, behind = false }: { paused: boolean; be
     const glow = dot(128, [[0, "rgb(255 196 110 / 0.75)"], [0.18, "rgb(255 170 80 / 0.32)"], [0.5, "rgb(255 150 60 / 0.09)"], [1, "rgb(255 140 50 / 0)"]]);
     const crystals = new Image();
     crystals.src = CRYSTALS;
-    let ice: CanvasImageSource = crystals;
     const tint = (picture: CanvasImageSource, width: number, height: number) => {
       const c = document.createElement("canvas");
       c.width = width;
@@ -55,17 +58,19 @@ export default function Winter({ paused, behind = false }: { paused: boolean; be
       const g = c.getContext("2d")!;
       g.drawImage(picture, 0, 0);
       g.globalCompositeOperation = "source-in";
-      g.fillStyle = "#b9c4e6";
+      g.fillStyle = "#a3b1da";
       g.fillRect(0, 0, width, height);
       return c;
     };
-    const flake = behind ? tint(soft, 64, 64) : soft;
+    const grey = tint(soft, 64, 64);
+    let greyIce: CanvasImageSource | null = null;
 
     let flakes: Flake[] = [];
     let wires: Path2D[] = [];
     let lamps: Lamp[] = [];
     let ledges: Ledge[] = [];
-    let words = { left: 0, right: 0, top: 0, bottom: 0 };
+    // live lists: they follow the visitor from page to page
+    const navy = NAVY.map((name) => document.getElementsByClassName(name));
     let w = 0;
     let h = 0;
     let clock = Math.random() * 100;
@@ -81,7 +86,7 @@ export default function Winter({ paused, behind = false }: { paused: boolean; be
         x: Math.random() * (w + 80) - 40, y, z, kind,
         size: kind < 0 ? 2 + z * 9 + Math.random() * 2 : (8 + (z - 0.42) * 29) * (w < 700 ? 0.8 : 1),
         turn: Math.random() * 6.28, spin: (Math.random() - 0.5) * 0.7,
-        tilt: Math.random() * 6.28, flip: 0.3 + Math.random() * 0.7, phase: Math.random() * 6.28,
+        white: -1, tilt: Math.random() * 6.28, flip: 0.3 + Math.random() * 0.7, phase: Math.random() * 6.28,
       };
     };
 
@@ -127,22 +132,31 @@ export default function Winter({ paused, behind = false }: { paused: boolean; be
     const draw = () => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
-      for (const f of flakes) {
-        const x = f.x + Math.sin(clock * 0.7 + f.phase) * (4 + f.z * 16);
-        const faint = x > words.left && x < words.right && f.y > words.top && f.y < words.bottom ? 0.22 : 1;
-        if (f.kind < 0 || !crystals.complete || !crystals.naturalWidth) {
-          ctx.globalAlpha = (0.35 + f.z) * faint;
-          ctx.drawImage(flake, x - f.size, f.y - f.size, f.size * 2, f.size * 2);
-          continue;
+      if (flakes.length) {
+        const dark = document.documentElement.dataset.theme === "dark";
+        const fields = dark ? [] : navy.flatMap((list) => [...list]).map((n) => n.getBoundingClientRect()).filter((b) => b.bottom > 0 && b.top < h);
+        for (const f of flakes) {
+          const x = f.x + Math.sin(clock * 0.7 + f.phase) * (4 + f.z * 16);
+          const want = dark || fields.some((b) => f.y > b.top && f.y < b.bottom && x > b.left && x < b.right) ? 1 : 0;
+          // the colour turns within a few frames, so a flake is never cut in two at the edge of a block
+          f.white = f.white < 0 ? want : f.white + (want - f.white) * 0.2;
+          for (const [share, round, ice] of [[f.white, soft, crystals], [1 - f.white, grey, greyIce]] as const) {
+            if (share < 0.03) continue;
+            if (f.kind < 0 || !ice || !crystals.complete || !crystals.naturalWidth) {
+              ctx.globalAlpha = Math.min(1, 0.35 + f.z) * share;
+              ctx.drawImage(round, x - f.size, f.y - f.size, f.size * 2, f.size * 2);
+              continue;
+            }
+            // a crystal tumbles: it is seen flat, then almost edge-on
+            const lean = 0.35 + 0.65 * Math.abs(Math.cos(f.tilt));
+            const c = Math.cos(f.turn) * dpr;
+            const s = Math.sin(f.turn) * dpr;
+            ctx.setTransform(c, s, -s * lean, c * lean, x * dpr, f.y * dpr);
+            ctx.globalAlpha = (ice === crystals ? 0.85 : 0.6) * share; // words stay readable under the snow
+            ctx.drawImage(ice, f.kind * CELL, 0, CELL, CELL, -f.size, -f.size, f.size * 2, f.size * 2);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
         }
-        // a crystal tumbles: it is seen flat, then almost edge-on
-        const lean = 0.35 + 0.65 * Math.abs(Math.cos(f.tilt));
-        const c = Math.cos(f.turn) * dpr;
-        const s = Math.sin(f.turn) * dpr;
-        ctx.setTransform(c, s, -s * lean, c * lean, x * dpr, f.y * dpr);
-        ctx.globalAlpha = 0.92 * faint;
-        ctx.drawImage(ice, f.kind * CELL, 0, CELL, CELL, -f.size, -f.size, f.size * 2, f.size * 2);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
       ledges.forEach(drawHeap);
 
@@ -164,19 +178,17 @@ export default function Winter({ paused, behind = false }: { paused: boolean; be
       ctx.globalCompositeOperation = "source-over";
     };
 
-    const settle = (f: Flake, before: number) => {
+    /** Snow gathers on the ledges little by little, now here, now there. */
+    const settle = () => {
       for (const l of ledges) {
-        if (f.x <= l.left || f.x >= l.right || before > l.top || f.y < l.top) continue;
         const n = l.heap.length;
-        const at = Math.round(((f.x - l.left) / (l.right - l.left)) * (n - 1));
+        const at = Math.floor(Math.random() * n);
         for (let k = Math.max(0, at - 5); k <= Math.min(n - 1, at + 5); k++) {
           // rounded off towards both ends of the ledge
           const room = l.max * Math.min(1, Math.sqrt(Math.min(k, n - 1 - k) / 4));
-          l.heap[k] += Math.max(0, room - l.heap[k]) * 0.05 * (1 - Math.abs(k - at) / 6);
+          l.heap[k] += Math.max(0, room - l.heap[k]) * 0.02 * (1 - Math.abs(k - at) / 6);
         }
-        return true;
       }
-      return false;
     };
 
     const tick = (now: number) => {
@@ -188,15 +200,15 @@ export default function Winter({ paused, behind = false }: { paused: boolean; be
       const wind = Math.sin(clock * 0.23) * 14 + Math.sin(clock * 0.071 + 2) * 18;
       for (let k = 0; k < flakes.length; k++) {
         const f = flakes[k];
-        const before = f.y;
         f.y += (13 + f.z * 52) * dt;
         f.x += wind * (0.25 + f.z) * dt;
         f.turn += f.spin * dt;
         f.tilt += f.flip * dt;
-        if (f.y > h + 30 || settle(f, before)) flakes[k] = make(-30);
+        if (f.y > h + 30) flakes[k] = make(-30);
         else if (f.x > w + 45) f.x = -40;
         else if (f.x < -45) f.x = w + 40;
       }
+      settle();
       draw();
       run();
     };
@@ -222,8 +234,6 @@ export default function Winter({ paused, behind = false }: { paused: boolean; be
       el.width = Math.round(w * dpr);
       el.height = Math.round(h * dpr);
       const scene = el.closest("section");
-      const copy = scene?.querySelector(".hero-copy");
-      if (copy) words = near(copy.getBoundingClientRect());
       ledges = [...(scene?.querySelectorAll<HTMLElement>("[data-ledge]") ?? [])].map((item, i) => {
         const r = near(item.getBoundingClientRect());
         const n = Math.max(12, Math.round((r.right - r.left) / 5));
@@ -234,8 +244,8 @@ export default function Winter({ paused, behind = false }: { paused: boolean; be
         return { left: r.left, right: r.right, top: r.top, heap, max };
       });
       if (wide) {
-        if (!behind) hang();
-        flakes = Array.from({ length: Math.round(behind ? Math.min(90, (w * h) / 11000) : Math.min(170, Math.max(35, (w * h) / 6200))) }, () => make());
+        if (!snow) hang();
+        flakes = snow ? Array.from({ length: Math.round(Math.min(150, Math.max(40, (w * h) / 7500))) }, () => make()) : [];
       }
       draw();
       run();
@@ -243,7 +253,7 @@ export default function Winter({ paused, behind = false }: { paused: boolean; be
     const size = new ResizeObserver(measure);
     size.observe(el);
     crystals.onload = () => {
-      if (behind) ice = tint(crystals, crystals.naturalWidth, crystals.naturalHeight);
+      greyIce = tint(crystals, crystals.naturalWidth, crystals.naturalHeight);
       draw();
     };
     // the words slide in when the page opens, so the ledges are measured once more after that
@@ -264,14 +274,14 @@ export default function Winter({ paused, behind = false }: { paused: boolean; be
       calm.removeEventListener("change", onCalm);
       wake.current = () => {};
     };
-  }, [behind]);
+  }, [snow]);
 
   return (
     <canvas
       ref={canvas}
       aria-hidden="true"
-      data-testid={behind ? "snow" : "winter"}
-      className={`pointer-events-none inset-0 h-full w-full print:hidden ${behind ? "fixed -z-10" : "absolute"}`}
+      data-testid={snow ? "snow" : "winter"}
+      className={`pointer-events-none inset-0 h-full w-full print:hidden ${snow ? `fixed z-40 transition-opacity duration-300 motion-reduce:hidden ${paused ? "opacity-0" : ""}` : "absolute"}`}
     />
   );
 }
