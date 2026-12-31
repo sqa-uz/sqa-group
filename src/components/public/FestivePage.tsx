@@ -7,7 +7,7 @@ import Winter from "@/components/public/Winter";
 import { setFestivePaused, useFestivePaused } from "@/lib/festivePause";
 
 /**
- * New Year on every page: snow behind the content, and a night strip with lamps and the greeting under the menu.
+ * New Year on every page: one sheet of snow over the whole window, and a night strip with lamps and the greeting under the menu.
  * The home page has its own hero in place of the strip.
  */
 export default function FestivePage({ greeting }: { greeting: string }) {
@@ -17,7 +17,7 @@ export default function FestivePage({ greeting }: { greeting: string }) {
 
   return (
     <>
-      <Winter behind paused={paused} />
+      <Winter snow paused={paused} />
       {!home && (
         <section data-testid="festive-strip" aria-label={greeting} className="relative h-32 overflow-hidden bg-night text-white sm:h-36 print:hidden">
           <Winter paused={paused} />
